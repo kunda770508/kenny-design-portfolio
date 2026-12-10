@@ -51,7 +51,15 @@ export async function initCityDayNight(pan, stage, intro) {
     function enableReveal() {
       if (root.dataset.ready !== 'true') return;
       ready.disconnect();
-      media.add('(prefers-reduced-motion: no-preference)', () => addIntroReveal(gsap, intro));
+      media.add('(prefers-reduced-motion: no-preference)', () => {
+        const restoreIntro = addIntroReveal(gsap, intro);
+        const title = stage.querySelector('#contact-footer-title');
+        const restoreTitle = addIntroReveal(gsap, title, {
+          trigger:pan, start:'top top', scrub:true,
+          end:()=>'+=' + Math.min(stage.clientHeight * .6, Math.max(1, pan.offsetHeight - stage.offsetHeight))
+        });
+        return () => { restoreTitle(); restoreIntro(); };
+      });
     }
     ready.observe(root,{attributes:true,attributeFilter:['data-ready']});
     enableReveal();

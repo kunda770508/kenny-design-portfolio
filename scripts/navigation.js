@@ -1,18 +1,33 @@
 import { initMagneticGrid } from './magnetic-grid.js';
 import { initMenuGlitch } from './menu-glitch.js';
 
+const publicAnchors = {home:'S01',work:'S02',about:'S04',services:'S05',contact:'S08'};
+
+export function sectionFromHash(hash) {
+  const name = hash.slice(1);
+  const id = document.documentElement.dataset.design === 'motion' && Object.hasOwn(publicAnchors,name)
+    ? publicAnchors[name] : name;
+  return document.getElementById(id);
+}
+
+const initializedHeaders = new WeakSet();
+
 export function initNavigation() {
   const header = document.querySelector('#S00');
+  if (!header || initializedHeaders.has(header)) return;
+  initializedHeaders.add(header);
   const update = () => header.classList.toggle('is-scrolled', scrollY > 40);
   addEventListener('scroll', update, { passive: true });
   update();
   document.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href^="#S"]');
-    if (!anchor || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(anchor.hash.slice(1));
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor || (document.documentElement.dataset.design !== 'motion' && !anchor.hash.startsWith('#S')) ||
+        event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = sectionFromHash(anchor.hash);
     if (!target) return;
     // V2 entrance links keep native fragments, history and keyboard navigation.
-    if (anchor.closest('.hero-v2-navigation, .hero-actions') || anchor.classList.contains('hero-scroll')) return;
+    if ((document.documentElement.dataset.design !== 'motion' && anchor.closest('.hero-v2-navigation')) ||
+        (anchor.closest('.hero-actions') && anchor.hash.startsWith('#S')) || anchor.classList.contains('hero-scroll')) return;
     if (document.documentElement.dataset.edition && target.id !== 'S00' && !anchor.classList.contains('skip-link')) return;
     event.preventDefault();
     history.pushState(null, '', anchor.hash);
@@ -24,7 +39,7 @@ export function initNavigation() {
   const toggle = header.querySelector('.menu-toggle');
   if (toggle && document.documentElement.dataset.design === 'motion') {
     const compact = matchMedia('(max-width:1032px), (max-width:1400px) and (any-pointer:coarse), (max-width:1400px) and (max-aspect-ratio:25/16)');
-    let open = false;
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     let menuGrid;
     const playGlitch = initMenuGlitch(toggle);
     function positionReveal() {
@@ -32,12 +47,11 @@ export function initNavigation() {
       nav.style.setProperty('--menu-x', rect.left + rect.width / 2 + 'px');
       nav.style.setProperty('--menu-y', rect.top + rect.height / 2 + 'px');
     }
-    window.addEventListener('resize', () => { if (open) positionReveal(); });
+    window.addEventListener('resize', () => { if (isOpen()) positionReveal(); });
     function setOpen(value, restoreFocus = false) {
-      const wasOpen = open;
-      open = value && compact.matches;
+      const wasOpen = isOpen();
+      const open = value && compact.matches;
       toggle.setAttribute('aria-expanded', String(open));
-      header.classList.toggle('menu-open', open);
       nav.inert = compact.matches && !open;
       if (open) {
         menuGrid ??= initMagneticGrid(nav);
@@ -45,17 +59,15 @@ export function initNavigation() {
       } else if (restoreFocus) toggle.focus();
       if (compact.matches && open !== wasOpen) playGlitch(open ? 'open' : 'close');
     }
-    header.classList.add('has-mobile-menu');
-    toggle.hidden = false;
     navLinks.forEach((link, index) => link.style.setProperty('--menu-index', index));
-    toggle.addEventListener('click', () => setOpen(!open));
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
     nav.addEventListener('click', event => {
       const link = event.target.closest('a');
-      if (!open || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!isOpen() || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       setOpen(false, true);
     });
     document.addEventListener('keydown', event => {
-      if (!open) return;
+      if (!isOpen()) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         setOpen(false, true);
@@ -71,13 +83,14 @@ export function initNavigation() {
       }
     });
     compact.addEventListener('change', () => setOpen(false));
+    window.addEventListener('pageshow', event => { if (event.persisted) setOpen(false); });
     setOpen(false);
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       for (const link of navLinks) {
-        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+        if (sectionFromHash(link.hash) === entry.target) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
     }

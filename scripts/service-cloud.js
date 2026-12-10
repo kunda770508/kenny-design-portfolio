@@ -22,6 +22,7 @@ export function createServiceCloud(host, T, reduced, preview) {
   renderer.setClearColor(0, 0);
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(38, 1, .1, 25);
+  const mobileProjection = host.classList.contains("service-projection-mobile");
   const css = getComputedStyle(host);
   const morph = new ParticleMorph();
   const uniforms = {
@@ -85,7 +86,7 @@ export function createServiceCloud(host, T, reduced, preview) {
       }
     }
     camera.aspect=width/height;
-    const distance=Math.max(1.72,1.77/camera.aspect)/Math.tan(camera.fov*Math.PI/360);
+    const distance=Math.max(1.72,1.77/(camera.aspect * (mobileProjection ? 1.5 : 1)))/Math.tan(camera.fov*Math.PI/360);
     camera.position.set(0,distance*.17-.20,distance);
     camera.lookAt(0,-.20,0);
     camera.updateProjectionMatrix();
@@ -141,6 +142,10 @@ export function createServiceCloud(host, T, reduced, preview) {
     uniforms.uStrength.value=0;
   }
   function setVisible(value) {
+    if (value && !visible && mobileProjection && !reduced.matches) {
+      elapsed = 0;
+      morph.select(0,elapsed,true);
+    }
     visible=value;
     if (visible && !document.hidden) requestFrame();
     else suspend();

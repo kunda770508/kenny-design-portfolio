@@ -839,6 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
     w = 1,
     h = 1,
     mobile = false,
+    compactRibbon = false,
     cardW = .3,
     pitch = cardW + .0046;
   let pos = 0,
@@ -1123,7 +1124,9 @@ document.addEventListener('DOMContentLoaded', () => {
     mobile = w < 760;
     const before = pitch;
     cardW = mobile ? Math.min(.56, h * .34 * .68 / w) : .174;
-    pitch = cardW + .0046;
+    compactRibbon = w <= 1032 || (w <= 1400 && (matchMedia("(any-pointer: coarse)").matches || w / h <= 25 / 16));
+    if (compactRibbon && !mobile) cardW = Math.min(.56, h * .441 * .68 / w);
+    pitch = compactRibbon ? .5 + cardW * .34 : cardW + .0046;
     pos = pos / before * pitch;
     target = target / before * pitch;
     columns = mobile && h > w * 1.15 ? 2 : Math.ceil(count / 2);
@@ -1651,7 +1654,8 @@ document.addEventListener('DOMContentLoaded', () => {
         goal = c.index === hover ? 1 : 0;
       c.glow += (goal - c.glow) * amount(.2, dt * 60);
       if (Math.abs(goal - c.glow) < .0005) c.glow = goal;
-      c.scale = 1 + .015 * c.glow;
+      const emphasis = compactRibbon ? 1 - smooth(0, pitch * .5, Math.abs(wrap(c.i * pitch - pos, cards.length * pitch))) : 0;
+      c.scale = 1 + .5 * emphasis * (1 - grid) + .015 * c.glow * (1 - emphasis);
       if (old !== c.glow) dirty = true;
     }
     if (dirty) {

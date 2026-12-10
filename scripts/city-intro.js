@@ -1,6 +1,8 @@
-export function addIntroReveal(gsap, intro) {
+export function addIntroReveal(gsap, intro, scroll = null) {
   const text = intro.textContent;
-  const segments = typeof Intl.Segmenter === 'function'
+  const segments = scroll
+    ? text.match(/\s+|\p{Script=Han}|[\p{Script=Latin}\p{M}\d]+(?:[’'][\p{Script=Latin}\p{M}\d]+)*|./gu)
+    : typeof Intl.Segmenter === 'function'
     ? [...new Intl.Segmenter('zh-Hant', {granularity:'word'}).segment(text)].map(item => item.segment)
     : text.match(/\s+|[\x21-\x7e]+|./gu);
   const words = [];
@@ -20,7 +22,7 @@ export function addIntroReveal(gsap, intro) {
   intro.classList.add('reveal-active');
   gsap.to(words, {
     '--word-light':'100%', ease:'none', duration:.2, stagger:{amount:.8},
-    scrollTrigger:{trigger:intro,start:'top 94%',end:'bottom 55%',scrub:true}
+    scrollTrigger:scroll ?? {trigger:intro,start:'top 94%',end:'bottom 55%',scrub:true}
   });
   return () => {
     intro.classList.remove('reveal-active');

@@ -148,12 +148,15 @@
   font: 400 max(clamp(2rem,14.25vw,56px),min(6.2vw,7rem))/1.18 var(--city-title-font);
   letter-spacing:.015em;
   text-wrap: balance;
-  text-shadow: 0 2px 18px #08051380;
+  color:#F5F2EB;
 }
 @media (600px < width <= 1032px) and (orientation:portrait) {
   .contact-footer h2 {
     font-size:clamp(56px, calc(56px + (100vw - 600px) * .182), 96px);
   }
+}
+#contact-footer-title.reveal-active .intro-word {
+  color:color-mix(in srgb,#F5F2EB var(--word-light,0%),#353535);
 }
 .contact-letter {padding: clamp(56px,8vw,128px) 5vw clamp(84px,12vw,180px);}
 .contact-passage {

@@ -2,11 +2,12 @@ import { loadContent, renderContent } from './content.js';
 import { initParallax } from './parallax.js';
 import { initGallery } from './gallery.js';
 import { initModal } from './modal.js';
-import { initNavigation, scrollToSection } from './navigation.js';
+import { initNavigation, scrollToSection, sectionFromHash } from './navigation.js';
 import { initCityEntrance } from './section-transitions.js';
 import { initBrandGlitch } from './brand-glitch.js';
 
 initBrandGlitch();
+initNavigation();
 
 try {
   const { site, works, galleryWorks } = await loadContent();
@@ -31,14 +32,19 @@ try {
     initGallery(galleryWorks, site.ui);
   }
   initModal(works, site.ui);
-  initNavigation();
   document.documentElement.dataset.ready = 'true';
   // Honor deep links once JSON-backed layout has reached its final size.
   const proofAnchor = document.documentElement.dataset.edition && ['#treatment', '#career'].includes(location.hash);
-  if (/^#S0[1-8]$/.test(location.hash) || proofAnchor) requestAnimationFrame(() => {
-    const section = document.getElementById(location.hash.slice(1));
+  function restoreAnchor() {
+    const section = sectionFromHash(location.hash);
     if (section) scrollToSection(section, true);
-  });
+  }
+  if (/^#S0[1-8]$/.test(location.hash) || proofAnchor || document.documentElement.dataset.design === 'motion') {
+    requestAnimationFrame(restoreAnchor);
+  }
+  if (document.documentElement.dataset.design === 'motion') {
+    addEventListener('popstate', restoreAnchor);
+  }
 } catch (error) {
   console.error('Portfolio initialization failed:', error);
   const notice = document.querySelector('.load-error');
