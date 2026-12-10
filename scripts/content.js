@@ -52,7 +52,6 @@ export function renderContent(site, works) {
     const value = node.dataset.copy.split('.').reduce((object, key) => object?.[key], site);
     if (typeof value === 'string') node.textContent = value;
   }
-  if (!document.documentElement.dataset.edition) document.title = `${site.brand.name} — 個人作品集`;
   if (!document.documentElement.dataset.design) renderHero(site.hero);
   if (document.querySelector('.work-list')) renderWorks(works, site.ui);
   renderAbout(site.about);
