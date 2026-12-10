@@ -1,0 +1,479 @@
+{
+  "version": "0.4.1",
+  "brand": {
+    "name": "Kenny",
+    "caption": "THE GALLERY OF IDEAS"
+  },
+  "nav": {
+    "works": "瀏覽作品",
+    "about": "關於我",
+    "contact": "聯絡 Kenny",
+    "contactShort": "聯絡"
+  },
+  "ui": {
+    "skip": "跳至作品畫廊",
+    "scroll": "SCROLL TO EXPLORE",
+    "pending": "待補",
+    "pause": "暫停視差動態",
+    "resume": "恢復視差動態",
+    "detail": "查看詳情",
+    "placeholder": "展示位置・內容待補",
+    "openSite": "開啟作品網站",
+    "mediaPending": "作品影像待補",
+    "role": "負責內容",
+    "tools": "使用工具",
+    "year": "年份",
+    "project": "專案背景",
+    "linkPending": "作品連結待補",
+    "contactPending": "聯絡方式待補",
+    "loadError": "網站資料載入失敗，請確認以本機伺服器開啟，並重新整理頁面。",
+    "reducedMotion": "系統已啟用減少動態效果"
+  },
+  "hero": {
+    "title": "每一次創造，\n皆是新世界的序章。",
+    "interface": {
+      "menu": "主要導覽",
+      "brand": "Kenny Jiang",
+      "work": "Work",
+      "about": "About",
+      "contact": "Contact",
+      "scroll": "SCROLL TO ENTER",
+      "services": "Services"
+    },
+    "mode": "layered",
+    "assetDescription": "Kenny 在金色畫框前揮手迎賓。展館、畫框、酒紅布幕、藍金筆觸、前景、人物與陰影分層呈現；展館內展示的是概念暫置內容，並非 Kenny 的實際作品。",
+    "composite": {
+      "src": "assets/hero/v2-reference-desktop.png",
+      "mobileSrc": "assets/hero/v2-reference-mobile.png",
+      "position": "60% center",
+      "alt": "Kenny 在金色畫框前揮手迎賓；展館內的作品為概念暫置內容。"
+    },
+    "transition": {
+      "desktop": {
+        "start": 0.78,
+        "opacityEnd": 0.5
+      },
+      "tablet": {
+        "start": 0.78,
+        "opacityEnd": 0.65
+      },
+      "mobile": {
+        "start": 0.8,
+        "opacityEnd": 0.85
+      }
+    },
+    "motion": {
+      "composite": {
+        "desktop": {
+          "origin": "70% 55%",
+          "start": {
+            "scale": 1,
+            "xVW": 0,
+            "yPX": 0
+          },
+          "end": {
+            "scale": 1.06,
+            "xVW": 0,
+            "yPX": 0
+          }
+        },
+        "tablet": {
+          "origin": "70% 55%",
+          "start": {
+            "scale": 1,
+            "xVW": 0,
+            "yPX": 0
+          },
+          "end": {
+            "scale": 1.04,
+            "xVW": 0,
+            "yPX": 0
+          }
+        },
+        "mobile": {
+          "origin": "70% 55%",
+          "start": {
+            "scale": 1,
+            "xVW": 0,
+            "yPX": 0
+          },
+          "end": {
+            "scale": 1.025,
+            "xVW": 0,
+            "yPX": -8
+          }
+        }
+      }
+    },
+    "layout": "首頁入口/kenny-hero-v2-assets/layout.json",
+    "layered": {
+      "amplitude": {
+        "desktop": 1,
+        "tablet": 0.65,
+        "mobile": 0.25
+      },
+      "framing": {
+        "desktop": {
+          "x": 0.65,
+          "y": 0.65
+        },
+        "mobile": {
+          "x": 0.7,
+          "y": 0.82
+        }
+      }
+    },
+    "eyebrow": "WEB · VISUAL · EXPERIENCE",
+    "description": "讓想像有形，讓設計成為可感知的體驗。",
+    "cta": "探索創作旅程",
+    "secondary": "或直接瀏覽作品列表",
+    "reveal": "探索機械肖像（概念合成）",
+    "arcLabels": [
+      "年設計經驗",
+      "精選作品",
+      "核心專長"
+    ],
+    "arcValues": [
+      "10+",
+      "99+",
+      "03"
+    ]
+  },
+  "gallery": {
+    "eyebrow": "SELECTED WORKS",
+    "title": "作品展帶",
+    "description": "捲動漫遊作品，點選畫框查看詳情。",
+    "all": "作品列表",
+    "chapter": "02 — THE GALLERY",
+    "note": "遠雄房地產 ／ BOMY 波蜜 ／ 華泰銀行"
+  },
+  "works": {
+    "eyebrow": "THE COLLECTION",
+    "sideLabel": "KENNY’S PORTFOLIO",
+    "title": "想法的軌跡，\n創作的集合。",
+    "description": "八件網站作品，從首頁視覺到頁面細節。",
+    "note": "點選作品查看畫面與介紹。"
+  },
+  "about": {
+    "enableTilt": "啟用傾斜感應",
+    "eyebrow": "BEHIND THE EXPERIENCE",
+    "title": "KENNY.",
+    "lead": "以設計為起點，以技術為媒介，創造超越畫面的數位體驗。",
+    "paragraphs": [
+      "初次見面，我是江昆達 (Kenny Jiang)",
+      "一位橫跨視覺設計、使用者體驗與前端開發的數位創作者，擁有十年以上的設計實務經驗。",
+      "我喜歡探索設計與科技之間的可能性，將視覺、動態、互動與技術融合，讓網站不再只是資訊的載體，而是一段值得探索的體驗。",
+      "從一個概念、一段動態，到完整的數位世界，每一次創作，都是對既有框架的重新想像。",
+      "我相信，真正令人印象深刻的設計，不只是被看見，而是被感受、被記住。"
+    ],
+    "portrait": "assets/kenny-profile-natural.webp",
+    "portraitAlt": "Kenny 的霓虹黃金賽博個人檔案卡，概念合成肖像",
+    "portraitCaption": "KENNY / ABOUT ME",
+    "portraitStatus": "概念合成肖像",
+    "portraitMonogram": "K.",
+    "socials": [],
+    "socialPending": "社群連結待補",
+    "cta": "一起創造更多可能",
+    "tagline": "讓想像有形，讓設計被感受。"
+  },
+  "services": {
+    "eyebrow": "WHAT WE CAN CREATE",
+    "sideLabel": "IDEA · EXPERIENCE",
+    "marqueeTitle": "讓每一個想法，都有實現的可能・",
+    "marqueeCaption": "從初步構想到完整實現，透過設計、技術與創意，為每一個需求找到合適的解決方案",
+    "marqueeCaptionEn": "From concept to creation, blending design, technology, and creativity to deliver tailored solutions.",
+    "title": "讓每一個想法，\n都有實現的可能。",
+    "description": "從初步構想到完整實現，透過設計、技術與創意，為每一個需求找到合適的解決方案。",
+    "items": [
+      {
+        "number": "01",
+        "label": "WEB DESIGN & DEVELOPMENT",
+        "sculpture": "DIGITAL STRUCTURE",
+        "title": "網站設計・前端開發",
+        "description": "打造兼具品牌美感、使用者體驗與商業價值的網站。從需求分析、資訊架構、介面設計，到前端開發與互動體驗，提供完整的網站製作服務，讓品牌理念透過數位媒介被看見。",
+        "tags": "網站設計 / UI・UX / 前端開發 / WordPress / 互動設計",
+        "image": "assets/services/digital-structure.webp"
+      },
+      {
+        "number": "02",
+        "label": "VISUAL & DIGITAL DESIGN",
+        "sculpture": "CREATIVE FLOW",
+        "title": "品牌視覺・數位設計",
+        "description": "透過視覺語言建立品牌辨識度，將抽象的品牌理念轉化為具體的設計表現。從品牌識別、商業視覺到數位行銷素材，依據不同需求，創造兼具美感與溝通價值的設計作品。",
+        "tags": "品牌識別 / 視覺設計 / 商業設計 / 數位行銷素材",
+        "image": "assets/services/creative-flow.webp"
+      },
+      {
+        "number": "03",
+        "label": "AI & CREATIVE SOLUTIONS",
+        "sculpture": "NEURAL GROWTH",
+        "title": "AI 應用・創意整合",
+        "description": "探索人工智慧、設計與技術之間的更多可能。透過生成式 AI、創意發想、工作流程優化與技術整合，突破傳統製作的限制，為不同的專案需求提供更具彈性與效率的解決方案。",
+        "tags": "AI 工具應用 / AI 圖像生成 / 創意發想 / 工作流程優化",
+        "image": "assets/services/neural-growth.webp"
+      }
+    ]
+  },
+  "tools": {
+    "eyebrow": "BEHIND THE CREATION",
+    "title": "創作的背後，\n方法與工具。",
+    "description": "使用工具、製作流程與\n本人負責範圍待補。",
+    "items": [
+      {
+        "number": "01",
+        "label": "WORKFLOW / 01",
+        "title": "製作方式待補",
+        "tools": "使用工具待補",
+        "description": "工作流程、工具用途與實際參與內容待補。"
+      },
+      {
+        "number": "02",
+        "label": "WORKFLOW / 02",
+        "title": "製作方式待補",
+        "tools": "使用工具待補",
+        "description": "工作流程、工具用途與實際參與內容待補。"
+      },
+      {
+        "number": "03",
+        "label": "WORKFLOW / 03",
+        "title": "製作方式待補",
+        "tools": "使用工具待補",
+        "description": "工作流程、工具用途與實際參與內容待補。"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET’S CREATE THE NEXT CHAPTER",
+    "title": "下一個想法，\n從一聲你好開始。",
+    "description": "有想一起完成的事，\n歡迎與 Kenny 聯繫。",
+    "links": [],
+    "pendingLabel": "聯絡方式待補",
+    "note": "公開 Email、LINE 與其他聯絡連結待補。"
+  },
+  "directions": {
+    "ui": {
+      "title": "一頁式作品集提案",
+      "switcher": "切換創意方向",
+      "sectionNav": "章節與分鏡",
+      "treatment": "提案分鏡",
+      "work": "作品",
+      "galleryChapter": "CH.03 — SELECTED WORKS",
+      "about": "自介",
+      "contact": "聯絡",
+      "enter": "進入下一幕",
+      "study": "概念場景示意",
+      "profile": "個人品牌",
+      "process": "製作方法",
+      "processNote": "以下拆解這個網站的設計。",
+      "practice": "Kenny 的專業能力",
+      "tools": "Kenny 的工具與參與範圍",
+      "playground": "創意實驗室",
+      "career": "設計歷程",
+      "careerEmpty": "經歷待補",
+      "careerNote": "任職單位、職稱、年份與可公開的參與內容待補。",
+      "reset": "重設",
+      "concept": "核心概念",
+      "art": "美術指導",
+      "type": "色彩與字體",
+      "hero": "Hero 分鏡",
+      "chapters": "八章敘事",
+      "interaction": "互動技術",
+      "mobile": "手機與減少動態",
+      "source": "原版首頁",
+      "workStudy": "排版素材示意 · 作品資料待補",
+      "chapNames": [
+        "品牌序幕",
+        "視覺入口",
+        "關於 Kenny",
+        "精選作品",
+        "設計流程",
+        "創意實驗室",
+        "設計歷程",
+        "聯絡與片尾"
+      ]
+    },
+    "offscreen": {
+      "name": "框外放映室",
+      "english": "Offscreen",
+      "plate": "放映取景器",
+      "control": "遮幅開度",
+      "lab": "把展場放進一格底片。",
+      "labHint": "橫拖畫面或移動尺標，觀察上下遮幅如何改變這一格底片的取景。",
+      "core": "把 Kenny 首頁的金框借來當電影的銀幕門。訪客第一眼看見框外的 Kenny，第一次捲動才看見框內的展場。",
+      "art": "黑絨佔據左側留白，右側只亮一格放映畫面。片門齒孔、極細金線與窄銀幕遮幅界定鏡頭。片尾讓酒紅從畫框延伸到整面牆。",
+      "type": "暖黑 #151316、象牙白 #F3E7D3、片門金 #D5AC71、暗酒紅 #432433。松體或明體負責中文主標，Baskerville 斜體寫片名，介面用系統黑體。",
+      "beats": [
+        "首幀｜主副標與入口立即可讀。右側已亮起的金框把觀眾視線引到人物伸出的手。",
+        "捲動前半｜鏡頭逐步推近，片門遮幅從上下退開。正式素材到位時，人物與陰影按同一組參數移動與淡出。",
+        "捲動後半｜文案離場，片門邊緣接到自介頁的細線，再由第一個作品畫框接手。反捲可沿原鏡位退出。"
+      ],
+      "story": [
+        "片頭廠標先亮，片門底線隨首幀就緒合攏，作品入口從第一幀即可操作。",
+        "人物跨出金框。捲動像推軌，展館近景慢慢打開成全景。",
+        "切到近距離人物題名。額框與上一幕共用一條金線，介紹留在安靜的暗場。",
+        "弧形展場讓作品走進中央光區。停在一件上即能開啟詳情，再從同一格返回。",
+        "三張場記逐一展開，分別拆解取景、開幅與接鏡。",
+        "操作上下兩片遮幅，把同一場景改剪成近景或寬銀幕。",
+        "以片尾字幕的行距排出年份與職責。首筆經歷到位前只留一行待補。",
+        "最後的暖光移交酒紅布幕。聯絡邀請居中，頁尾可回到入口重看。"
+      ],
+      "steps": [
+        [
+          "取景",
+          "左側保留可閱讀的暗部，把人物與金框收進同一格畫面。"
+        ],
+        [
+          "開幅",
+          "把捲動距離換算為 0 到 1 的鏡頭進度，近景、遮幅與文字都依此定位。"
+        ],
+        [
+          "接鏡",
+          "畫框邊線延續到展場，點選作品時保留展品位置與鍵盤焦點。"
+        ]
+      ],
+      "tech": "CSS sticky 固定片門，原生捲動驅動場景的 transform 與遮幅。畫廊用同一個位置值處理原生捲動、方向鍵與橫拖，作品詳情使用原生 dialog。",
+      "mobile": "直式先讀文案，再看直式取景窗。減少動態時固定全景；畫廊可按鍵換件，實驗室仍可手動取景。"
+    },
+    "overprint": {
+      "name": "套色校樣",
+      "english": "Overprint",
+      "plate": "雙色試印",
+      "artAlt": "兩塊相同的 K 字版以朱紅和靛藍疊印，偏移處顯露兩色，重疊處呈近黑色。下方斜筆帶網點。",
+      "control": "套色偏移",
+      "lab": "讓兩塊色版對上。",
+      "labHint": "橫拖樣紙，或用尺標把偏移調到零。看朱紅與靛藍的 K 由兩道色邊疊成一塊深色油墨。",
+      "core": "把瀏覽器當作印刷台。Kenny 名字的第一個字母是兩塊油墨版，訪客親手對版後，作品集就像一本打開的藝術家書。",
+      "art": "紙白留邊、露出的十字規線、斜切到紙緣的大 K。套準時兩道色邊消失；疊印後的深色承接下一頁的黑字。作品像單張試印，頁邊保留編目空間。",
+      "type": "纖維紙 #F3E9D5、煙墨 #232421、朱紅 #D64A2D、靛墨 #264BA0。中文標題用粗平黑，英文刊頭用緊排 Helvetica Neue Bold，校樣值用等寬字。",
+      "beats": [
+        "首幀｜左側原主標像扉頁上的鉛字。右手頁的 K 帶著兩道厚色邊，旁邊有一小格場景原樣。",
+        "第一次操作｜拖曳尺標或按左右鍵，朱紅與靛藍沿相反方向移動；偏移為零時兩版完全套準。",
+        "翻入內頁｜直向捲動帶走整張樣紙。人物自介採作者題記排版，展覽改成平直並排的校樣帶。"
+      ],
+      "story": [
+        "刊頭先落紙，頁邊的兩條墨線在首幀就緒時收成一道。",
+        "兩版巨大的 K 錯位露色。第一個可操作的尺標直接改變套印結果。",
+        "作者題記與相片版位分欄，閱讀順序如翻開書的版權頁。",
+        "直捲換成平直的橫向校樣帶。點選一張，就打開包含專案資料的內頁。",
+        "沿頁邊打開拆版、疊印與編目的校樣註記。",
+        "在完整試印紙上調墨版距離；零刻度可檢查兩版是否套準。",
+        "經歷採書末刊記的年份欄。每列只容納一段可核實的經歷。",
+        "最後一張朱印色紙承接合作邀請，回到入口像把書翻回封面。"
+      ],
+      "steps": [
+        [
+          "拆版",
+          "把 K 的骨架拆成兩次印刷，同一輪廓分別上朱紅與靛藍。"
+        ],
+        [
+          "疊印",
+          "兩塊色版取相反的水平偏移，重疊處乘色，中央刻度為套準位置。"
+        ],
+        [
+          "編目",
+          "將展場改排成平直校樣帶，保留作品索引與可直接進入的詳情。"
+        ]
+      ],
+      "tech": "Canvas 2D 以同一輪廓繪製兩塊網點色版，multiply 混色；原生 range 同時支援拖曳、點選與鍵盤。平面作品帶沿用原生捲動與共用詳情資料。",
+      "mobile": "改成由上至下的扉頁與單張樣紙。尺標佔滿可操作寬度，訪客用拇指點按即可對版。減少動態時每次輸入只更新一張靜態試印。"
+    },
+    "contour": {
+      "name": "風景測繪所",
+      "english": "Contour",
+      "plate": "K 字地形剖面",
+      "artAlt": "K 字的三筆形成山脊。左上是俯視圖，中央是立體網面，琥珀色標線與下方的高度剖面對應。",
+      "control": "剖面位置",
+      "lab": "切開一座字母地形。",
+      "labHint": "橫拖地形，或用尺標移動琥珀色切線。切過 K 的主脊與支脊時，下緣的剖面同步顯示該處起伏。",
+      "core": "讓「成為風景」可以被測量。把字母 K 的直幹與兩條支筆抬成稜線，讓訪客用一把剖面尺讀懂這座只屬於 Kenny 的地形。",
+      "art": "整頁浸在群青色曬圖裡。等角投影的山體由薄荷色經緯網構成，暖色只標記目前的取樣線；下緣有與山體對應的高度剖面。",
+      "type": "曬圖藍 #192E78、深海藍 #101F55、薄荷白 #C8F5DF、琥珀 #FFD080。中文採細黑體，英文圖名用細襯線，座標與百分比採等寬數字。",
+      "beats": [
+        "首幀｜原標題旁有一塊懸起的等角地形。K 的三道山脊在薄荷色網線交會處抬升，原場景縮成採樣圖。",
+        "第一次操作｜剖面尺每前進一格，暖色切線就沿著山脊前進。側面的波形取自同一條高度資料。",
+        "離開場景｜水平基準線接住人物簡介，再進入有高低差的作品測站；離開測站後作品仍可由完整列表直達。"
+      ],
+      "story": [
+        "基準線先定位。第一張地形取樣繪製完成後標尺成形，閱讀可同時開始。",
+        "K 的筆畫成為山脊，剖面尺決定要檢視的地形位置。",
+        "測繪者資料排在頁邊，將人名與地圖裡的 K 建立對照。",
+        "作品沿高低相間的測站展開，選中一站即可展開個別作品資料。",
+        "三則測繪筆記分別拆解取樣、投影與剖切。",
+        "在完整地形上搬動剖面線，對照線網上方與下緣的高度輪廓。",
+        "以單一縱軸收納經歷的時間與位置。資料到位後才建立有年份的測點。",
+        "藍圖的最後一條標記線抵達聯絡區，頁尾提供返回地形原點的入口。"
+      ],
+      "steps": [
+        [
+          "取樣",
+          "用 K 的直幹與兩道斜筆定義山脊，每個網點從同一高度函數取樣。"
+        ],
+        [
+          "投影",
+          "把平面位置與高度投到等角視圖，依前後次序畫出山體。"
+        ],
+        [
+          "剖切",
+          "把尺標所在的一列取出，以暖色重畫，並在下緣顯示同一組截面高度。"
+        ]
+      ],
+      "tech": "原生 Canvas 2D 投影高度場，用同一列取樣繪製地表切線與高度剖面。首次顯示時建立地形，之後由尺寸變更與操作觸發重畫，捲離畫面即可停止繪製。",
+      "mobile": "直式保留整塊地形與下方剖面尺，點按即可取樣。減少動態時保留靜態視角及離散剖面操作。"
+    }
+  },
+  "career": {
+    "items": []
+  },
+  "footer": {
+    "tagline": "每個想法，都有自己的風景。",
+    "copyright": "© 2026 KENNY · PORTFOLIO V1",
+    "back": "回到入口",
+    "legal": {
+      "notice": "本站展示之專案僅供個人作品集與專業能力展示使用。各專案涉及之品牌、商標、圖像及相關素材，其權利歸各該合法權利人所有",
+      "copyright": "© 2026 KennyJiang. 版權所有，未經授權請勿轉載或重製"
+    },
+    "contactScene": {
+      "title": "LET’S CREATE YOUR NEXT WORLD",
+      "intro": "我期待與重視設計價值\n使用者體驗及創新思維的團隊合作，\n將累積的設計經驗與技術能力，\n轉化為具有影響力的數位作品。",
+      "invite": "作品與理念符合您的期待，歡迎與我聯繫",
+      "phone": "0937-504854",
+      "email": "kunda770508@gmail.com",
+      "availabilityStart": "開放網站設計、",
+      "availabilityDiscipline": "UI/UX Design",
+      "availabilityEnd": "、設計管理及數位創意相關職務與合作機會。"
+    }
+  },
+  "motionGallery": {
+    "title": "江昆達網站作品集",
+    "region": "網站作品預覽",
+    "hub": "網站設計作品",
+    "lab": "作品目錄",
+    "changeLayout": "展帶／總覽",
+    "layoutHint": "切換展帶與總覽",
+    "brandMark": "作品集",
+    "about": "關於",
+    "contact": "洽談",
+    "sound": "音效",
+    "soundOn": "已開啟音效",
+    "soundOff": "已關閉音效",
+    "copyright": "©2026",
+    "colours": [
+      "黑",
+      "紅",
+      "綠",
+      "黃",
+      "藍"
+    ],
+    "palette": "展場配色",
+    "labNotice": "共 {count} 件網站作品，點選可閱讀設計簡介。",
+    "aboutNotice": "江昆達的網站設計作品，涵蓋品牌、金融與生活選品。",
+    "contactNotice": "聯絡方式待補。",
+    "hint": "滾動、水平拖曳或按左右方向鍵瀏覽，點選作品可閱讀簡介。",
+    "jump": "隨機跳至另一件作品",
+    "expand": "放大展場",
+    "collapse": "縮回展場",
+    "close": "關閉",
+    "next": "下一件",
+    "previous": "上一件"
+  }
+}

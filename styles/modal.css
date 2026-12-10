@@ -1,0 +1,22 @@
+/* M01 — Native dialog supplies focus containment and background inertness. */
+.work-modal { padding: 0; width: min(980px,calc(100% - 64px)); max-height: calc(100svh - 64px); border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-text); overscroll-behavior: contain; }
+.work-modal::backdrop { background: rgba(3,3,8,.88); backdrop-filter: blur(9px); }
+.modal-shell { position: relative; }
+.modal-close { position: sticky; z-index: 3; top: 16px; float: right; right: 16px; margin: 16px 16px -62px 0; background: rgba(11,11,18,.9); width: 42px; height: 42px; font: 28px/1 var(--font-ui); }
+.modal-media { background: #121019; }
+.modal-media > img, .modal-media > video { width: 100%; max-height: 600px; object-fit: contain; }
+.modal-media .placeholder-art { min-height: 300px; aspect-ratio: 16/8; }
+.modal-media .art-number { font-size: 90px; }
+.modal-media .art-label { font-size: 16px; margin-top: 12px; }
+.modal-copy { padding: 40px 50px 45px; }
+.modal-copy h2 { font-size: 38px; letter-spacing: .05em; margin-top: 12px; }
+.modal-description { margin-top: 20px; color: var(--color-muted); white-space: pre-line; }
+.modal-facts { margin: 30px 0 24px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-line); }
+.modal-facts > div { border-bottom: 1px solid var(--color-line); padding: 15px 15px 15px 0; }
+.modal-facts dt { font: 16px/1.8 var(--font-ui); color: var(--color-muted); }
+.modal-facts dd { font-size: 16px; margin-top: 5px; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.modal-tags span { border: 1px solid var(--color-line); padding: 4px 10px; font: 16px/1.8 var(--font-ui); color: var(--color-muted); }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 16px; }
+.modal-pending { color: var(--color-muted); font: 16px/1.8 var(--font-ui); }
+@media (max-width: 600px) { .work-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); } .modal-copy { padding: 28px 24px 32px; } .modal-copy h2 { font-size: 28px; } .modal-media .placeholder-art { min-height: 230px; } .modal-media .art-number { font-size: 65px; } .modal-facts { grid-template-columns: 1fr; } }

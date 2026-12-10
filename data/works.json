@@ -1,0 +1,352 @@
+{
+  "items": [
+    {
+      "id": "farglory",
+      "order": 1,
+      "featured": true,
+      "title": "遠雄房地產",
+      "subtitle": "以生活想像，建構理想居所",
+      "category": "房地產品牌網站",
+      "description": "以「理想生活」作為網站設計核心，將居家情境、品牌形象與建案資訊整合為完整的數位體驗。透過具溫度的影像語言、細膩的色彩配置與直覺式地圖導覽，建立使用者對未來居所的想像。從感性的品牌溝通延伸至理性的建案探索，兼顧視覺質感與資訊取得效率，重新定義房地產網站的瀏覽體驗。",
+      "cover": "jack/public/media/works/farglory-gallery.webp",
+      "coverAlt": "遠雄房地產首頁，以沙發客廳主視覺銜接建案地圖。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/farglory-cover.webp",
+          "alt": "遠雄房地產首頁，以沙發客廳主視覺銜接建案地圖。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/farglory-detail.webp",
+          "alt": "客廳中的生活情境照片上排列著白色的服務資訊卡。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/farglory-page.webp",
+          "alt": "遠雄房地產網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/farglory-portrait.webp"
+    },
+    {
+      "id": "bomy",
+      "order": 2,
+      "featured": true,
+      "title": "BOMY 波蜜",
+      "subtitle": "將品牌活力轉化為數位體驗",
+      "category": "飲品品牌網站",
+      "description": "延續波蜜深入日常生活的品牌精神，以鮮明色彩、蔬果元素與活潑的視覺節奏，打造兼具親和力與品牌辨識度的數位形象。將產品包裝的設計語言延伸至網站介面，透過模組化資訊架構串聯商品、品牌理念及行銷活動，在保留品牌既有特色的同時，建立更具一致性與現代感的網站體驗。",
+      "cover": "jack/public/media/works/bomy-gallery.webp",
+      "coverAlt": "波蜜首頁的橙色「均衡一下」橫幅，以及下方的品牌消息。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/bomy-cover.webp",
+          "alt": "波蜜首頁的橙色「均衡一下」橫幅，以及下方的品牌消息。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/bomy-detail.webp",
+          "alt": "藍天與草地襯托波蜜果菜汁包裝，以及「健康自然，均衡一下」標語。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/bomy-page.webp",
+          "alt": "BOMY 波蜜網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/bomy-portrait.webp"
+    },
+    {
+      "id": "hwatai",
+      "order": 3,
+      "featured": true,
+      "title": "華泰銀行",
+      "subtitle": "在金融專業與使用體驗之間取得平衡",
+      "category": "金融服務網站",
+      "description": "以信任感、資訊透明度與操作效率作為設計核心，重新梳理金融服務的資訊層級。透過沉穩的品牌色彩、精準的版面比例與清晰的數據呈現，降低複雜金融資訊的閱讀門檻。將即時匯率、金融商品與服務入口融入一致的介面設計，在維持金融產業專業形象的同時，提供直覺且易於理解的數位服務體驗。",
+      "cover": "jack/public/media/works/hwatai-gallery.webp",
+      "coverAlt": "華泰銀行首頁的紅色導覽列、金色存款橫幅與金融服務入口。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/hwatai-cover.webp",
+          "alt": "華泰銀行首頁的紅色導覽列、金色存款橫幅與金融服務入口。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/hwatai-detail.webp",
+          "alt": "華泰銀行頁面中的外幣匯率表、金融服務與公告區塊。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/hwatai-page.webp",
+          "alt": "華泰銀行網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/hwatai-portrait.webp"
+    },
+    {
+      "id": "gws",
+      "order": 4,
+      "featured": false,
+      "title": "GWS CLOUD",
+      "subtitle": "將複雜的雲端技術轉化為清晰的服務體驗",
+      "category": "雲端服務網站",
+      "description": "從企業客戶的需求出發，將抽象的雲端技術與多元服務轉化為具備清晰脈絡的網站架構。透過高辨識度的品牌色彩、具專業感的影像及模組化介面設計，強化服務內容的閱讀效率。在科技感與人性化之間取得平衡，讓網站不僅是企業形象的展示平台，更是連結客戶需求與技術解決方案的重要入口。",
+      "cover": "jack/public/media/works/gws-cloud-gallery.webp",
+      "coverAlt": "GWS CLOUD 首頁使用客服人員照片，搭配深色與橙色的服務區塊。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/gws-cloud-cover.webp",
+          "alt": "GWS CLOUD 首頁使用客服人員照片，搭配深色與橙色的服務區塊。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/gws-cloud-detail.webp",
+          "alt": "橙色服務區塊下方，以圖文交錯呈現雲端服務與企業介紹。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/gws-cloud-page.webp",
+          "alt": "GWS CLOUD網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/gws-portrait.webp"
+    },
+    {
+      "id": "net",
+      "order": 5,
+      "featured": false,
+      "title": "淨零排放",
+      "subtitle": "以數位設計建立永續溝通的橋梁",
+      "category": "減碳資訊網站",
+      "description": "以全球永續發展為設計命題，將複雜的減碳議題、政策資訊與產業資源轉化為易於理解的數位內容。透過具象化的視覺符號、自然色彩與適度留白，建立兼具國際視野與專業感的網站形象。以使用者需求規劃資訊動線，降低專業知識的理解門檻，讓永續不再只是抽象理念，而是具備明確方向的行動資訊。",
+      "cover": "jack/public/media/works/net-zero-gallery.webp",
+      "coverAlt": "淨零排放首頁，以綠色地球和世界地圖呈現主視覺。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/net-zero-cover.webp",
+          "alt": "淨零排放首頁，以綠色地球和世界地圖呈現主視覺。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/net-zero-detail.webp",
+          "alt": "白色版面以圖文交錯的方式整理減碳評估與品牌商機資源。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/net-zero-page.webp",
+          "alt": "淨零排放網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/net-portrait.webp"
+    },
+    {
+      "id": "palcom",
+      "order": 6,
+      "featured": false,
+      "title": "Palcom",
+      "subtitle": "以突破框架的視覺語言詮釋戶外精神",
+      "category": "戶外品牌網站",
+      "description": "以自由、探索與突破作為品牌視覺的核心概念，透過大尺度動作攝影、深色基調與具張力的版面構成，營造沉浸式的網站體驗。將城市與自然環境的視覺反差融入內容敘事，使產品與戶外生活風格建立更深層的連結。跳脫傳統企業網站的制式框架，讓數位介面成為展現品牌態度與運動精神的延伸。",
+      "cover": "jack/public/media/works/palcom-gallery.webp",
+      "coverAlt": "Palcom 首頁的運動人物倒立於建築之間，下方銜接黑色的戶外選品區。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/palcom-cover.webp",
+          "alt": "Palcom 首頁的運動人物倒立於建築之間，下方銜接黑色的戶外選品區。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/palcom-detail.webp",
+          "alt": "深色戶外品牌頁面中，立槳划手站在海浪上的情境攝影。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/palcom-page.webp",
+          "alt": "Palcom網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/palcom-portrait.webp"
+    },
+    {
+      "id": "atdc",
+      "order": 7,
+      "featured": false,
+      "title": "ATDC",
+      "subtitle": "以使用者決策為核心的汽車交易體驗",
+      "category": "中古車交易平台",
+      "description": "從汽車選購的使用情境出發，以搜尋效率、資訊比較與決策流程作為網站設計重點。將車輛資訊、實車影像及價格整合為具一致性的卡片介面，建立清晰且具系統性的瀏覽架構。透過精準的資訊層級與直覺的操作動線，在專業形象與商業需求之間取得平衡，降低使用者探索車款與比較資訊的操作成本。",
+      "cover": "jack/public/media/works/atdc-gallery.webp",
+      "coverAlt": "ATDC 首頁的車輛搜尋列與精選車款。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/atdc-cover.webp",
+          "alt": "ATDC 首頁的車輛搜尋列與精選車款。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/atdc-detail.webp",
+          "alt": "頁面以汽車照片、車款名稱及價格排列精選車款。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/atdc-page.webp",
+          "alt": "ATDC網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/atdc-portrait.webp"
+    },
+    {
+      "id": "woodliving",
+      "order": 8,
+      "featured": false,
+      "title": "沃登家居",
+      "subtitle": "讓材質美學回歸真實生活",
+      "category": "木地板與家居網站",
+      "description": "以自然材質與生活美學作為設計主軸，透過細膩的木質色調、空間攝影與簡約版面，建立具溫度且富有質感的品牌形象。跳脫傳統建材網站以規格為主的呈現方式，將產品融入真實居家情境，讓使用者從生活角度理解材質特色。藉由視覺敘事與清晰的內容架構，傳遞品牌對空間品質與居住美學的重視。",
+      "cover": "jack/public/media/works/woodliving-gallery.webp",
+      "coverAlt": "沃登家居首頁以客廳、家具和木地板的攝影作為入口。",
+      "media": [
+        {
+          "type": "image",
+          "src": "jack/public/media/works/woodliving-cover.webp",
+          "alt": "沃登家居首頁以客廳、家具和木地板的攝影作為入口。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/woodliving-detail.webp",
+          "alt": "淺色木紋背景中的居家空間案例圖卡。"
+        },
+        {
+          "type": "image",
+          "src": "jack/public/media/works/woodliving-page.webp",
+          "alt": "沃登家居網站的完整首頁，由導覽列至頁尾。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/woodliving-portrait.webp"
+    },
+    {
+      "id": "easpnet",
+      "order": 9,
+      "featured": true,
+      "title": "數位通",
+      "subtitle": "建構面向未來的企業級數位服務平台",
+      "category": "雲端服務企業網站",
+      "description": "以企業數位轉型與科技服務整合為設計核心，重新梳理 AI 算力雲、資料中心、雲端應用、資訊安全及網路接取等服務架構。透過具前瞻性的科技視覺、系統化介面與明確的資訊層級，將高度專業的技術內容轉化為直覺的瀏覽體驗。兼顧企業品牌形象、服務探索及商業溝通需求，建立具備延展性的數位服務平台。",
+      "cover": "assets/work-studies/easpnet-cover.webp",
+      "coverAlt": "數位通首頁以人物特寫開場，下方展示 AI 算力雲服務。",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/work-studies/easpnet-cover.webp",
+          "alt": "數位通首頁以人物特寫開場，下方展示 AI 算力雲服務。"
+        },
+        {
+          "type": "image",
+          "src": "assets/work-studies/easpnet-page.webp",
+          "alt": "數位通完整首頁，包含服務分類、解決方案、成功案例與技術文章。"
+        }
+      ],
+      "tags": [],
+      "tools": [],
+      "poster": "assets/work-studies/easpnet-portrait.webp"
+    }
+  ],
+  "placeholders": [
+    {
+      "id": "pending-01",
+      "order": 1,
+      "featured": true,
+      "placeholder": true,
+      "title": "作品資料待補",
+      "subtitle": "展示位置 01",
+      "category": "PROJECT / 01",
+      "cover": null,
+      "media": [],
+      "description": "此處保留給 Kenny 的作品。作品名稱、設計目標、專案背景與代表畫面待補。",
+      "year": null,
+      "role": null,
+      "tools": [],
+      "tags": [
+        "內容待補"
+      ],
+      "url": null,
+      "layoutStudy": {
+        "src": "assets/work-studies/proof-02.webp",
+        "caption": "素材示意 · 室內空間頁面",
+        "alt": "排版素材示意，一張以沙發與木質書牆為主視覺的網站截圖。"
+      }
+    },
+    {
+      "id": "pending-02",
+      "order": 2,
+      "featured": true,
+      "placeholder": true,
+      "title": "作品資料待補",
+      "subtitle": "展示位置 02",
+      "category": "PROJECT / 02",
+      "cover": null,
+      "media": [],
+      "description": "此處保留給 Kenny 的作品。作品介紹、本人負責範圍與使用工具待補。",
+      "year": null,
+      "role": null,
+      "tools": [],
+      "tags": [
+        "內容待補"
+      ],
+      "url": null,
+      "layoutStudy": {
+        "src": "assets/work-studies/proof-01.webp",
+        "caption": "素材示意 · 橙色活動頁面",
+        "alt": "排版素材示意，一張以橙色、瓶身與綠色字樣構成的網站截圖。"
+      }
+    },
+    {
+      "id": "pending-03",
+      "order": 3,
+      "featured": true,
+      "placeholder": true,
+      "title": "作品資料待補",
+      "subtitle": "展示位置 03",
+      "category": "PROJECT / 03",
+      "cover": null,
+      "media": [],
+      "description": "此處保留給 Kenny 的作品。封面、圖片或影片、可公開內容與作品連結待補。",
+      "year": null,
+      "role": null,
+      "tools": [],
+      "tags": [
+        "內容待補"
+      ],
+      "url": null,
+      "layoutStudy": {
+        "src": "assets/work-studies/proof-06.webp",
+        "caption": "素材示意 · 建築與人物頁面",
+        "alt": "排版素材示意，一張以玻璃建築、人物和深色欄位構成的網站截圖。"
+      }
+    }
+  ]
+}

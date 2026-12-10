@@ -1,1927 +1,262 @@
 <!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0c0c0e">
-    <meta name="description" content="江昆達 Kenny 的十年設計選集。從品牌視覺、網頁設計到 UI/UX，讓想法成為清楚、流暢的數位體驗。">
-    <title>KENNY — The Gallery of Digital Experiences</title>
-    <link rel="preload" href="assets/images/entrance-reference.webp" fetchpriority="high" as="image">
-    <style>
+<html data-design="motion" lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B12">
+  <meta name="description" content="Kenny 的個人作品集。走進創作空間，瀏覽作品、認識 Kenny。">
+  <title>Kenny — 個人作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles/cursor-trail.css">
+<script type="module" src="scripts/cursor-trail.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/latin.css">
 
-/* 01. Design tokens and base */
-:root {
-  --base: #0c0c0e;
-  --ink: #eee5d6;
-  --muted: #b8afa2;
-  --gold: #d6b679;
-  --line: #d6b67938;
-  --serif: 'Noto Serif TC','Songti TC','PMingLiU',Georgia,serif;
-  --sans: Arial,'Noto Sans TC','PingFang TC',sans-serif;
-}
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: auto;
-  scrollbar-gutter: stable;
-  background: var(--base);
-  color: var(--ink);
-}
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.8;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: .3;
-  cursor: default;
-}
-a,button {
-  -webkit-tap-highlight-color: transparent;
-}
-a:focus-visible,button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 6px;
-}
-h1,h2,h3,h4,p {
-  margin: 0;
-}
-h1,h2,h3,h4 {
-  font-weight: 400;
-}
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-section[id] {
-  scroll-margin-top: 100px;
-}
-::selection {
-  background: var(--gold);
-  color: var(--base);
-}
-.skip {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 100;
-  transform: translateY(-150%);
-  background: var(--ink);
-  color: var(--base);
-  padding: 12px 18px;
-}
-.skip:focus {
-  transform: none;
-}
-.reading-progress {
-  position: fixed;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 2px;
-  background: var(--gold);
-  z-index: 80;
-  transform: scaleX(0);
-  transform-origin: left;
-}
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/modal.css">
 
-/* 02. Header */
-.site-header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 24px 4.4vw;
-  border-bottom: 1px solid transparent;
-  transition: background .3s,border-color .3s;
-}
-.site-header.scrolled {
-  background: #0c0c0ef2;
-  border-color: var(--line);
-  backdrop-filter: blur(12px);
-}
-.wordmark {
-  font-family: Georgia,serif;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -2px;
-}
-.wordmark>span {
-  display: block;
-  font: 12px/1.5 var(--sans);
-  letter-spacing: .14em;
-  margin-top: 9px;
-}
-.site-header nav {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-  margin-left: auto;
-  font-size: 14px;
-}
-.site-header nav a {
-  padding: 10px 0;
-}
-.site-header nav span {
-  font-size: 12px;
-  color: var(--muted);
-  margin-left: 5px;
-}
-.site-header nav a.active {
-  color: var(--gold);
-}
-.nav-contact {
-  border-bottom: 1px solid var(--gold);
-}
-.motion {
-  border: 1px solid var(--line);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.eyebrow,.topline {
-  font-size: 12px;
-  letter-spacing: .17em;
-  color: var(--gold);
-  line-height: 1.8;
-}
+  <script type="module" src="scripts/main.js"></script>
+  <link rel="stylesheet" href="styles/motion.css">
 
-/* 03. Scroll-driven entrance */
-.journey {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-}
-.stage {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-  overflow: clip;
-  isolation: isolate;
-  background: #070a10;
-  --intro-reveal: 1;
-}
-.cinema-scene {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  background: #080b11 url("assets/images/entrance-reference.webp") center/cover;
-}
-#cinema {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}
-.cinema-ready #cinema {
-  opacity: 1;
-}
-.cinema-copy-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg,#060a10cc 0%,#060a106b 38%,transparent 70%),linear-gradient(0deg,#060a1088,transparent 30%);
-  opacity: var(--intro-reveal);
-}
-.cinema-controls {
-  position: absolute;
-  right: 4.4vw;
-  bottom: 78px;
-  z-index: 9;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  color: #f7e4d1;
-}
-.cinema-controls button {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 44px;
-  padding: 0 0 0 4px;
-  border-bottom: 1px solid #f7e4d166;
-  font-size: 14px;
-  letter-spacing: .04em;
-  text-shadow: 0 1px 8px #000;
-}
-.cinema-controls button:hover {
-  color: #fff;
-  border-color: #fff;
-}
-.cinema-controls span {
-  font-variant-numeric: tabular-nums;
-}
-.cinema-controls[data-gallery="true"] {
-  display: none;
-}
-#intro-scroll-hint {
-  font-size: 14px;
-  text-shadow: 0 1px 8px #000;
-}
-#intro-time {
-  font: 12px/1.5 var(--sans);
-  letter-spacing: .12em;
-  opacity: .75;
-}
-.hero-copy {
-  position: absolute;
-  left: 7vw;
-  top: 27%;
-  max-width: 59vw;
-  will-change: opacity,transform;
-  z-index: 5;
-}
-.hero-copy h1 {
-  font-family: var(--serif);
-  font-size: clamp(40px,4.5vw,74px);
-  letter-spacing: .035em;
-  line-height: 1.5;
-  margin-top: 26px;
-}
-.hero-copy h1 span {
-  color: #f0d8a4;
-}
-.hero-en {
-  font-family: Georgia,serif;
-  font-style: italic;
-  font-size: clamp(21px,2vw,30px);
-  color: var(--gold);
-  margin-top: 14px;
-}
-.hero-lead {
-  color: #dbd1c1;
-  font-size: 16px;
-  margin-top: 24px;
-  line-height: 2;
-}
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  margin-top: 34px;
-}
-.primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-  min-height: 54px;
-  padding: 13px 22px;
-  background: linear-gradient(110deg,#e7d4ac,#bc985c);
-  color: #191813;
-  font-size: 16px;
-  transition: background .2s,transform .2s;
-}
-.primary:hover {
-  background: #f0dfbc;
-  transform: translateY(-2px);
-}
-.primary span {
-  font-size: 24px;
-}
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--gold);
-}
-.stage-bottom {
-  position: absolute;
-  bottom: 28px;
-  left: 4.4vw;
-  right: 4.4vw;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  letter-spacing: .08em;
-  color: #c1b49d;
-  gap: 20px;
-  z-index: 8;
-}
-.stage-progress {
-  width: 100px;
-  height: 2px;
-  background: #d6b67930;
-}
-.stage-progress i {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-}
+  <link rel="stylesheet" href="styles/contact-footer.css">
+  <link rel="stylesheet" href="styles/section-transitions.css">
+  <script type="module" src="scripts/contact-footer.js"></script>
+  <script type="module" src="scripts/footer-legal.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#S02" data-copy="ui.skip">跳至作品畫廊</a>
+  <header id="S00" class="site-header hero-v2-navigation" data-section="S00">
+    <a class="brand" href="#S01" aria-label="Kenny Jiang 首頁">
+      <span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="kj-logo" viewBox="0 0 720 237" aria-hidden="true" focusable="false">
 
-/* 04. Featured gallery */
-.gallery {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#07090fb3,#07090f3d 70%,#07090fcc);
-  opacity: 0;
-  z-index: 6;
-}
-.gallery-heading {
-  position: absolute;
-  top: 16%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  padding: 0 20px;
-}
-.gallery-heading h2 {
-  font-family: var(--serif);
-  font-size: clamp(30px,3.3vw,52px);
-  line-height: 1.5;
-  margin: 18px 0 10px;
-  text-shadow: 0 2px 20px #0009;
-}
-.gallery-heading>p:last-child {
-  font-size: 15px;
-  color: #e5d7c8;
-}
-.arc {
-  position: absolute;
-  top: 44%;
-  height: 300px;
-  width: 100%;
-  touch-action: pan-y;
-}
-.art-card {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: clamp(260px,25vw,380px);
-  padding: 0;
-  text-align: left;
-  will-change: transform,opacity;
-}
-.art-frame {
-  display: block;
-  border: 1px solid #c9a669;
-  padding: 8px;
-  background: linear-gradient(135deg,#3d3526,#121211 45%,#4a3a21);
-  box-shadow: 0 20px 40px #000a,0 0 0 4px #0a090a,0 0 0 5px #b3945545;
-  transition: box-shadow .3s;
-}
-.art-frame img,.art-frame .brand-cover {
-  height: 210px;
-  object-fit: contain;
-  background: #101113;
-}
-.art-card.current .art-frame {
-  box-shadow: 0 24px 55px #000c,0 0 35px #d6b6792b,0 0 0 4px #0a090a,0 0 0 5px #e4c38b;
-}
-.art-card-title {
-  display: block;
-  font-family: Georgia,var(--serif);
-  font-size: 25px;
-  margin-top: 15px;
-}
-.art-category {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-.gallery-controls {
-  position: absolute;
-  bottom: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  white-space: nowrap;
-}
-.gallery-controls button {
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  font-size: 23px;
-  background: #11111177;
-}
-.gallery-controls button:hover:not(:disabled) {
-  border-color: var(--gold);
-}
-#counter {
-  font: 20px Georgia,serif;
-  color: var(--gold);
-  min-width: 70px;
-  text-align: center;
-}
-.gallery-controls>a {
-  position: absolute;
-  left: calc(100% + 35px);
-  font-size: 13px;
-  padding: 12px 0;
-}
-.motion-ready .journey {
-  height: 680svh;
-}
-.motion-ready .stage {
-  position: sticky;
-  top: 0;
-}
+<defs><path id="kj-shape" fill-rule="evenodd" d="M679.67 111.00L672.33 111.00L672.00 110.67L670.33 111.00L646.00 111.00L644.33 112.00L643.33 113.33L643.00 115.33L641.33 118.33L642.33 119.33L649.33 119.33L650.67 119.00L651.33 120.33L649.00 123.33L644.33 128.00L637.33 137.33L634.67 142.00L633.33 143.33L633.00 145.33L630.33 149.33L630.00 150.67L630.33 151.00L637.00 145.67L639.33 144.33L641.00 142.67L645.33 139.67L647.33 137.67L651.33 134.67L652.33 134.33L665.00 121.67L670.33 121.33L671.00 120.67L674.67 120.33L676.00 119.67L678.33 117.33L677.67 116.33L675.67 116.33L674.67 115.33L679.33 112.33Z M543.33 99.67L543.67 100.67L542.00 103.33L542.00 104.33L539.00 110.67L537.67 111.67L536.33 111.33L531.67 111.67L531.33 110.33L542.33 100.00Z M174.00 128.67L176.00 131.33L179.33 134.33L183.00 134.00L183.33 133.67L191.33 133.33L193.33 132.67L198.33 132.67L203.33 131.67L207.33 131.67L211.33 130.67L219.33 130.33L224.00 129.33L229.33 129.33L231.33 128.67L235.33 125.33L234.33 124.33L234.33 123.33L237.33 120.33L237.67 119.00L237.00 118.67L226.00 119.00L224.67 119.67L210.67 120.00L210.33 120.33L206.33 120.33L203.00 121.00L200.00 121.00L199.33 120.00L203.33 116.33L211.00 116.00L212.67 115.33L218.00 115.00L218.33 114.67L226.33 114.67L231.67 113.33L235.00 113.33L235.33 113.67L238.67 110.33L239.67 108.33L241.33 106.33L241.00 105.67L240.33 105.33L232.33 105.33L232.00 105.00L216.33 105.00L215.33 104.33L215.33 103.33L218.33 100.67L231.33 100.67L234.33 99.67L246.33 99.33L249.33 98.67L255.33 98.33L258.33 95.33L258.33 95.00L256.67 94.33L256.67 93.33L258.67 92.33L261.67 89.33L261.33 89.00L244.67 89.00L244.33 89.33L205.67 89.00L194.00 103.67L192.00 105.67L192.33 107.00L195.33 107.67L197.33 109.33L196.33 110.00L191.67 109.67L191.33 109.33L189.67 110.00L185.00 115.00L179.33 122.33L178.33 122.67L177.00 124.67L174.00 127.67Z M316.33 87.67L310.33 88.33L309.33 89.00L304.00 89.67L302.00 90.33L298.33 94.33L294.33 99.33L294.00 100.33L284.67 111.67L282.00 116.00L281.33 116.00L280.67 115.33L281.00 114.00L280.67 110.33L279.67 107.33L279.33 104.33L278.33 102.67L278.33 99.00L277.67 97.67L277.00 94.00L275.67 92.33L272.67 91.00L270.67 89.00L269.33 89.00L256.67 104.67L252.00 111.33L241.00 124.33L237.33 130.00L237.00 131.33L235.33 133.33L236.33 134.33L237.33 134.33L243.33 132.67L246.00 132.67L249.33 132.00L253.67 127.33L259.67 119.33L260.67 118.67L265.33 113.00L267.00 116.00L269.00 123.33L269.00 124.67L269.67 126.00L269.67 127.33L270.67 129.00L272.00 133.00L272.33 133.33L277.00 133.33L277.33 133.67L281.33 133.67L282.00 133.33L286.67 127.67L287.67 125.67L291.33 121.33L291.67 120.33L293.33 118.67L297.67 112.33L301.33 108.33L301.67 107.33L303.33 105.67L306.33 101.33L308.67 99.00L310.33 96.33L312.67 94.00L313.00 93.00L316.67 88.33Z M624.67 87.33L623.67 87.67L620.00 87.33L617.33 89.00L616.00 89.00L614.67 89.67L611.33 90.33L602.00 102.67L600.33 104.33L600.00 105.33L593.00 113.67L593.00 114.33L591.33 116.00L590.67 115.67L590.67 113.67L589.67 110.67L589.67 108.67L588.67 106.33L588.67 104.33L587.67 102.00L587.67 100.33L586.67 97.33L586.67 95.33L585.67 93.67L579.67 88.33L578.33 88.00L568.00 101.67L566.33 103.33L565.67 104.67L562.33 108.33L561.67 109.67L561.00 110.00L559.00 113.33L556.33 116.33L556.00 117.33L552.00 122.67L550.33 124.33L548.00 128.33L548.00 129.33L545.00 133.33L545.33 134.00L549.67 133.67L553.33 132.67L557.33 132.67L559.33 131.67L562.67 128.33L572.00 116.00L575.33 112.67L576.00 113.33L576.33 116.33L578.00 120.67L578.00 122.33L579.00 124.67L579.33 127.67L580.00 128.33L580.00 129.67L581.33 133.00L584.33 133.67L591.67 133.67L592.33 133.33L599.67 123.67L603.67 117.33L607.67 112.67L611.67 107.33L612.67 105.33L614.33 103.67L615.67 101.33L621.33 94.33L623.67 89.33L624.67 88.33Z M369.67 87.33L366.33 87.33L366.00 87.67L362.00 88.00L355.33 90.00L347.00 100.33L342.67 106.67L337.33 113.00L335.33 116.67L334.33 115.67L333.33 109.33L332.67 108.00L332.67 106.67L331.67 104.67L331.67 102.33L330.67 98.33L330.67 96.33L329.67 93.33L326.00 91.00L324.00 88.67L323.33 88.33L322.33 88.67L314.00 99.67L312.33 101.33L311.67 102.67L310.00 104.33L308.67 106.67L302.00 115.33L296.33 122.00L294.00 125.67L292.33 127.33L291.00 129.67L291.00 130.33L288.33 133.33L288.33 134.33L291.33 134.33L292.33 133.67L296.33 133.33L297.33 132.67L300.00 132.67L303.00 131.67L307.33 127.33L307.67 126.33L311.33 122.33L312.67 120.00L318.67 113.33L319.33 113.33L320.00 114.00L320.00 115.33L321.00 117.67L321.00 119.00L322.67 124.00L322.67 125.33L325.33 132.67L326.00 133.33L335.00 133.33L335.33 133.67L336.33 133.33L336.67 132.33L338.67 130.00L338.67 129.33L340.67 127.33L349.67 115.33L351.67 112.00L353.67 110.00L361.67 99.00L363.33 97.33L363.67 96.33L365.67 94.33L366.67 92.33L369.67 88.33Z M523.00 87.33L522.33 86.67L512.67 86.67L512.33 87.00L499.33 87.00L496.00 87.67L489.67 87.67L489.00 88.00L486.00 93.00L484.00 95.00L481.33 98.67L482.00 99.33L490.67 99.33L491.33 100.33L489.33 102.33L487.00 106.00L483.00 110.67L480.00 115.33L473.33 123.67L472.67 124.00L469.67 124.00L465.67 125.00L462.67 125.00L460.00 128.00L459.67 130.33L456.33 134.00L456.00 135.33L457.00 136.00L459.00 136.00L459.33 135.67L469.33 135.33L470.33 134.67L478.33 134.67L478.67 134.33L484.33 134.33L484.67 134.00L487.67 134.00L488.33 133.67L494.67 124.33L493.67 123.67L487.67 123.67L487.33 124.00L486.67 123.33L489.67 118.33L496.67 109.67L502.67 101.00L504.33 99.33L515.33 97.67L518.67 94.33L519.00 93.67L518.67 92.33L521.67 89.33Z M424.67 87.33L424.33 87.00L422.67 87.00L422.33 87.33L407.00 87.00L402.67 89.67L400.33 92.00L396.33 95.00L394.33 96.00L386.33 102.33L381.67 105.33L380.67 104.67L380.67 103.00L382.67 96.67L382.67 95.33L383.33 94.33L383.67 92.33L385.33 88.33L385.33 87.00L384.67 86.67L380.00 87.00L377.00 88.00L372.00 91.00L370.00 94.67L370.00 109.33L375.00 113.33L378.67 113.67L382.00 111.67L383.00 111.67L383.33 112.33L381.00 113.67L375.33 119.33L372.67 122.67L366.00 129.00L360.33 135.67L357.33 138.33L357.00 139.33L359.00 140.33L359.00 141.67L356.67 144.67L356.00 145.00L353.00 149.67L348.33 155.33L347.00 157.67L345.33 159.33L344.00 161.67L342.00 164.00L342.00 164.67L354.33 152.67L355.33 152.33L357.00 150.67L358.33 150.33L364.33 145.67L365.00 145.67L367.33 143.67L368.33 143.33L380.33 132.67L388.00 125.33L388.67 123.00L390.33 122.67L405.33 107.67L407.33 106.33L414.00 99.67L419.33 95.33L419.33 94.00L418.67 93.33L422.33 89.67L424.33 88.33Z M682.00 87.33L680.33 86.33L668.33 86.33L665.33 87.00L653.33 87.33L653.00 87.67L648.67 87.67L648.33 88.00L635.67 88.00L631.33 89.33L623.33 98.00L621.00 101.33L617.33 105.33L615.00 108.67L615.00 109.33L611.33 112.33L608.67 115.33L608.33 117.33L609.00 118.00L609.67 120.67L613.33 126.67L617.33 130.33L621.00 132.67L622.00 133.00L633.33 132.67L638.33 130.67L641.33 128.33L645.33 124.33L646.67 122.00L646.33 121.67L644.67 121.67L637.67 123.00L633.67 123.00L633.33 123.33L632.33 123.00L631.67 122.33L629.67 117.67L628.00 115.67L628.33 114.67L630.00 112.67L637.33 105.67L640.00 103.67L642.33 102.67L653.00 101.67L653.33 101.33L656.33 101.33L658.33 100.67L673.00 100.00L674.33 99.33L677.67 95.00L678.33 92.67L682.33 88.33Z M558.67 91.00L557.33 89.33L554.33 87.33L552.33 87.00L551.67 86.33L550.33 86.00L547.00 87.33L540.00 93.67L534.33 98.00L533.33 98.33L531.33 100.33L530.00 101.00L524.33 106.00L517.33 111.33L512.33 112.00L508.00 114.00L504.00 117.00L503.33 118.00L503.33 118.67L504.67 119.67L507.00 119.33L508.00 120.33L498.67 128.00L495.33 131.33L489.00 139.33L484.00 144.33L484.33 144.67L485.33 144.33L487.00 142.67L487.67 142.67L490.67 140.67L491.33 140.67L492.33 139.67L495.67 137.67L497.00 137.33L499.33 135.67L500.33 135.67L502.00 134.67L505.33 133.67L515.33 125.33L521.33 119.67L523.33 118.67L528.67 118.67L529.00 118.33L532.33 118.33L532.67 118.00L534.33 118.00L534.67 118.33L534.67 119.33L534.00 120.00L534.00 120.67L530.00 129.00L530.00 130.00L530.67 131.00L531.33 133.67L531.67 133.33L534.67 133.33L537.00 132.33L540.00 132.33L540.33 132.67L542.33 131.67L545.67 126.33L548.67 119.33L549.00 117.67L552.67 114.33L553.67 112.67L553.67 112.00L552.33 111.00L552.33 110.33L554.00 106.67L554.67 106.00L556.67 101.00L557.67 99.67L559.67 94.33L558.67 93.33Z M521.33 59.00L518.33 58.33L513.33 58.33L513.00 58.67L505.33 59.00L505.00 59.33L495.33 59.33L495.00 59.67L485.67 59.67L485.33 60.00L446.00 60.00L445.33 60.33L439.00 67.67L438.33 69.33L435.33 72.33L435.33 73.33L441.00 76.00L452.00 76.00L452.33 75.67L456.00 75.67L456.33 75.33L466.67 75.33L467.33 76.00L467.00 77.33L465.00 79.00L460.00 85.33L457.33 88.00L448.00 99.33L442.33 105.33L441.00 107.33L423.67 124.33L416.33 130.00L410.67 135.00L407.67 137.00L402.00 142.00L395.00 147.00L394.67 147.67L391.33 150.00L389.33 152.00L380.00 159.00L379.67 159.67L372.00 165.00L371.67 165.67L364.33 171.00L358.67 176.00L350.00 182.00L349.00 183.33L348.33 183.33L349.33 183.33L350.00 182.67L351.33 182.67L355.67 180.00L359.00 178.67L363.67 175.67L366.67 174.67L368.00 173.67L371.00 172.67L372.00 171.67L372.67 171.67L376.00 169.67L381.00 167.67L386.00 164.67L386.67 164.67L388.00 163.67L388.67 163.67L390.00 162.67L390.67 162.67L392.00 161.67L396.67 159.67L397.67 158.67L398.33 158.67L399.00 158.00L400.33 157.67L403.67 155.67L404.33 155.67L408.67 152.67L410.33 152.33L412.67 150.67L413.33 150.67L416.33 148.67L417.00 148.67L422.33 145.67L423.33 145.67L424.67 144.67L426.67 144.33L429.33 142.67L430.33 142.67L431.00 142.00L432.33 141.67L433.33 140.67L434.00 140.67L437.00 138.67L438.33 138.33L439.33 137.33L442.33 135.67L463.33 110.33L463.67 109.33L469.67 102.33L480.67 87.67L482.67 84.33L484.33 82.67L487.67 78.00L490.00 75.67L499.00 75.00L499.33 74.67L501.67 74.67L504.67 74.00L508.00 74.00L510.33 73.33L517.33 66.33L517.33 65.33L516.33 64.33L520.67 60.33Z M216.33 56.33L215.33 57.00L214.33 57.00L212.67 58.00L211.00 58.33L210.33 59.00L205.33 61.00L204.33 62.00L203.33 62.00L199.00 64.00L197.33 64.00L196.67 63.33L202.33 59.33L202.33 58.33L199.00 58.00L196.67 59.00L194.00 59.33L193.33 60.00L191.00 60.33L190.33 61.00L189.33 61.00L185.67 62.67L180.00 64.33L179.33 65.00L178.33 65.00L176.67 66.00L175.67 66.00L174.00 67.00L172.33 67.33L171.67 68.00L170.00 68.33L166.33 70.33L165.33 70.33L164.00 71.33L163.00 71.33L158.33 74.00L157.33 74.00L155.00 75.33L152.00 76.33L149.33 78.00L148.67 78.00L137.67 83.67L137.00 83.67L130.00 87.33L129.33 87.33L128.67 88.00L123.67 90.33L118.67 93.67L118.00 93.33L118.00 92.33L121.33 88.67L133.67 71.67L133.00 68.33L132.33 68.00L112.00 68.00L111.33 68.33L95.00 90.00L94.00 92.00L90.33 96.33L90.00 97.33L85.33 103.67L84.00 105.00L83.67 106.33L84.67 107.33L84.00 109.00L79.00 115.33L74.00 123.00L69.00 129.00L68.00 131.00L53.00 150.67L53.00 151.33L51.00 153.33L48.00 157.33L47.00 159.33L45.00 161.33L40.00 168.33L40.67 168.67L42.33 167.67L50.67 159.67L55.67 155.67L57.67 153.00L66.33 143.67L70.67 142.33L71.67 141.67L73.00 141.67L74.33 140.67L77.33 139.67L78.33 138.67L81.33 137.67L84.67 135.67L86.33 135.33L87.00 134.67L90.33 133.33L93.33 130.33L94.00 129.00L101.33 120.67L105.67 114.33L110.33 109.33L111.33 110.00L111.00 111.33L111.33 112.33L114.00 114.33L115.33 114.67L117.67 116.33L119.00 116.67L127.67 121.67L128.33 121.67L130.33 123.33L131.67 123.67L136.67 126.67L137.67 127.67L140.00 128.67L145.67 132.67L148.33 133.67L152.67 136.67L153.33 136.67L158.67 139.67L159.67 140.67L162.33 141.67L164.67 143.33L168.00 144.67L174.00 148.33L177.33 149.67L178.33 150.67L181.00 151.67L183.33 153.33L184.67 153.67L185.33 154.33L186.67 154.67L193.33 158.33L194.67 158.67L196.33 158.00L209.33 165.67L210.00 165.67L219.33 170.67L220.33 170.67L220.00 170.00L218.33 169.00L214.33 165.33L213.00 164.67L212.67 164.00L196.00 153.00L194.67 150.67L189.67 146.00L184.33 143.00L178.67 139.00L170.33 134.33L165.67 131.00L158.00 127.00L151.00 122.67L150.00 121.33L150.67 119.33L147.67 114.33L139.67 105.00L135.00 100.33L136.33 98.67L147.33 94.33L151.00 92.33L151.67 92.33L152.33 91.67L156.67 90.00L160.00 88.00L166.67 85.33L167.33 84.67L178.33 80.33L182.67 78.33L183.33 77.67L189.33 75.33L190.67 74.33L200.67 70.33L207.33 65.67L206.67 65.00L203.33 65.00L202.67 64.33L203.33 63.67L207.33 62.33L214.33 58.67L215.33 57.67L216.33 57.33Z"/>
+<clipPath id="kj-cut-1"><path d="M0 0H720V99H0Z M0 105H720V140H0Z M0 144H720V237H0Z"/></clipPath>
+<clipPath id="kj-cut-2"><path d="M0 0H720V94H0Z M0 105H720V131H0Z M0 139H720V237H0Z"/></clipPath>
+<clipPath id="kj-strip-a"><rect x="0" y="94" width="720" height="11"/></clipPath>
+<clipPath id="kj-strip-b"><rect x="0" y="131" width="720" height="13"/></clipPath></defs>
+<use class="red" href="#kj-shape" fill="#ff003c"/>
+<use class="cyan" href="#kj-shape" fill="#00efff"/>
+<use class="base" href="#kj-shape" fill="#FCFB09"/>
+<g class="slice-a"><use href="#kj-shape" clip-path="url(#kj-strip-a)" fill="#FCFB09"/></g>
+<g class="slice-b"><use href="#kj-shape" clip-path="url(#kj-strip-b)" fill="#FCFB09"/></g>
+<g class="signal" fill="none" stroke-linecap="butt"><path d="M22 103H127 M539 137H710" stroke="#00efff" stroke-width="1.3"/><path d="M44 105H145 M568 145H718" stroke="#ff003c" stroke-width="1.2"/></g>
+</svg></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+      <span class="visually-hidden" data-copy="hero.interface.menu">主要導覽</span>
+      <svg class="menu-frame" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <polygon points=".75,.75 36,.75 47.25,12 47.25,47.25 12,47.25 .75,36" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="menu-scan" aria-hidden="true"></span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav id="main-navigation" class="main-nav" aria-label="主要導覽">
+      <a href="#S02" data-copy="hero.interface.work">Work</a>
+      <a href="#S04" data-copy="hero.interface.about">About</a>
+      <a href="#S05" data-copy="hero.interface.services">Services</a>
+      <a href="#S08" data-copy="hero.interface.contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+<section id="S01" class="scan-hero" aria-labelledby="hero-title"><div class="signal-field" aria-hidden="true"></div><button type="button" class="cyber-portrait" aria-pressed="false"><span class="visually-hidden" data-copy="hero.reveal">探索機械肖像（概念合成）</span></button><div class="hero-copy">
+          <p class="hero-eyebrow" data-copy="hero.eyebrow">WEB · VISUAL · EXPERIENCE</p>
+          <h1 id="hero-title" data-copy="hero.title">每一次創造，
+皆是新世界的序章。</h1>
+          <p class="hero-description" data-copy="hero.description">讓想像有形，讓設計成為可感知的體驗。</p>
+          <div class="hero-actions">
+            <a class="hero-primary" href="#S02"><span data-copy="hero.cta">探索創作旅程</span></a>
 
-/* 05. Work collection */
-.section {
-  padding: 90px 7vw 110px;
-}
-.collection {
-  background: #111113;
-  position: relative;
-}
-.topline {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 23px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  margin: 64px 0 58px;
-}
-.section-heading h2,.about h2,.contact h2 {
-  font-family: var(--serif);
-  font-size: clamp(34px,3.7vw,56px);
-  line-height: 1.6;
-  letter-spacing: .03em;
-}
-.section-heading p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 2;
-}
-.small {
-  font-size: 12px!important;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 15px;
-}
-.work-row {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 35px 180px 1fr 180px 30px;
-  gap: 28px;
-  align-items: center;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
-  text-align: left;
-  transition: background .3s;
-}
-.work-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.work-row:hover {
-  background: #d6b67908;
-}
-.row-num {
-  font: 22px Georgia,serif;
-  color: var(--gold);
-}
-.row-image {
-  overflow: hidden;
-  aspect-ratio: 1.7;
-  background: #202020;
-}
-.row-image img {
-  height: 100%;
-  object-fit: cover;
-  transition: transform .6s;
-}
-.work-row:hover img {
-  transform: scale(1.06);
-}
-.row-title {
-  display: block;
-  font: clamp(23px,2.3vw,33px)/1.5 Georgia,var(--serif);
-}
-.row-sub {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.row-cat {
-  font-size: 12px;
-  color: var(--muted);
-}
-.row-arrow {
-  font-size: 26px;
-  color: var(--gold);
-}
-.brand-cover {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #9bbdd0;
-  background: linear-gradient(135deg,#173746,#0a171f);
-  font: 24px/1.5 Georgia,serif;
-  letter-spacing: .05em;
-}
-.brand-cover small {
-  font: 11px var(--sans);
-  letter-spacing: .14em;
-  margin-top: 8px;
-}
-
-/* 06. Profile and capabilities */
-.about {
-  display: grid;
-  grid-template-columns: .95fr 1.05fr;
-  align-items: center;
-  gap: 8vw;
-  background: radial-gradient(ellipse at 10% 70%,#2b251c70,transparent 65%),#0d0d0f;
-  border-block: 1px solid var(--line);
-}
-.identity {
-  position: relative;
-  padding: 30px;
-  border: 1px solid #a689505e;
-  background: linear-gradient(140deg,#40332330,#111112 55%,#47392138);
-  box-shadow: inset 0 0 0 9px #0c0c0c,0 25px 70px #0006;
-  min-width: 0;
-}
-.identity-top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  gap: 20px;
-}
-.identity-center {
-  padding: 42px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.identity-word {
-  font: clamp(180px,22vw,340px)/1 Georgia,serif;
-  color: var(--gold);
-  text-shadow: 1px 1px #ffdf9e,-2px -2px #443b2b;
-  letter-spacing: -15px;
-}
-.identity-sub {
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: .22em;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 22px;
-}
-.identity-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 28px;
-  gap: 20px;
-}
-.identity-foot>span:first-child {
-  font-family: var(--serif);
-  font-size: 24px;
-}
-.identity-foot>span:last-child {
-  font: 44px Georgia,serif;
-}
-.identity-foot small {
-  display: block;
-  font: 12px/2 var(--sans);
-  letter-spacing: .06em;
-  color: var(--muted);
-  margin-top: 5px;
-}
-.plus {
-  font-size: 25px;
-  color: var(--gold);
-}
-.about-copy h2 {
-  font-size: clamp(29px,2.9vw,43px);
-  margin: 24px 0;
-}
-.name {
-  display: block;
-  font: clamp(70px,7.3vw,115px)/1.1 Georgia,serif;
-  letter-spacing: .02em;
-  color: #eddcb8;
-  margin: 16px 0 30px;
-}
-.capabilities {
-  background: #111113;
-}
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 42px;
-}
-.skills-grid article {
-  border-top: 1px solid var(--line);
-  padding-top: 25px;
-}
-.index {
-  font: 24px Georgia,serif;
-  color: var(--gold);
-}
-.skills-grid h3 {
-  font: 26px/1.5 Georgia,serif;
-  margin: 25px 0 18px;
-}
-.skills-grid p {
-  color: #c0b8aa;
-  font-size: 16px;
-}
-.skills-grid small {
-  display: block;
-  font-size: 12px;
-  color: var(--gold);
-  margin-top: 25px;
-}
-.approach {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 8vw;
-  margin-top: 95px;
-  padding-top: 60px;
-  border-top: 1px solid var(--line);
-}
-.approach h3 {
-  font: 30px/1.7 var(--serif);
-  margin-top: 22px;
-}
-.approach ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.approach li {
-  padding: 25px 0;
-  border-bottom: 1px solid var(--line);
-}
-.approach li:first-child {
-  padding-top: 0;
-}
-.approach li>span {
-  font-size: 12px;
-  color: var(--gold);
-  letter-spacing: .12em;
-}
-.approach h4 {
-  font: 22px/1.7 var(--serif);
-  margin: 12px 0 9px;
-}
-.approach p {
-  font-size: 15px;
-  color: var(--muted);
-}
-
-/* 07. Contact and footer */
-.contact {
-  position: relative;
-  text-align: center;
-  background: linear-gradient(#17140eed,#221c12e6),url("assets/images/gallery.webp") center 65%/cover;
-  border-top: 1px solid var(--line);
-  padding-block: 110px 100px;
-}
-.contact h2 {
-  margin-top: 30px;
-  font-size: clamp(35px,4.5vw,68px);
-}
-.contact-lead {
-  font-size: 16px;
-  color: #c9bcaa;
-  margin: 28px 0 38px;
-  line-height: 2.2;
-}
-.contact-information {
-  width: min(430px,100%);
-  margin: auto;
-  border: 1px solid #bd9a6259;
-  padding: 20px 24px;
-  background: #bda27308;
-}
-.contact-information>span {
-  font-size: 12px;
-  color: var(--gold);
-  letter-spacing: .12em;
-}
-.contact-information p {
-  font-family: var(--serif);
-  font-size: 20px;
-  margin-top: 9px;
-}
-.contact-note {
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: .12em;
-  margin-top: 30px;
-}
-footer {
-  padding: 40px 7vw;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  border-top: 1px solid var(--line);
-}
-footer p,footer>a:last-child {
-  font-size: 12px;
-  color: var(--muted);
-}
-footer>a:last-child {
-  padding: 12px 0;
-}
-
-/* 08. Project dialog */
-dialog {
-  color: var(--ink);
-  background: #141416;
-  border: 1px solid #bfa16d70;
-  padding: 0;
-  width: min(1100px,calc(100% - 60px));
-  max-height: calc(100svh - 60px);
-  overflow: auto;
-  box-shadow: 0 30px 100px #000b;
-}
-dialog[open] {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-}
-dialog::backdrop {
-  background: #020203d6;
-  backdrop-filter: blur(9px);
-}
-.dialog-close {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  width: 44px;
-  height: 44px;
-  background: #0d0d0ee6;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  font-size: 28px;
-  z-index: 1;
-}
-.dialog-visual {
-  background: #0d0d0f;
-  display: flex;
-  align-items: center;
-  padding: 28px;
-  min-height: 430px;
-}
-.dialog-visual img {
-  max-height: 65svh;
-  object-fit: contain;
-}
-.dialog-visual .brand-cover {
-  width: 100%;
-  height: 300px;
-}
-.dialog-copy {
-  padding: 70px 36px 35px;
-}
-.dialog-copy h2 {
-  font: 36px/1.3 Georgia,var(--serif);
-  margin: 16px 0;
-  overflow-wrap: anywhere;
-}
-.dialog-subtitle {
-  color: var(--gold);
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-.dialog-copy>p {
-  font-size: 15px;
-  line-height: 2;
-  color: #c6bdad;
-}
-.project-facts {
-  margin: 25px 0;
-  border-top: 1px solid var(--line);
-}
-.project-facts>div {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-}
-.project-facts dt {
-  font-size: 12px;
-  color: var(--gold);
-  letter-spacing: .1em;
-}
-.project-facts dd {
-  margin: 4px 0 0;
-  font-size: 14px;
-}
-.dialog-copy .primary {
-  display: flex;
-}
-.dialog-contact {
-  margin-top: 14px;
-  display: flex;
-  justify-content: center;
-}
-body.dialog-open {
-  overflow: hidden;
-}
-
-/* 09. Motion and accessibility */
-.can-reveal .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .7s,transform .7s;
-}
-.can-reveal .reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-.motion-paused .reveal {
-  opacity: 1!important;
-  transform: none!important;
-}
-.about-copy .role {
-  font-size: 12px;
-  letter-spacing: .15em;
-  color: var(--gold);
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  line-height: 2.1;
-  margin-bottom: 24px;
-}
-.about-copy>p:not(.eyebrow):not(.role) {
-  font-size: 16px;
-  line-height: 2.1;
-  color: #c7bfb2;
-  margin-bottom: 24px;
-}
-.motion-paused *,.motion-paused *::before,.motion-paused *::after {
-  transition: none!important;
-  animation: none!important;
-}
-[hidden] {
-  display: none !important;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-.row-image .brand-cover small {
-  display: none;
-}
-
-/* 10. Responsive layout */
-@media (min-width:1600px) {
-  .arc {
-    top: 45%;
-  }
-  .art-frame img,.art-frame .brand-cover {
-    height: 250px;
-  }
-}
-@media (max-width:1100px) {
-  .site-header nav {
-    gap: 22px;
-  }
-  .work-row {
-    grid-template-columns: 28px 140px 1fr 24px;
-    gap: 20px;
-  }
-  .row-cat {
-    display: none;
-  }
-  .about {
-    gap: 5vw;
-  }
-  .identity {
-    padding: 23px;
-  }
-  .identity-foot {
-    flex-wrap: wrap;
-  }
-  .skills-grid {
-    gap: 25px;
-  }
-  .skills-grid h3 {
-    font-size: 23px;
-  }
-}
-@media (max-width:1100px) and (min-width:769px) {
-  .hero-lead {
-    max-width: 430px;
-  }
-}
-@media (max-height:800px) and (min-width:769px) {
-  .hero-copy h1 {
-    margin-top: 18px;
-  }
-  .hero-en {
-    margin-top: 8px;
-  }
-  .hero-lead {
-    margin-top: 16px;
-  }
-  .hero-actions {
-    margin-top: 22px;
-  }
-  .gallery-heading {
-    top: 15%;
-  }
-  .gallery-heading h2 {
-    font-size: 36px;
-  }
-  .arc {
-    top: 43%;
-  }
-  .art-frame img,.art-frame .brand-cover {
-    height: 175px;
-  }
-  .art-card-title {
-    font-size: 22px;
-  }
-}
-@media (max-width:768px) {
-  section[id] {
-    scroll-margin-top: 90px;
-  }
-  .site-header {
-    padding: 19px 5vw;
-    gap: 10px;
-  }
-  .wordmark {
-    font-size: 32px;
-  }
-  .wordmark>span,.site-header nav span,.scroll-cue {
-    display: none;
-  }
-  .site-header nav {
-    gap: 17px;
-    font-size: 13px;
-  }
-  .motion {
-    font-size: 14px;
-  }
-  .journey,.stage {
-    min-height: 620px;
-  }
-  .hero-copy {
-    top: 20%;
-    max-width: none;
-    right: 7vw;
-  }
-  .hero-copy .eyebrow {
-    letter-spacing: .08em;
-  }
-  .hero-copy h1 {
-    font-size: clamp(33px,8vw,54px);
-    margin-top: 18px;
-    line-height: 1.65;
-  }
-  .hero-en {
-    font-size: 21px;
-    margin-top: 12px;
-  }
-  .hero-lead {
-    font-size: 15px;
-    max-width: 100%;
-    line-height: 1.9;
-    margin-top: 15px;
-  }
-  .hero-lead br,.contact-lead br {
-    display: none;
-  }
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 26px;
-  }
-  .hero-actions .primary {
-    padding: 12px 14px;
-    gap: 14px;
-  }
-  .hero-actions .text-link {
-    font-size: 12px;
-  }
-  .cinema-copy-shade {
-    background: linear-gradient(180deg,#080b10ab 0%,#080b10ad 56%,#080b1022),linear-gradient(90deg,#080b1088,transparent);
-  }
-  .cinema-controls {
-    left: 7vw;
-    right: 7vw;
-    bottom: 75px;
-    column-gap: 16px;
-    row-gap: 4px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  #intro-scroll-hint {
-    width: 100%;
-    order: -1;
-  }
-  .cinema-controls button {
-    gap: 14px;
-  }
-  .stage-bottom {
-    left: 7vw;
-    right: 7vw;
-    bottom: 25px;
-  }
-  .gallery-heading {
-    top: 17%;
-  }
-  .gallery-heading h2 {
-    font-size: 28px;
-    margin-top: 14px;
-  }
-  .gallery-heading>p:last-child {
-    font-size: 14px;
-  }
-  .arc {
-    top: 40%;
-    height: 260px;
-  }
-  .art-card {
-    width: 260px;
-  }
-  .art-frame img,.art-frame .brand-cover {
-    height: 165px;
-  }
-  .art-card-title {
-    font-size: 23px;
-  }
-  .gallery-controls {
-    bottom: 13%;
-    gap: 18px;
-  }
-  .gallery-controls>a {
-    left: 50%;
-    top: calc(100% + 12px);
-    transform: translateX(-50%);
-  }
-  .section {
-    padding: 60px 7vw 75px;
-  }
-  .topline {
-    letter-spacing: .08em;
-    gap: 20px;
-  }
-  .section-heading {
-    display: block;
-    margin: 40px 0 35px;
-  }
-  .section-heading h2 {
-    font-size: 35px;
-  }
-  .section-heading>p,.section-heading>div {
-    margin-top: 25px;
-  }
-  .section-heading p {
-    font-size: 15px;
-  }
-  .work-row {
-    grid-template-columns: 20px 85px 1fr 20px;
-    gap: 12px;
-    padding: 21px 0;
-  }
-  .row-num {
-    font-size: 17px;
-  }
-  .row-image {
-    aspect-ratio: 1.05;
-  }
-  .row-title {
-    font-size: 20px;
-    overflow-wrap: anywhere;
-  }
-  .row-sub {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-  .row-arrow {
-    font-size: 21px;
-  }
-  .row-image .brand-cover {
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-  .about {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .identity {
-    max-width: 460px;
-    width: 100%;
-    margin: auto;
-    padding: 27px;
-  }
-  .identity-word {
-    font-size: 240px;
-  }
-  .identity-center {
-    padding-block: 30px;
-  }
-  .identity-foot {
-    flex-wrap: nowrap;
-  }
-  .identity-foot>span:last-child {
-    font-size: 42px;
-  }
-  .about h2 {
-    font-size: 31px;
-  }
-  .name {
-    font-size: 76px;
-  }
-  .skills-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-  .skills-grid h3 {
-    font-size: 27px;
-    margin-top: 17px;
-  }
-  .skills-grid small {
-    margin-top: 19px;
-  }
-  .approach {
-    display: block;
-    margin-top: 58px;
-    padding-top: 40px;
-  }
-  .approach ol {
-    margin-top: 38px;
-  }
-  .contact {
-    padding-block: 75px;
-  }
-  .contact h2 {
-    font-size: clamp(28px,7vw,42px);
-  }
-  .contact-lead {
-    font-size: 15px;
-  }
-  footer {
-    flex-wrap: wrap;
-    padding: 30px 7vw;
-    gap: 20px;
-  }
-  footer p {
-    order: 3;
-    width: 100%;
-  }
-  footer>a:last-child {
-    margin-left: auto;
-  }
-  dialog {
-    width: calc(100% - 24px);
-    max-height: calc(100svh - 30px);
-  }
-  dialog[open] {
-    display: block;
-  }
-  .dialog-visual {
-    min-height: 0;
-    padding: 65px 20px 20px;
-  }
-  .dialog-visual img {
-    max-height: 30svh;
-  }
-  .dialog-copy {
-    padding: 25px;
-  }
-  .dialog-copy h2 {
-    font-size: 29px;
-  }
-  .dialog-visual .brand-cover {
-    height: 180px;
-  }
-}
-@media (max-aspect-ratio:23/20) {
-  .cinema-scene {
-    background-position: calc(50% - 20.220588svh) center;
-  }
-}
-@media (max-height:670px) and (min-width:769px) {
-  .hero-copy {
-    top: 22%;
-  }
-  .hero-copy h1 {
-    font-size: 40px;
-    margin-top: 12px;
-  }
-  .hero-lead {
-    margin-top: 12px;
-  }
-  .hero-actions {
-    margin-top: 18px;
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation: none!important;
-    transition: none!important;
-  }
-  .reveal {
-    opacity: 1!important;
-    transform: none!important;
-  }
-}
-
-/* Reference entrance — 24 September 2026. Live text over the supplied artwork. */
-@font-face{font-family:Kenny Noto;src:url('assets/fonts/kenny-noto-tc.woff') format('woff');font-weight:100 900;font-display:swap}
-.site-header,.hero-copy,.stage-bottom{font-family:Kenny Noto,'Noto Sans TC',sans-serif}
-.site-header{padding:26px 4.7vw;align-items:flex-start;color:#fafafa}
-.site-header .wordmark{font-family:Kenny Noto,sans-serif;font-size:clamp(28px,2.65vw,48px);line-height:1.15;letter-spacing:0}
-.site-header .wordmark>span{font-family:inherit;font-size:clamp(12px,.96vw,17px);letter-spacing:.32em;margin-top:8px}
-.site-header nav{gap:3vw;font-size:clamp(16px,1.2vw,22px);padding-top:9px}
-.site-header nav span{display:none}.nav-contact{border:0}
-#motion{position:fixed;right:18px;bottom:18px;background:#0c0c0e99;opacity:0;transition:opacity .2s}
-#motion:hover,#motion:focus-visible{opacity:1}
-.hero-copy{left:7.05%;top:28.6%;right:auto;max-width:58%;color:#fff;text-shadow:0 2px 14px #0006}
-.hero-copy .eyebrow{font-size:clamp(14px,.96vw,18px);font-weight:500;letter-spacing:.16em;color:#f3edcf}
-.hero-copy h1{font-family:Kenny Noto,sans-serif;font-size:clamp(38px,min(4.3vw,7.7svh),82px);font-weight:700;line-height:1.42;letter-spacing:0;margin:8px 0 0;white-space:nowrap}
-.hero-copy h1 span{color:#f3edcf}
-.hero-lead{font-family:Kenny Noto,sans-serif;font-size:clamp(18px,1.8vw,32px);font-weight:400;line-height:1.65;margin:25px 0 0;color:#f3edcf}
-.hero-actions{margin-top:40px}
-.hero-actions .primary{padding:0 0 10px;min-height:54px;width:15.3vw;min-width:205px;gap:24px;border-bottom:2px solid #f5f1e0;background:none;color:#fff;font-size:clamp(22px,1.68vw,30px);justify-content:space-between;line-height:1.6}
-.hero-actions .primary span{font-family:Arial,sans-serif;font-size:clamp(44px,4vw,65px);line-height:.8;color:#f3edcf;transition:transform .2s}
-.hero-actions .primary:hover{background:none;transform:none}.hero-actions .primary:hover span{transform:translateX(8px)}
-.cinema-copy-shade{display:none}.cinema-controls{display:none!important}
-.cinema-scene{background:#080708 url('assets/images/entrance-reference.webp') center/cover}
-.stage-bottom{left:4.7%;right:4.7%;bottom:4.8%;font-size:14px;color:#fff;letter-spacing:0}
-.stage-bottom .scroll-cue{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.stage-progress{visibility:hidden}
-@media(max-width:900px) and (min-width:601px){.hero-copy{max-width:72%;top:30%}.hero-copy h1{font-size:clamp(36px,4.6vw,50px)}.hero-lead{font-size:20px}.hero-actions{margin-top:28px}.site-header nav{gap:24px}}
-@media(max-width:600px){
- .site-header{padding:23px 6vw;gap:14px;flex-wrap:wrap}.site-header .wordmark{font-size:28px}.site-header .wordmark>span{display:block;font-size:14px;letter-spacing:.08em}.site-header nav{gap:22px;font-size:14px;padding:0;margin-left:0;width:100%}
- .stage,.journey{min-height:740px}.cinema-scene{background-position:64% center}
- .cinema-copy-shade{display:block;opacity:1!important;background:linear-gradient(180deg,#000a 0%,#0008 42%,transparent 65%)}
- .hero-copy{top:23%;left:6%;right:6%;max-width:none}.hero-copy .eyebrow{font-size:14px;letter-spacing:.08em}
- .hero-copy h1{font-size:clamp(29px,7.4vw,44px);line-height:1.5;margin-top:16px;white-space:normal}.hero-lead{font-size:17px;max-width:19em;margin-top:18px;line-height:1.8}.hero-actions{margin-top:22px}.hero-actions .primary{font-size:21px;min-width:185px}
- .stage-bottom{left:6%;right:6%;bottom:24px;font-size:14px}.stage-bottom .scroll-cue{display:block;left:auto;right:0;transform:none;font-size:14px}
-}
-
-
-.hero-actions .primary span{position:relative;font-size:0;display:block;flex:none;width:5.2vw;min-width:64px;height:2px;background:#f3edcf}.hero-actions .primary span::after{content:"";position:absolute;width:15px;height:15px;right:0;top:50%;border-top:2px solid #f3edcf;border-right:2px solid #f3edcf;transform:translateY(-50%) rotate(45deg)}
-</style>
-  </head>
-  <body>
-    <a class="skip" href="#work">直接瀏覽作品清單</a>
-    <div class="reading-progress" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Kenny 回到首頁">Kenny Jiang<span>WEBSITE DESIGN × UI/UX</span></a>
-      <nav aria-label="主要導覽">
-        <a href="#work">Work <span>作品</span></a>
-        <a href="#about">About <span>關於</span></a>
-        <a href="#contact" class="nav-contact">Contact</a>
-      </nav>
-      <button id="motion" class="motion" aria-pressed="false" aria-label="停用捲動動畫" title="停用捲動動畫" hidden="" type="button">↕</button>
-    </header>
-    <main>
-      <section class="journey" id="top" aria-label="Kenny 的數位作品展館">
-        <div class="stage">
-          <div class="cinema-scene" aria-hidden="true">
-            <canvas id="cinema" width="1920" height="1088"></canvas>
           </div>
-          <div class="cinema-copy-shade" aria-hidden="true"></div>
-          <div class="hero-copy">
-            <p class="eyebrow">WEB · VISUAL · EXPERIENCE</p>
-            <h1>跟著我，<br>走進<span>數位體驗</span>世界。</h1>
-            
-            <p class="hero-lead">從視覺到互動，打造完整數位體驗</p>
-            <div class="hero-actions"><a class="primary" id="enter" href="#gallery">巡迴作品 <span aria-hidden="true">⟶</span></a></div>
-          </div>
-          <div class="cinema-controls" aria-label="開場動畫控制" hidden="">
-            <button id="intro-replay" type="button" aria-controls="cinema">回到起點 <span aria-hidden="true">↶</span></button>
-            <span id="intro-scroll-hint">捲動滑鼠，走進展館 ↕</span>
-            <span id="intro-time" aria-hidden="true">0%</span>
-          </div>
-          <span id="guide-status" class="sr-only" role="status">向下捲動，探索作品。</span>
-          <div class="gallery" id="gallery" aria-labelledby="gallery-title" hidden>
-            <div class="gallery-heading">
-              <p class="eyebrow">SELECTED WORKS / 精選作品</p>
-              <h2 id="gallery-title">每個品牌，一個世界。</h2>
-              <p>探索八段不同的數位體驗。</p>
-            </div>
-            <div class="arc" id="arc" role="group" aria-label="精選作品畫廊"></div>
-            <div class="gallery-controls">
-              <button id="previous" aria-label="上一件作品" type="button">←</button>
-              <span id="counter" aria-live="polite">01 / 08</span>
-              <button id="next" aria-label="下一件作品" type="button">→</button>
-              <a href="#work">全部作品 ↗</a>
-            </div>
-          </div>
-          <div class="stage-bottom">
-            <span id="chapter">01 / THE ENTRANCE</span>
-            <span class="scroll-cue">SCROLL TO EXPLORE ↓</span>
-            <span class="stage-progress"><i></i></span>
-          </div>
+          <ul class="hero-timeline">
+            <li><strong data-copy="hero.arcValues.0">10+</strong><span data-copy="hero.arcLabels.0">年設計經驗</span></li>
+            <li><strong data-copy="hero.arcValues.1">99+</strong><span data-copy="hero.arcLabels.1">精選作品</span></li>
+            <li><strong data-copy="hero.arcValues.2">03</strong><span data-copy="hero.arcLabels.2">核心專長</span></li>
+          </ul>
         </div>
+        <svg class="scan-arcs" aria-hidden="true" viewBox="0 0 380 700" preserveAspectRatio="xMaxYMid meet">
+          <g>
+            <path id="hero-arc-inner" class="arc-rail" fill="none" pathLength="100" d="M-121.5 -29.8 A330 330 0 0 1 207.2 391.0"/>
+            <use class="arc-ticks" href="#hero-arc-inner"/>
+            <use class="arc-segment" href="#hero-arc-inner" style="--arc-segment-offset:-22"/>
+            <circle class="arc-node-ring" cx="119.2" cy="62.6" r="6"/>
+            <circle cx="119.2" cy="62.6" r="2.8"/>
+            <text x="131.2" y="66.6" data-copy="hero.arcValues.0">10+</text>
+            <text class="arc-label" x="131.2" y="86.6" data-copy="hero.arcLabels.0">年設計經驗</text>
+          </g>
+          <g>
+            <path id="hero-arc-middle" class="arc-rail" fill="none" pathLength="100" d="M110.9 -27.5 A395 395 0 0 1 87.5 642.1"/>
+            <use class="arc-ticks" href="#hero-arc-middle"/>
+            <use class="arc-segment" href="#hero-arc-middle" style="--arc-segment-offset:-47"/>
+            <circle class="arc-node-ring" cx="284.8" cy="313.8" r="6"/>
+            <circle cx="284.8" cy="313.8" r="2.8"/>
+            <text x="294" y="317.8" data-copy="hero.arcValues.1">99+</text>
+            <text class="arc-label" x="294" y="337.8" data-copy="hero.arcLabels.1">精選作品</text>
+          </g>
+          <g>
+            <path id="hero-arc-outer" class="arc-rail" fill="none" pathLength="100" d="M336.3 188.7 A460 460 0 0 1 32.1 737.5"/>
+            <use class="arc-ticks" href="#hero-arc-outer"/>
+            <use class="arc-segment" href="#hero-arc-outer" style="--arc-segment-offset:-69"/>
+            <circle class="arc-node-ring" cx="220.9" cy="619.5" r="6"/>
+            <circle cx="220.9" cy="619.5" r="2.8"/>
+            <text x="232.9" y="623.5" data-copy="hero.arcValues.2">03</text>
+            <text class="arc-label" x="232.9" y="643.5" data-copy="hero.arcLabels.2">核心專長</text>
+          </g>
+        </svg>
       </section>
-      <section id="work" class="collection section">
-        <div class="topline">
-          <span>01 / THE COLLECTION</span>
-          <span>SELECTED DIGITAL WORK · 08</span>
-        </div>
-        <div class="section-heading reveal">
-          <h2>用設計，<br>讓品牌被看見。</h2>
-          <div>
-            <p>從永續、科技到日常生活。<br>不同產業，相同的用心。</p>
-            <p class="small">點選作品查看概覽，或前往實際網站。</p>
-          </div>
-        </div>
-        <!-- 作品維護：每個 .work-row 是唯一資料來源；編輯連結、名稱、分類、圖片與 data-description 即可。 -->
-        <div id="projects" class="work-list">
-          <a class="work-row" href="https://mice.meettaiwan.com/meettaiwan/netzero/" target="_blank" rel="noopener noreferrer" data-description="以會展產業的節能減碳資訊為主題，連結永續議題與數位服務。這件作品呈現資訊型網站的品牌視覺與內容閱讀體驗。">
-            <span class="row-num">01</span>
-            <span class="row-image"><img alt="MEET TAIWAN 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/meettaiwan-hero.webp"></span>
-            <span><span class="row-title">MEET TAIWAN</span><span class="row-sub">會展產業節能減碳專區</span></span>
-            <span class="row-cat">Sustainability / 數位服務</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://netzeroexport.com.tw/" target="_blank" rel="noopener noreferrer" data-description="以企業減碳為主題的資訊平台，整合相關內容與服務入口。從資訊密度到閱讀節奏，呈現永續議題的數位溝通。">
-            <span class="row-num">02</span>
-            <span class="row-image"><img alt="Net Zero Export 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/netzero-hero.webp"></span>
-            <span><span class="row-title">Net Zero Export</span><span class="row-sub">企業減碳專區</span></span>
-            <span class="row-cat">Sustainability / 資訊平台</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.palcom-international.com/" target="_blank" rel="noopener noreferrer" data-description="皇鋒通訊的企業品牌網站，以科技產業為背景，呈現品牌、產品與企業資訊，建立面向客戶的數位形象。">
-            <span class="row-num">03</span>
-            <span class="row-image"><img alt="PALCOM 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/work-2.webp"></span>
-            <span><span class="row-title">PALCOM</span><span class="row-sub">皇鋒通訊</span></span>
-            <span class="row-cat">Technology / 品牌網站</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.bomy.com.tw/" target="_blank" rel="noopener noreferrer" data-description="波蜜的品牌網站，從飲品與自然的視覺語言出發，讓品牌精神與產品資訊在同一段瀏覽體驗中被看見。">
-            <span class="row-num">04</span>
-            <span class="row-image"><img alt="BOMY 波蜜 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/work-3.webp"></span>
-            <span><span class="row-title">BOMY 波蜜</span><span class="row-sub">關懷健康・享受自然</span></span>
-            <span class="row-cat">Food &amp; Beverage / 品牌網站</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.farglory-realty.com.tw/" target="_blank" rel="noopener noreferrer" data-description="遠雄房地產的企業網站，連結品牌形象、房地產資訊與服務，呈現內容豐富的企業網站體驗。">
-            <span class="row-num">05</span>
-            <span class="row-image"><img alt="遠雄房地產 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/work-4.webp"></span>
-            <span><span class="row-title">遠雄房地產</span><span class="row-sub">Farglory Realty</span></span>
-            <span class="row-cat">Real Estate / 企業網站</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.gwscloud.com/" target="_blank" rel="noopener noreferrer" data-description="以雲端服務為主題的企業網站，呈現技術服務與品牌資訊。此作品以文字封面呈現，可前往實際網站瀏覽。">
-            <span class="row-num">06</span>
-            <span class="row-image"><span class="brand-cover">GWS CLOUD<small>CLOUD SERVICES</small></span></span>
-            <span><span class="row-title">GWS Cloud</span><span class="row-sub">Cloud Services</span></span>
-            <span class="row-cat">Cloud / 企業服務</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.hwataibank.com.tw/" target="_blank" rel="noopener noreferrer" data-description="華泰銀行的金融網站，以金融服務及資訊查找為核心，呈現需要清楚層級與信任感的網站類型。">
-            <span class="row-num">07</span>
-            <span class="row-image"><img alt="華泰銀行 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/hwatai-hero.webp"></span>
-            <span><span class="row-title">華泰銀行</span><span class="row-sub">Hwatai Bank</span></span>
-            <span class="row-cat">Finance / 金融網站</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="work-row" href="https://www.twgc91.com/" target="_blank" rel="noopener noreferrer" data-description="阿慈車庫的品牌網站，呈現汽車產業的視覺個性與服務資訊，探索鮮明形象如何延伸為數位體驗。">
-            <span class="row-num">08</span>
-            <span class="row-image"><img alt="ATDC 阿慈車庫 網站代表圖" width="1200" height="675" loading="lazy" decoding="async" src="assets/images/twgc-hero.webp"></span>
-            <span><span class="row-title">ATDC 阿慈車庫</span><span class="row-sub">Automotive</span></span>
-            <span class="row-cat">Automotive / 品牌網站</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-      <section id="about" class="about section">
-        <div class="identity reveal">
-          <div class="identity-top">
-            <span>DESIGNER / TAIWAN</span>
-            <span>PROFILE 01</span>
-          </div>
-          <div class="identity-center">
-            <span class="identity-word">K.</span>
-            <span class="identity-sub">THE HUMAN<br>BEHIND THE PIXELS</span>
-          </div>
-          <div class="identity-foot">
-            <span>江昆達<br><small>KUN-DA JIANG</small></span>
-            <span>10<span class="plus">+</span><small>YEARS OF EXPERIENCE</small></span>
-          </div>
-        </div>
-        <div class="about-copy reveal">
-          <p class="eyebrow">02 / BEHIND THE GALLERY</p>
-          <h2>以設計思考，<br>讓體驗成形。<span class="name">KENNY.</span></h2>
-          <p class="role">WEB DESIGNER / UI &amp; UX</p>
-          <p>你好，我是江昆達，叫我 Kenny 就好。<br>十年來，持續在視覺、內容與互動之間，<br>尋找讓網站更清楚、更有感的方式。</p>
-          <p>我重視第一眼的品牌印象，也在意資訊如何被閱讀、操作如何被理解，以及設計如何在不同裝置上順利落地。</p>
-          <p>好的設計，讓品牌保有個性，<br>也讓使用者自在地找到下一步。</p>
-          <a class="text-link" href="#capabilities">我的設計能力 ↓</a>
-        </div>
-      </section>
-      <section id="capabilities" class="capabilities section">
-        <div class="topline">
-          <span>WHAT I BRING</span>
-          <span>IDEA → EXPERIENCE</span>
-        </div>
-        <div class="section-heading reveal">
-          <h2>看見需求，<br>完成每個細節。</h2>
-          <p>從視覺方向到實際操作，<br>連結品牌、團隊與使用者。</p>
-        </div>
-        <div class="skills-grid">
-          <article class="reveal">
-            <span class="index">01</span>
-            <h3>Visual &amp; Web Design</h3>
-            <p>以字體、色彩與版面節奏，建立有辨識度的品牌網站，讓內容有清楚的主次，也有值得停留的畫面。</p>
-            <small>品牌視覺 / 網頁設計 / 響應式版型</small>
-          </article>
-          <article class="reveal">
-            <span class="index">02</span>
-            <h3>UI / UX Thinking</h3>
-            <p>梳理資訊層級與操作路徑，思考每個區塊與互動的目的，讓複雜的內容變得容易理解。</p>
-            <small>資訊層級 / 操作流程 / 介面設計</small>
-          </article>
-          <article class="reveal">
-            <span class="index">03</span>
-            <h3>Design to Build</h3>
-            <p>理解實作限制，與團隊對齊需求、畫面及互動細節，讓設計從提案延續到真實的使用體驗。</p>
-            <small>設計落地 / 跨裝置調整 / 團隊協作</small>
-          </article>
-        </div>
-        <div class="approach reveal">
-          <div>
-            <p class="eyebrow">MY APPROACH</p>
-            <h3>不只是一張畫面，<br>而是一段完整體驗。</h3>
-          </div>
-          <ol>
-            <li>
-              <span>01 / UNDERSTAND</span>
-              <h4>理解品牌與需求</h4>
-              <p>釐清目標、內容與使用情境，找到設計要回答的問題。</p>
-            </li>
-            <li>
-              <span>02 / DESIGN</span>
-              <h4>整理資訊與視覺</h4>
-              <p>建立層級與版面節奏，讓品牌個性和操作直覺一起成立。</p>
-            </li>
-            <li>
-              <span>03 / REFINE</span>
-              <h4>對齊實作與細節</h4>
-              <p>檢視響應式、互動與內容呈現，持續調整真正被使用的畫面。</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section id="contact" class="contact section">
-        <p class="eyebrow reveal">03 / LET’S CREATE WHAT’S NEXT</p>
-        <h2 class="reveal">下一個好作品，<br>從一段對話開始。</h2>
-        <p class="contact-lead reveal">正在尋找網頁設計 / UI・UX 設計的下一個機會。<br>期待加入重視設計與使用者體驗的團隊。</p>
-        <div class="contact-information reveal">
-          <span>CONTACT INFORMATION</span>
-          <p>聯絡 Email 待補上</p>
-        </div>
-        <p class="contact-note">KENNY / 江昆達 · TAIWAN</p>
-      </section>
-    </main>
-    <footer>
-      <a class="wordmark" href="#top">kenny</a>
-      <p>© 2026 KENNY · IDEAS INTO EXPERIENCES</p>
-      <a href="#top">回到入口 ↑</a>
-    </footer>
-    <dialog id="work-dialog" aria-labelledby="dialog-title">
-      <button class="dialog-close" aria-label="關閉作品詳情" autofocus type="button">×</button>
-      <div class="dialog-visual" id="dialog-visual"></div>
-      <div class="dialog-copy">
-        <p class="eyebrow" id="dialog-category"></p>
-        <h2 id="dialog-title"></h2>
-        <p class="dialog-subtitle" id="dialog-subtitle"></p>
-        <p id="dialog-description"></p>
-        <dl class="project-facts">
-          <div>
-            <dt>PROJECT TYPE</dt>
-            <dd id="dialog-type"></dd>
-          </div>
-          <div>
-            <dt>COLLECTION</dt>
-            <dd>精選網站作品</dd>
-          </div>
-        </dl>
-        <a id="dialog-visit" class="primary" target="_blank" rel="noopener noreferrer">瀏覽實際網站 <span>↗</span></a>
-        <a class="dialog-contact text-link" href="#contact">認識我的下一個機會 ↗</a>
-        <p class="small">作品網站將在新分頁開啟。</p>
+<section id="S02" class="lab-stage"><iframe title="作品畫廊" src="motion-gallery.html" allowfullscreen></iframe></section>
+    <section id="S04" class="about section-pad" data-section="S04" aria-labelledby="about-title">
+      <figure class="portrait">
+        <div class="portrait-frame"><div class="portrait-content"></div>
+          <svg class="profile-relief" viewBox="0 0 1066 1466" aria-hidden="true">
+            <defs><path id="profile-border" pathLength="100" d="M107 1372V1162L146 1124V652L184 614V537L116 470V324L375 68H985V455L947 494V895L1014 962V1061L868 1206"/></defs>
+            <use href="#profile-border" class="profile-current"/><use href="#profile-border" class="profile-tail"/><use href="#profile-border" class="profile-head"/>
+            <g class="profile-sparks"><path d="M989 45l4 18 17 5-17 4-4 17-4-17-17-4 17-5Z"/><path d="M98 1304l4 18 17 4-17 4-4 18-4-18-17-4 17-4Z"/></g>
+          </svg></div>
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow" data-copy="about.eyebrow">BEHIND THE EXPERIENCE</p>
+        <p class="about-tagline" data-copy="about.tagline">讓想像有形，讓設計被感受。</p>
+        <h2 id="about-title" data-copy="about.title">KENNY.</h2>
+        <p class="about-lead" data-copy="about.lead">以設計為起點，以技術為媒介，創造超越畫面的數位體驗。</p>
+        <div class="about-paragraphs"></div>
+        <a class="text-link" href="#S05"><span data-copy="about.cta">一起創造更多可能</span></a>
       </div>
-    </dialog>
-    <script>
-/* Kenny portfolio — no dependencies. Edit project content in #projects. */
-(() => {
-  'use strict';
+    </section>
+<div class="about-marquee">
+  <h2 class="about-marquee-title">
+    <span class="about-marquee-track">
+      <span data-copy="services.marqueeTitle">讓每一個想法，都有實現的可能・</span>
+      <span data-copy="services.marqueeTitle" aria-hidden="true">讓每一個想法，都有實現的可能・</span>
+    </span>
+  </h2>
+  <p class="about-marquee-caption">
+    <span class="about-marquee-track">
+      <span><span data-copy="services.marqueeCaption">從初步構想到完整實現，透過設計、技術與創意，為每一個需求找到合適的解決方案</span> <span lang="en" data-copy="services.marqueeCaptionEn">From concept to creation, blending design, technology, and creativity to deliver tailored solutions.</span></span>
+      <span aria-hidden="true"><span data-copy="services.marqueeCaption">從初步構想到完整實現，透過設計、技術與創意，為每一個需求找到合適的解決方案</span> <span lang="en" data-copy="services.marqueeCaptionEn">From concept to creation, blending design, technology, and creativity to deliver tailored solutions.</span></span>
+    </span>
+  </p>
+</div>
+    <section id="S05" class="services section-pad" data-section="S05" aria-labelledby="services-title">
+      <div class="service-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="section-label"><p id="services-title" data-copy="services.eyebrow">WHAT WE CAN CREATE</p><span data-copy="services.sideLabel">IDEA · EXPERIENCE</span></div>
+      <div class="service-story"><div class="service-visual">
+    <div class="service-projection" aria-hidden="true"><img src="assets/services/digital-structure.webp" alt="" decoding="async" loading="lazy"></div>
+    <div class="service-legend"><span class="sculpture-name">DIGITAL STRUCTURE</span>
+      <nav class="sculpture-steps" aria-labelledby="services-title"><a href="#service-01" aria-label="01 網站設計・前端開發" data-sculpture="DIGITAL STRUCTURE" data-image="assets/services/digital-structure.webp" aria-current="step">01</a><a href="#service-02" aria-label="02 品牌視覺・數位設計" data-sculpture="CREATIVE FLOW" data-image="assets/services/creative-flow.webp">02</a><a href="#service-03" aria-label="03 AI 應用・創意整合" data-sculpture="NEURAL GROWTH" data-image="assets/services/neural-growth.webp">03</a></nav>
+    </div>
+  </div><div class="service-chapters"><article class="service-chapter" id="service-01">
+      <div class="service-projection service-projection-mobile" aria-hidden="true"><img src="assets/services/digital-structure.webp" alt="" decoding="async" loading="lazy"></div>
+      <div class="chapter-copy">
+      <h3>網站設計・前端開發</h3><p class="chapter-label">WEB DESIGN &amp; DEVELOPMENT</p>
+      <p>打造兼具品牌美感、使用者體驗與商業價值的網站。從需求分析、資訊架構、介面設計，到前端開發與互動體驗，提供完整的網站製作服務，讓品牌理念透過數位媒介被看見。</p><p class="chapter-tags">網站設計 / UI・UX / 前端開發 / WordPress / 互動設計</p>
+    </div></article><article class="service-chapter" id="service-02">
+      <div class="service-projection service-projection-mobile" aria-hidden="true"><img src="assets/services/creative-flow.webp" alt="" decoding="async" loading="lazy"></div>
+      <div class="chapter-copy">
+      <h3>品牌視覺・數位設計</h3><p class="chapter-label">VISUAL &amp; DIGITAL DESIGN</p>
+      <p>透過視覺語言建立品牌辨識度，將抽象的品牌理念轉化為具體的設計表現。從品牌識別、商業視覺到數位行銷素材，依據不同需求，創造兼具美感與溝通價值的設計作品。</p><p class="chapter-tags">品牌識別 / 視覺設計 / 商業設計 / 數位行銷素材</p>
+    </div></article><article class="service-chapter" id="service-03">
+      <div class="service-projection service-projection-mobile" aria-hidden="true"><img src="assets/services/neural-growth.webp" alt="" decoding="async" loading="lazy"></div>
+      <div class="chapter-copy">
+      <h3>AI 應用・創意整合</h3><p class="chapter-label">AI &amp; CREATIVE SOLUTIONS</p>
+      <p>探索人工智慧、設計與技術之間的更多可能。透過生成式 AI、創意發想、工作流程優化與技術整合，突破傳統製作的限制，為不同的專案需求提供更具彈性與效率的解決方案。</p><p class="chapter-tags">AI 工具應用 / AI 圖像生成 / 創意發想 / 工作流程優化</p>
+    </div></article></div></div>
+    </section>
 
-  const INTRO_END = 8.5;
-  const TIMELINE = { intro: 0.48, fade: 0.50, start: 0.62, span: 0.35 };
-  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-  const mix = (a, b, progress) => a + (b - a) * progress;
-  const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
-  const $ = selector => document.querySelector(selector);
-  const root = document.documentElement;
-  const body = document.body;
-  const ui = {
-    journey: $('.journey'), stage: $('.stage'), hero: $('.hero-copy'),
-    header: $('.site-header'), reading: $('.reading-progress'), work: $('#work'),
-    gallery: $('#gallery'), arc: $('#arc'), counter: $('#counter'),
-    previous: $('#previous'), next: $('#next'), motion: $('#motion'),
-    chapter: $('#chapter'), progress: $('.stage-progress i'),
-    canvas: $('#cinema'), controls: $('.cinema-controls'),
-    indicator: $('#intro-time'), status: $('#guide-status'),
-    dialog: $('#work-dialog'), visual: $('#dialog-visual'),
-    title: $('#dialog-title'), category: $('#dialog-category'),
-    subtitle: $('#dialog-subtitle'), description: $('#dialog-description'),
-    type: $('#dialog-type'), visit: $('#dialog-visit')
-  };
 
-  // HTML remains usable without JavaScript; enhance existing links once.
-  const projects = Array.from(ui.work.querySelectorAll('.work-row'), (row, index) => {
-    row.dataset.work = index;
-    row.classList.add('reveal');
-    const project = {
-      name: row.querySelector('.row-title').textContent,
-      subtitle: row.querySelector('.row-sub').textContent,
-      category: row.querySelector('.row-cat').textContent,
-      description: row.dataset.description,
-      url: row.href,
-      cover: row.querySelector('.row-image').firstElementChild
-    };
-    row.setAttribute('aria-label', `查看 ${project.name} 作品概覽`);
-    return project;
-  });
-  const total = projects.length;
-  const number = value => String(value).padStart(2, '0');
-  const fragment = document.createDocumentFragment();
-  const cards = projects.map((project, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'art-card';
-    card.dataset.work = index;
-    card.setAttribute('aria-label', `查看 ${project.name} 作品概覽`);
-    const frame = document.createElement('span');
-    frame.className = 'art-frame';
-    frame.append(project.cover.cloneNode(true));
-    const title = document.createElement('span');
-    title.className = 'art-card-title';
-    title.textContent = project.name;
-    const category = document.createElement('span');
-    category.className = 'art-category';
-    category.textContent = project.category;
-    card.append(frame, title, category);
-    fragment.append(card);
-    return card;
-  });
-  ui.arc.append(fragment);
 
-  // Dialog content is derived from the same record as its source card.
-  let returnFocus = null;
-  function openWork(index, source) {
-    const project = projects[index];
-    if (!project) return;
-    if (typeof ui.dialog.showModal !== 'function') {
-      location.href = project.url;
-      return;
-    }
-    returnFocus = source;
-    ui.title.textContent = project.name;
-    ui.category.textContent = `PROJECT / ${number(index + 1)}`;
-    ui.subtitle.textContent = project.subtitle;
-    ui.description.textContent = project.description;
-    ui.type.textContent = project.category;
-    ui.visit.href = project.url;
-    const cover = project.cover.cloneNode(true);
-    if (cover.tagName === 'IMG') cover.loading = 'eager';
-    ui.visual.replaceChildren(cover);
-    if (!ui.dialog.open) ui.dialog.showModal();
-    body.classList.add('dialog-open');
-  }
-  document.addEventListener('click', event => {
-    const source = event.target.closest('[data-work]');
-    if (!source || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openWork(Number(source.dataset.work), source);
-  });
-  $('.dialog-close').addEventListener('click', () => ui.dialog.close());
-  ui.dialog.addEventListener('click', event => {
-    if (event.target !== ui.dialog) return;
-    const rect = ui.dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) ui.dialog.close();
-  });
-  ui.dialog.addEventListener('close', () => {
-    body.classList.remove('dialog-open');
-    returnFocus?.focus({ preventScroll: true });
-    requestRender();
-  });
-  $('.dialog-contact').addEventListener('click', () => ui.dialog.close());
+  </main>
+<footer id="S08" class="contact-footer" aria-labelledby="contact-footer-title">
+  <div class="contact-pan"><div class="contact-window">
+    <div class="contact-city" aria-hidden="true">
+      <div class="contact-city-plate">
+        <img class="city-dusk" src="assets/cyberpunk/v3/dusk.webp" alt="" width="1448" height="1086" decoding="async">
+        <img class="city-night" src="assets/cyberpunk/v3/night.webp" alt="" width="1448" height="1086" decoding="async">
+        <div class="city-fog"></div>
+        <div class="city-neon"></div>
+        <div class="city-fixtures">
+          <i class="city-fixture-left"></i>
+          <i class="city-fixture-right"></i>
+          <i class="city-fixture-tower"></i>
+          <i class="city-fixture-rail-left"></i>
+          <i class="city-fixture-rail-mid"></i>
+          <i class="city-fixture-rail-right"></i>
+        </div>
+        <div class="city-reflection"></div>
+        <div class="city-rain"></div>
+      </div>
+    </div>
+    <div class="contact-brand" role="img" aria-label="Kenny Jiang"><svg xmlns="http://www.w3.org/2000/svg" class="kj-logo" viewBox="0 0 720 237" aria-hidden="true" focusable="false">
 
-  // A single on-demand animation frame updates both DOM and canvas.
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let preference = null;
-  try { preference = localStorage.getItem('kenny-motion'); } catch {}
-  if (preference !== 'on' && preference !== 'off') preference = null;
-  let paused = preference === null ? reducedMotion.matches : preference === 'off';
-  let frame = 0, current = -1, focusIndex = null, lastProgress = -1;
-  let needsMeasure = true;
-  const metrics = { top: 0, distance: 1, width: 1, height: 1, viewport: 1, page: 1 };
-  const context = ui.canvas.getContext('2d', { alpha: false });
-  let scene = null, sceneState = context ? 'idle' : 'failed';
-  let pixelRatio = 1, lastSceneProgress = -1;
+<defs><path id="footer-kj-shape" fill-rule="evenodd" d="M679.67 111.00L672.33 111.00L672.00 110.67L670.33 111.00L646.00 111.00L644.33 112.00L643.33 113.33L643.00 115.33L641.33 118.33L642.33 119.33L649.33 119.33L650.67 119.00L651.33 120.33L649.00 123.33L644.33 128.00L637.33 137.33L634.67 142.00L633.33 143.33L633.00 145.33L630.33 149.33L630.00 150.67L630.33 151.00L637.00 145.67L639.33 144.33L641.00 142.67L645.33 139.67L647.33 137.67L651.33 134.67L652.33 134.33L665.00 121.67L670.33 121.33L671.00 120.67L674.67 120.33L676.00 119.67L678.33 117.33L677.67 116.33L675.67 116.33L674.67 115.33L679.33 112.33Z M543.33 99.67L543.67 100.67L542.00 103.33L542.00 104.33L539.00 110.67L537.67 111.67L536.33 111.33L531.67 111.67L531.33 110.33L542.33 100.00Z M174.00 128.67L176.00 131.33L179.33 134.33L183.00 134.00L183.33 133.67L191.33 133.33L193.33 132.67L198.33 132.67L203.33 131.67L207.33 131.67L211.33 130.67L219.33 130.33L224.00 129.33L229.33 129.33L231.33 128.67L235.33 125.33L234.33 124.33L234.33 123.33L237.33 120.33L237.67 119.00L237.00 118.67L226.00 119.00L224.67 119.67L210.67 120.00L210.33 120.33L206.33 120.33L203.00 121.00L200.00 121.00L199.33 120.00L203.33 116.33L211.00 116.00L212.67 115.33L218.00 115.00L218.33 114.67L226.33 114.67L231.67 113.33L235.00 113.33L235.33 113.67L238.67 110.33L239.67 108.33L241.33 106.33L241.00 105.67L240.33 105.33L232.33 105.33L232.00 105.00L216.33 105.00L215.33 104.33L215.33 103.33L218.33 100.67L231.33 100.67L234.33 99.67L246.33 99.33L249.33 98.67L255.33 98.33L258.33 95.33L258.33 95.00L256.67 94.33L256.67 93.33L258.67 92.33L261.67 89.33L261.33 89.00L244.67 89.00L244.33 89.33L205.67 89.00L194.00 103.67L192.00 105.67L192.33 107.00L195.33 107.67L197.33 109.33L196.33 110.00L191.67 109.67L191.33 109.33L189.67 110.00L185.00 115.00L179.33 122.33L178.33 122.67L177.00 124.67L174.00 127.67Z M316.33 87.67L310.33 88.33L309.33 89.00L304.00 89.67L302.00 90.33L298.33 94.33L294.33 99.33L294.00 100.33L284.67 111.67L282.00 116.00L281.33 116.00L280.67 115.33L281.00 114.00L280.67 110.33L279.67 107.33L279.33 104.33L278.33 102.67L278.33 99.00L277.67 97.67L277.00 94.00L275.67 92.33L272.67 91.00L270.67 89.00L269.33 89.00L256.67 104.67L252.00 111.33L241.00 124.33L237.33 130.00L237.00 131.33L235.33 133.33L236.33 134.33L237.33 134.33L243.33 132.67L246.00 132.67L249.33 132.00L253.67 127.33L259.67 119.33L260.67 118.67L265.33 113.00L267.00 116.00L269.00 123.33L269.00 124.67L269.67 126.00L269.67 127.33L270.67 129.00L272.00 133.00L272.33 133.33L277.00 133.33L277.33 133.67L281.33 133.67L282.00 133.33L286.67 127.67L287.67 125.67L291.33 121.33L291.67 120.33L293.33 118.67L297.67 112.33L301.33 108.33L301.67 107.33L303.33 105.67L306.33 101.33L308.67 99.00L310.33 96.33L312.67 94.00L313.00 93.00L316.67 88.33Z M624.67 87.33L623.67 87.67L620.00 87.33L617.33 89.00L616.00 89.00L614.67 89.67L611.33 90.33L602.00 102.67L600.33 104.33L600.00 105.33L593.00 113.67L593.00 114.33L591.33 116.00L590.67 115.67L590.67 113.67L589.67 110.67L589.67 108.67L588.67 106.33L588.67 104.33L587.67 102.00L587.67 100.33L586.67 97.33L586.67 95.33L585.67 93.67L579.67 88.33L578.33 88.00L568.00 101.67L566.33 103.33L565.67 104.67L562.33 108.33L561.67 109.67L561.00 110.00L559.00 113.33L556.33 116.33L556.00 117.33L552.00 122.67L550.33 124.33L548.00 128.33L548.00 129.33L545.00 133.33L545.33 134.00L549.67 133.67L553.33 132.67L557.33 132.67L559.33 131.67L562.67 128.33L572.00 116.00L575.33 112.67L576.00 113.33L576.33 116.33L578.00 120.67L578.00 122.33L579.00 124.67L579.33 127.67L580.00 128.33L580.00 129.67L581.33 133.00L584.33 133.67L591.67 133.67L592.33 133.33L599.67 123.67L603.67 117.33L607.67 112.67L611.67 107.33L612.67 105.33L614.33 103.67L615.67 101.33L621.33 94.33L623.67 89.33L624.67 88.33Z M369.67 87.33L366.33 87.33L366.00 87.67L362.00 88.00L355.33 90.00L347.00 100.33L342.67 106.67L337.33 113.00L335.33 116.67L334.33 115.67L333.33 109.33L332.67 108.00L332.67 106.67L331.67 104.67L331.67 102.33L330.67 98.33L330.67 96.33L329.67 93.33L326.00 91.00L324.00 88.67L323.33 88.33L322.33 88.67L314.00 99.67L312.33 101.33L311.67 102.67L310.00 104.33L308.67 106.67L302.00 115.33L296.33 122.00L294.00 125.67L292.33 127.33L291.00 129.67L291.00 130.33L288.33 133.33L288.33 134.33L291.33 134.33L292.33 133.67L296.33 133.33L297.33 132.67L300.00 132.67L303.00 131.67L307.33 127.33L307.67 126.33L311.33 122.33L312.67 120.00L318.67 113.33L319.33 113.33L320.00 114.00L320.00 115.33L321.00 117.67L321.00 119.00L322.67 124.00L322.67 125.33L325.33 132.67L326.00 133.33L335.00 133.33L335.33 133.67L336.33 133.33L336.67 132.33L338.67 130.00L338.67 129.33L340.67 127.33L349.67 115.33L351.67 112.00L353.67 110.00L361.67 99.00L363.33 97.33L363.67 96.33L365.67 94.33L366.67 92.33L369.67 88.33Z M523.00 87.33L522.33 86.67L512.67 86.67L512.33 87.00L499.33 87.00L496.00 87.67L489.67 87.67L489.00 88.00L486.00 93.00L484.00 95.00L481.33 98.67L482.00 99.33L490.67 99.33L491.33 100.33L489.33 102.33L487.00 106.00L483.00 110.67L480.00 115.33L473.33 123.67L472.67 124.00L469.67 124.00L465.67 125.00L462.67 125.00L460.00 128.00L459.67 130.33L456.33 134.00L456.00 135.33L457.00 136.00L459.00 136.00L459.33 135.67L469.33 135.33L470.33 134.67L478.33 134.67L478.67 134.33L484.33 134.33L484.67 134.00L487.67 134.00L488.33 133.67L494.67 124.33L493.67 123.67L487.67 123.67L487.33 124.00L486.67 123.33L489.67 118.33L496.67 109.67L502.67 101.00L504.33 99.33L515.33 97.67L518.67 94.33L519.00 93.67L518.67 92.33L521.67 89.33Z M424.67 87.33L424.33 87.00L422.67 87.00L422.33 87.33L407.00 87.00L402.67 89.67L400.33 92.00L396.33 95.00L394.33 96.00L386.33 102.33L381.67 105.33L380.67 104.67L380.67 103.00L382.67 96.67L382.67 95.33L383.33 94.33L383.67 92.33L385.33 88.33L385.33 87.00L384.67 86.67L380.00 87.00L377.00 88.00L372.00 91.00L370.00 94.67L370.00 109.33L375.00 113.33L378.67 113.67L382.00 111.67L383.00 111.67L383.33 112.33L381.00 113.67L375.33 119.33L372.67 122.67L366.00 129.00L360.33 135.67L357.33 138.33L357.00 139.33L359.00 140.33L359.00 141.67L356.67 144.67L356.00 145.00L353.00 149.67L348.33 155.33L347.00 157.67L345.33 159.33L344.00 161.67L342.00 164.00L342.00 164.67L354.33 152.67L355.33 152.33L357.00 150.67L358.33 150.33L364.33 145.67L365.00 145.67L367.33 143.67L368.33 143.33L380.33 132.67L388.00 125.33L388.67 123.00L390.33 122.67L405.33 107.67L407.33 106.33L414.00 99.67L419.33 95.33L419.33 94.00L418.67 93.33L422.33 89.67L424.33 88.33Z M682.00 87.33L680.33 86.33L668.33 86.33L665.33 87.00L653.33 87.33L653.00 87.67L648.67 87.67L648.33 88.00L635.67 88.00L631.33 89.33L623.33 98.00L621.00 101.33L617.33 105.33L615.00 108.67L615.00 109.33L611.33 112.33L608.67 115.33L608.33 117.33L609.00 118.00L609.67 120.67L613.33 126.67L617.33 130.33L621.00 132.67L622.00 133.00L633.33 132.67L638.33 130.67L641.33 128.33L645.33 124.33L646.67 122.00L646.33 121.67L644.67 121.67L637.67 123.00L633.67 123.00L633.33 123.33L632.33 123.00L631.67 122.33L629.67 117.67L628.00 115.67L628.33 114.67L630.00 112.67L637.33 105.67L640.00 103.67L642.33 102.67L653.00 101.67L653.33 101.33L656.33 101.33L658.33 100.67L673.00 100.00L674.33 99.33L677.67 95.00L678.33 92.67L682.33 88.33Z M558.67 91.00L557.33 89.33L554.33 87.33L552.33 87.00L551.67 86.33L550.33 86.00L547.00 87.33L540.00 93.67L534.33 98.00L533.33 98.33L531.33 100.33L530.00 101.00L524.33 106.00L517.33 111.33L512.33 112.00L508.00 114.00L504.00 117.00L503.33 118.00L503.33 118.67L504.67 119.67L507.00 119.33L508.00 120.33L498.67 128.00L495.33 131.33L489.00 139.33L484.00 144.33L484.33 144.67L485.33 144.33L487.00 142.67L487.67 142.67L490.67 140.67L491.33 140.67L492.33 139.67L495.67 137.67L497.00 137.33L499.33 135.67L500.33 135.67L502.00 134.67L505.33 133.67L515.33 125.33L521.33 119.67L523.33 118.67L528.67 118.67L529.00 118.33L532.33 118.33L532.67 118.00L534.33 118.00L534.67 118.33L534.67 119.33L534.00 120.00L534.00 120.67L530.00 129.00L530.00 130.00L530.67 131.00L531.33 133.67L531.67 133.33L534.67 133.33L537.00 132.33L540.00 132.33L540.33 132.67L542.33 131.67L545.67 126.33L548.67 119.33L549.00 117.67L552.67 114.33L553.67 112.67L553.67 112.00L552.33 111.00L552.33 110.33L554.00 106.67L554.67 106.00L556.67 101.00L557.67 99.67L559.67 94.33L558.67 93.33Z M521.33 59.00L518.33 58.33L513.33 58.33L513.00 58.67L505.33 59.00L505.00 59.33L495.33 59.33L495.00 59.67L485.67 59.67L485.33 60.00L446.00 60.00L445.33 60.33L439.00 67.67L438.33 69.33L435.33 72.33L435.33 73.33L441.00 76.00L452.00 76.00L452.33 75.67L456.00 75.67L456.33 75.33L466.67 75.33L467.33 76.00L467.00 77.33L465.00 79.00L460.00 85.33L457.33 88.00L448.00 99.33L442.33 105.33L441.00 107.33L423.67 124.33L416.33 130.00L410.67 135.00L407.67 137.00L402.00 142.00L395.00 147.00L394.67 147.67L391.33 150.00L389.33 152.00L380.00 159.00L379.67 159.67L372.00 165.00L371.67 165.67L364.33 171.00L358.67 176.00L350.00 182.00L349.00 183.33L348.33 183.33L349.33 183.33L350.00 182.67L351.33 182.67L355.67 180.00L359.00 178.67L363.67 175.67L366.67 174.67L368.00 173.67L371.00 172.67L372.00 171.67L372.67 171.67L376.00 169.67L381.00 167.67L386.00 164.67L386.67 164.67L388.00 163.67L388.67 163.67L390.00 162.67L390.67 162.67L392.00 161.67L396.67 159.67L397.67 158.67L398.33 158.67L399.00 158.00L400.33 157.67L403.67 155.67L404.33 155.67L408.67 152.67L410.33 152.33L412.67 150.67L413.33 150.67L416.33 148.67L417.00 148.67L422.33 145.67L423.33 145.67L424.67 144.67L426.67 144.33L429.33 142.67L430.33 142.67L431.00 142.00L432.33 141.67L433.33 140.67L434.00 140.67L437.00 138.67L438.33 138.33L439.33 137.33L442.33 135.67L463.33 110.33L463.67 109.33L469.67 102.33L480.67 87.67L482.67 84.33L484.33 82.67L487.67 78.00L490.00 75.67L499.00 75.00L499.33 74.67L501.67 74.67L504.67 74.00L508.00 74.00L510.33 73.33L517.33 66.33L517.33 65.33L516.33 64.33L520.67 60.33Z M216.33 56.33L215.33 57.00L214.33 57.00L212.67 58.00L211.00 58.33L210.33 59.00L205.33 61.00L204.33 62.00L203.33 62.00L199.00 64.00L197.33 64.00L196.67 63.33L202.33 59.33L202.33 58.33L199.00 58.00L196.67 59.00L194.00 59.33L193.33 60.00L191.00 60.33L190.33 61.00L189.33 61.00L185.67 62.67L180.00 64.33L179.33 65.00L178.33 65.00L176.67 66.00L175.67 66.00L174.00 67.00L172.33 67.33L171.67 68.00L170.00 68.33L166.33 70.33L165.33 70.33L164.00 71.33L163.00 71.33L158.33 74.00L157.33 74.00L155.00 75.33L152.00 76.33L149.33 78.00L148.67 78.00L137.67 83.67L137.00 83.67L130.00 87.33L129.33 87.33L128.67 88.00L123.67 90.33L118.67 93.67L118.00 93.33L118.00 92.33L121.33 88.67L133.67 71.67L133.00 68.33L132.33 68.00L112.00 68.00L111.33 68.33L95.00 90.00L94.00 92.00L90.33 96.33L90.00 97.33L85.33 103.67L84.00 105.00L83.67 106.33L84.67 107.33L84.00 109.00L79.00 115.33L74.00 123.00L69.00 129.00L68.00 131.00L53.00 150.67L53.00 151.33L51.00 153.33L48.00 157.33L47.00 159.33L45.00 161.33L40.00 168.33L40.67 168.67L42.33 167.67L50.67 159.67L55.67 155.67L57.67 153.00L66.33 143.67L70.67 142.33L71.67 141.67L73.00 141.67L74.33 140.67L77.33 139.67L78.33 138.67L81.33 137.67L84.67 135.67L86.33 135.33L87.00 134.67L90.33 133.33L93.33 130.33L94.00 129.00L101.33 120.67L105.67 114.33L110.33 109.33L111.33 110.00L111.00 111.33L111.33 112.33L114.00 114.33L115.33 114.67L117.67 116.33L119.00 116.67L127.67 121.67L128.33 121.67L130.33 123.33L131.67 123.67L136.67 126.67L137.67 127.67L140.00 128.67L145.67 132.67L148.33 133.67L152.67 136.67L153.33 136.67L158.67 139.67L159.67 140.67L162.33 141.67L164.67 143.33L168.00 144.67L174.00 148.33L177.33 149.67L178.33 150.67L181.00 151.67L183.33 153.33L184.67 153.67L185.33 154.33L186.67 154.67L193.33 158.33L194.67 158.67L196.33 158.00L209.33 165.67L210.00 165.67L219.33 170.67L220.33 170.67L220.00 170.00L218.33 169.00L214.33 165.33L213.00 164.67L212.67 164.00L196.00 153.00L194.67 150.67L189.67 146.00L184.33 143.00L178.67 139.00L170.33 134.33L165.67 131.00L158.00 127.00L151.00 122.67L150.00 121.33L150.67 119.33L147.67 114.33L139.67 105.00L135.00 100.33L136.33 98.67L147.33 94.33L151.00 92.33L151.67 92.33L152.33 91.67L156.67 90.00L160.00 88.00L166.67 85.33L167.33 84.67L178.33 80.33L182.67 78.33L183.33 77.67L189.33 75.33L190.67 74.33L200.67 70.33L207.33 65.67L206.67 65.00L203.33 65.00L202.67 64.33L203.33 63.67L207.33 62.33L214.33 58.67L215.33 57.67L216.33 57.33Z"/>
+<clipPath id="footer-kj-cut-1"><path d="M0 0H720V99H0Z M0 105H720V140H0Z M0 144H720V237H0Z"/></clipPath>
+<clipPath id="footer-kj-cut-2"><path d="M0 0H720V94H0Z M0 105H720V131H0Z M0 139H720V237H0Z"/></clipPath>
+<clipPath id="footer-kj-strip-a"><rect x="0" y="94" width="720" height="11"/></clipPath>
+<clipPath id="footer-kj-strip-b"><rect x="0" y="131" width="720" height="13"/></clipPath></defs>
+<use class="red" href="#footer-kj-shape" fill="#ff003c"/>
+<use class="cyan" href="#footer-kj-shape" fill="#00efff"/>
+<use class="base" href="#footer-kj-shape" fill="#FCFB09"/>
+<g class="slice-a"><use href="#footer-kj-shape" clip-path="url(#footer-kj-strip-a)" fill="#FCFB09"/></g>
+<g class="slice-b"><use href="#footer-kj-shape" clip-path="url(#footer-kj-strip-b)" fill="#FCFB09"/></g>
+<g class="signal" fill="none" stroke-linecap="butt"><path d="M22 103H127 M539 137H710" stroke="#00efff" stroke-width="1.3"/><path d="M44 105H145 M568 145H718" stroke="#ff003c" stroke-width="1.2"/></g>
+</svg></div>
+    <h2 id="contact-footer-title" lang="en" data-copy="footer.contactScene.title">LET’S CREATE YOUR NEXT WORLD</h2>
+  </div></div>
+  <div class="contact-letter">
+    <p class="contact-passage contact-intro" data-copy="footer.contactScene.intro">我期待與重視設計價值
+使用者體驗及創新思維的團隊合作，
+將累積的設計經驗與技術能力，
+轉化為具有影響力的數位作品。</p>
+    <p class="contact-passage contact-invite" data-copy="footer.contactScene.invite">作品與理念符合您的期待，歡迎與我聯繫</p>
+    <div class="contact-links"><a href="tel:+886937504854" data-copy="footer.contactScene.phone">0937-504854</a><a href="mailto:kunda770508@gmail.com" data-copy="footer.contactScene.email">kunda770508@gmail.com</a></div>
+    <p class="contact-availability"><span data-copy="footer.contactScene.availabilityStart">開放網站設計、</span><strong lang="en" data-copy="footer.contactScene.availabilityDiscipline">UI/UX Design</strong><span data-copy="footer.contactScene.availabilityEnd">、設計管理及數位創意相關職務與合作機會。</span></p>
+  </div>
+  <div class="footer-legal">
+<div class="kj-footer" role="group" aria-label="作品集版權聲明">
+  <svg class="kj-frame" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="legal-kj-cross-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M10 13h6m-3-3v6" stroke="#00e5ff" stroke-width=".6" fill="none"/></pattern>
+      <filter id="legal-kj-blur" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.4"/></filter>
+      <filter id="legal-kj-small-glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path class="kj-base" data-outline/>
+    <path class="kj-grid" data-outline/>
+    <g class="kj-trace-a">
+      <path class="kj-trace kj-halo" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-tail" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-mid" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-core" data-outline pathLength="1000"/>
+    </g>
+    <g class="kj-trace-b">
+      <path class="kj-trace kj-halo" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-tail" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-mid" data-outline pathLength="1000"/>
+      <path class="kj-trace kj-core" data-outline pathLength="1000"/>
+    </g>
+    <g class="kj-stripes" transform="translate(115 2)">
+      <path d="M0 0h12l12 10H12z M19 0h12l12 10H31z M38 0h12l12 10H50z M57 0h12l12 10H69z M76 0h12l12 10H88z"/>
+    </g>
+    <g class="kj-status"><rect width="6" height="6"/><rect x="13" width="6" height="6"/><rect x="26" width="6" height="6"/></g>
+  </svg>
+  <svg class="kj-alert" viewBox="0 0 56 44" fill="none" aria-hidden="true" focusable="false">
+    <path d="M2 10V2h8M46 2h8v8M54 34v8h-8M10 42H2v-8" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M25.5 8.5a2.9 2.9 0 0 1 5 0l15.2 26a2.5 2.5 0 0 1-2.2 3.7h-31a2.5 2.5 0 0 1-2.2-3.7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M28 17v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="32.2" r="1.6" fill="currentColor"/>
+  </svg>
+  <p class="kj-disclaimer" data-copy="footer.legal.notice">本站展示之專案僅供個人作品集與專業能力展示使用。各專案涉及之品牌、商標、圖像及相關素材，其權利歸各該合法權利人所有</p>
+  <p class="kj-copyright" data-copy="footer.legal.copyright">© 2026 KennyJiang. 版權所有，未經授權請勿轉載或重製</p>
+</div>
+  </div>
+</footer>
 
-  function measure() {
-    needsMeasure = false;
-    const rect = ui.stage.getBoundingClientRect();
-    metrics.top = ui.journey.getBoundingClientRect().top + scrollY;
-    metrics.width = rect.width;
-    metrics.height = rect.height;
-    metrics.distance = Math.max(1, ui.journey.offsetHeight - rect.height);
-    metrics.viewport = innerHeight;
-    metrics.page = Math.max(1, root.scrollHeight - innerHeight);
-    const ratio = Math.min(devicePixelRatio || 1, rect.width <= 760 ? 2 : 1.5);
-    const width = Math.max(1, Math.round(rect.width * ratio));
-    const height = Math.max(1, Math.round(rect.height * ratio));
-    if (width !== ui.canvas.width || height !== ui.canvas.height || pixelRatio !== ratio) {
-      ui.canvas.width = width;
-      ui.canvas.height = height;
-      pixelRatio = ratio;
-      lastSceneProgress = -1;
-    }
-    lastProgress = -1;
-  }
-  function requestRender() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(render);
-  }
-  function invalidateLayout() {
-    needsMeasure = true;
-    requestRender();
-  }
-  function loadScene() {
-    if (sceneState !== 'idle' || paused) return;
-    sceneState = 'loading';
-    scene = createScene();
-    scene.load().then(() => {
-      sceneState = 'ready';
-      ui.status.textContent = '捲動滑鼠控制開場，停止捲動時畫面停留，向上捲動可倒回。';
-      requestRender();
-    }).catch(() => {
-      sceneState = 'failed';
-      scene = null;
-      ui.controls.hidden = true;
-      ui.status.textContent = '開場素材暫時無法載入，你仍可直接瀏覽全部作品。';
-    });
-  }
-  function drawScene(progress) {
-    if (sceneState !== 'ready') return;
-    const value = paused ? 0 : clamp(progress / TIMELINE.intro);
-    if (value === lastSceneProgress) return;
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    try {
-      scene.render(context, metrics.width, metrics.height, value * INTRO_END);
-      lastSceneProgress = value;
-      body.classList.add('cinema-ready');
-    } catch {
-      sceneState = 'failed';
-      scene = null;
-      body.classList.remove('cinema-ready');
-      ui.controls.hidden = true;
-      ui.status.textContent = '開場動畫暫時無法顯示，你仍可直接瀏覽全部作品。';
-    }
-  }
-  function render() {
-    frame = 0;
-    if (document.hidden) return;
-    if (needsMeasure) measure();
-    ui.header.classList.toggle('scrolled', scrollY > metrics.viewport * 0.8);
-    ui.reading.style.transform = `scaleX(${clamp(scrollY / metrics.page)})`;
-    const visible = scrollY + metrics.viewport >= metrics.top &&
-      scrollY <= metrics.top + metrics.distance + metrics.height;
-    if (!visible) return;
-    if (!paused) loadScene();
-    const progress = paused ? 0 : clamp((scrollY - metrics.top) / metrics.distance);
-    drawScene(progress);
-    if (progress === lastProgress) return;
-    lastProgress = progress;
-    const intro = clamp(progress / TIMELINE.intro);
-    ui.stage.style.setProperty('--intro-reveal', String(1 - clamp(intro * 4)));
-    ui.indicator.textContent = `${Math.round(intro * 100)}%`;
-    ui.controls.dataset.gallery = String(progress >= TIMELINE.fade);
-    if (paused) return;
-    const heroOpacity = 1 - clamp(progress / 0.1);
-    ui.hero.style.opacity = heroOpacity;
-    ui.hero.style.transform = `translateY(${-progress * 80}px)`;
-    ui.hero.inert = heroOpacity < 0.05;
-    const opacity = clamp((progress - TIMELINE.fade) / 0.1);
-    ui.gallery.style.opacity = opacity;
-    ui.gallery.style.pointerEvents = opacity > 0.8 ? 'auto' : 'none';
-    ui.gallery.inert = opacity < 0.8;
-    ui.gallery.setAttribute('aria-hidden', String(opacity < 0.8));
-    const position = clamp((progress - TIMELINE.start) / TIMELINE.span) * (total - 1);
-    const selected = Math.round(position);
-    const radius = innerWidth < 769 ? 860 : 1250;
-    cards.forEach((card, index) => {
-      const delta = index - position;
-      const angle = delta * 0.34;
-      const x = Math.sin(angle) * radius;
-      const y = (1 - Math.cos(angle)) * radius * 0.22;
-      const alpha = 1 - clamp((Math.abs(delta) - 1.1) / 1.25);
-      card.style.transform = `translate(calc(-50% + ${x}px),${y}px) rotate(${angle * 22}deg)`;
-      card.style.opacity = alpha;
-      card.style.zIndex = 20 - Math.round(Math.abs(delta) * 3);
-      card.style.pointerEvents = alpha > 0.4 ? 'auto' : 'none';
-      card.inert = alpha < 0.1;
-      card.setAttribute('aria-hidden', String(alpha < 0.1));
-      card.tabIndex = index === selected ? 0 : -1;
-      card.classList.toggle('current', index === selected);
-    });
-    if (selected !== current) {
-      current = selected;
-      ui.counter.textContent = `${number(current + 1)} / ${number(total)}`;
-      ui.previous.disabled = current === 0;
-      ui.next.disabled = current === total - 1;
-    }
-    ui.progress.style.transform = `scaleX(${progress})`;
-    ui.chapter.textContent = progress < TIMELINE.fade ? '01 / THE ENTRANCE' : '02 / THE GALLERY';
-    if (focusIndex !== null && !ui.gallery.inert) {
-      cards[focusIndex]?.focus({ preventScroll: true });
-      focusIndex = null;
-    }
-  }
 
-  // Gallery controls use the same timeline as manual scrolling.
-  function goToWork(index, focus = false) {
-    if (paused || total === 0) return;
-    if (needsMeasure) measure();
-    const selected = clamp(index, 0, total - 1);
-    const progress = TIMELINE.start + selected / Math.max(1, total - 1) * TIMELINE.span;
-    if (focus) focusIndex = selected;
-    lastProgress = -1;
-    scrollTo({ top: metrics.top + metrics.distance * progress, behavior: 'instant' });
-    requestRender();
-  }
-  ui.previous.addEventListener('click', () => goToWork(current - 1));
-  ui.next.addEventListener('click', () => goToWork(current + 1));
-  $('#enter').addEventListener('click', event => {
-    event.preventDefault();
-    if (paused) ui.work.scrollIntoView({ behavior: 'instant' });
-    else goToWork(0);
-  });
-  $('#intro-replay').addEventListener('click', () => {
-    if (needsMeasure) measure();
-    scrollTo({ top: metrics.top, behavior: 'instant' });
-    requestRender();
-  });
-  ui.arc.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    goToWork(current + (event.key === 'ArrowRight' ? 1 : -1), true);
-  });
-  let touchStart = null;
-  ui.arc.addEventListener('touchstart', event => {
-    if (event.touches.length !== 1) { touchStart = null; return; }
-    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
-  }, { passive: true });
-  ui.arc.addEventListener('touchend', event => {
-    if (!touchStart || !event.changedTouches.length) return;
-    const dx = event.changedTouches[0].clientX - touchStart.x;
-    const dy = event.changedTouches[0].clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      goToWork(current + (dx < 0 ? 1 : -1));
-    }
-  }, { passive: true });
-  ui.arc.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
-
-  function applyMotion(save = false) {
-    const before = ui.work.getBoundingClientRect().top;
-    const withinContent = before <= ui.header.offsetHeight;
-    root.classList.toggle('motion-ready', !paused);
-    body.classList.toggle('motion-paused', paused);
-    ui.motion.hidden = false;
-    ui.motion.textContent = paused ? '–' : '↕';
-    ui.motion.setAttribute('aria-pressed', String(paused));
-    ui.motion.setAttribute('aria-label', paused ? '啟用捲動動畫' : '停用捲動動畫');
-    ui.motion.title = paused ? '啟用捲動動畫' : '停用捲動動畫';
-    ui.controls.hidden = paused || sceneState === 'failed';
-    ui.gallery.hidden = paused;
-    if (paused) {
-      ui.hero.style.opacity = '1';
-      ui.hero.style.transform = 'none';
-      ui.hero.inert = false;
-      ui.chapter.textContent = '01 / THE ENTRANCE';
-      ui.progress.style.transform = 'scaleX(0)';
-      ui.stage.style.setProperty('--intro-reveal', '1');
-    }
-    if (withinContent) {
-      const after = ui.work.getBoundingClientRect().top;
-      scrollTo({ top: Math.max(0, scrollY + after - before), behavior: 'instant' });
-    } else if (paused) {
-      scrollTo({ top: ui.journey.offsetTop, behavior: 'instant' });
-    }
-    if (save) {
-      preference = paused ? 'off' : 'on';
-      try { localStorage.setItem('kenny-motion', preference); } catch {}
-    }
-    lastSceneProgress = -1;
-    invalidateLayout();
-  }
-  ui.motion.addEventListener('click', () => { paused = !paused; applyMotion(true); });
-  reducedMotion.addEventListener('change', event => {
-    if (preference !== null) return;
-    paused = event.matches;
-    applyMotion();
-  });
-  addEventListener('scroll', requestRender, { passive: true });
-  addEventListener('resize', invalidateLayout, { passive: true });
-  addEventListener('pageshow', invalidateLayout);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-    else invalidateLayout();
-  });
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(invalidateLayout);
-    [body, ui.journey, ui.stage].forEach(element => observer.observe(element));
-  }
-
-  // Reveal once; leave all content visible where observers are unavailable.
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        reveal.unobserve(entry.target);
-      });
-    }, { threshold: 0.07 });
-    body.classList.add('can-reveal');
-    document.querySelectorAll('.reveal').forEach(element => reveal.observe(element));
-    const links = Array.from(document.querySelectorAll('.site-header nav a'));
-    const navigation = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        links.forEach(link => {
-          const active = link.hash === `#${entry.target.id}`;
-          link.classList.toggle('active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-10% 0px -55% 0px' });
-    [ui.work, $('#about'), $('#contact')].forEach(element => navigation.observe(element));
-  }
-  applyMotion();
-
-  // Canvas renderer: every pose is a pure function of scroll progress.
-  function createScene() {
-    const plate = new Image();
-    plate.decoding = 'async';
-    return {
-      load() { return new Promise((resolve, reject) => {
-        plate.onload = resolve; plate.onerror = reject;
-        plate.src = 'assets/images/entrance-reference.webp';
-      }); },
-      render(context, w, h, t) {
-        const progress = clamp(t / INTRO_END);
-        const zoom = 1 + progress * .075;
-        const scale = Math.max(w / plate.width, h / plate.height) * zoom;
-        const iw = plate.width * scale, ih = plate.height * scale;
-        const anchor = w / h < 1 ? .64 : .5;
-        context.drawImage(plate, (w - iw) * anchor, (h - ih) * .5, iw, ih);
-      }
-    };
-  }
-
-})();
-</script>
-  </body>
+  <dialog id="M01" class="work-modal" data-section="M01" aria-labelledby="modal-title">
+    <div class="modal-shell"><button class="modal-close circle-button" type="button" aria-label="關閉作品詳情">×</button><div class="modal-media"></div><div class="modal-copy"><p class="eyebrow modal-kicker"></p><h2 id="modal-title"></h2><p class="modal-description"></p><dl class="modal-facts"></dl><div class="modal-tags"></div><div class="modal-actions"></div></div></div>
+  </dialog>
+  <p class="load-error" role="alert" hidden></p>
+</body>
 </html>
-

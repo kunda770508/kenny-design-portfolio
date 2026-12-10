@@ -1,0 +1,176 @@
+@import url("./glow-sc-wide.css");
+@font-face {
+  font-family: "Glow Sans TC Wide";
+  src: url("../assets/fonts/glow-tc-wide/GlowSansTC-Wide-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BoutiqueBitmap9x9 Gradient";
+  src: url("../assets/fonts/boutique-bitmap/BoutiqueBitmap9x9_Gradient.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-glow-tc: "Glow Sans TC Wide";
+  color-scheme: dark;
+  --color-bg: #0B0B12;
+  --color-surface: #101016;
+  --color-text: #EEE0CD;
+  --color-muted: #B9AA9D;
+  --color-wine: #3B171F;
+  --color-contact: #30141F;
+  --color-bronze: #A68A68;
+  --color-gold: #E6CBA5;
+  --color-line: rgba(225,206,185,.2);
+  --font-display: "Glow Sans SC Wide", "Songti TC", "Noto Serif TC", "PMingLiU", "Times New Roman", serif;
+  --font-latin: "Baskerville", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Glow Sans SC Wide", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+  --page-gutter: clamp(24px, 7vw, 120px);
+  --color-about-eyebrow: #63F6EC;
+  --city-transition-height: clamp(240px, 20vw, 320px);
+  --section-blend: clamp(48px, 8svh, 100px);
+  --section-panel-height: 100svh;
+  --section-panel-space: clamp(64px, 7svh, 100px);
+  --section-space: clamp(72px, 7.5vw, 130px);
+  --header-height: 108px;
+  --text-body: 15px;
+  --heading-large: clamp(35px, 3.6vw, 60px);
+  --ease-out: cubic-bezier(.2,.7,.3,1);
+}
+@media (max-width: 1024px) { :root { --page-gutter: 40px; --header-height: 94px; } }
+@media (max-width: 600px) { :root { --page-gutter: 24px; --header-height: 82px; --text-body: 14px; } }
+
+/* Local art-direction proofs share content and scale with the gallery. */
+:root[data-edition] {
+  --page-gutter: clamp(24px, 5vw, 92px);
+  --section-space: clamp(64px, 8vw, 132px);
+  --header-height: 76px;
+  --text-body: 16px;
+  --proof-serif: Baskerville, "Iowan Old Style", "Times New Roman", serif;
+  --proof-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --proof-ink: var(--color-text);
+  --proof-ground: var(--color-bg);
+  --proof-tone: var(--color-gold);
+  --proof-edge: var(--color-contact);
+  --color-line: color-mix(in srgb, var(--color-text) 25%, transparent);
+  --color-bronze: var(--color-gold);
+  --proof-hair: color-mix(in srgb, var(--color-text) 50%, transparent);
+  --proof-focus: var(--color-gold);
+  --proof-display-size: clamp(3rem, 5.25vw, 6.5rem);
+}
+:root[data-edition="offscreen"] {
+  --color-bg: #151316;
+  --color-surface: #201C20;
+  --color-text: #F3E7D3;
+  --color-muted: #C9BCAF;
+  --color-gold: #D5AC71;
+  --color-contact: #432433;
+  --film-black: #110F11;
+}
+:root[data-edition="overprint"] {
+  color-scheme: light;
+  --color-bg: #F3E9D5;
+  --color-surface: #E8DCC3;
+  --color-text: #232421;
+  --color-muted: #5C5146;
+  --color-gold: #264BA0;
+  --color-contact: #D64A2D;
+  --proof-focus: var(--color-gold);
+  --font-display: "Glow Sans SC Wide", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+:root[data-edition="contour"] {
+  --color-bg: #192E78;
+  --color-surface: #142763;
+  --color-text: #C8F5DF;
+  --color-muted: #C4D6E0;
+  --color-gold: #FFD080;
+  --color-contact: #101F55;
+  --font-display: "Glow Sans SC Wide", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (max-width: 1024px) {
+  :root[data-edition] { --header-height: 68px; --page-gutter: clamp(22px, 4vw, 40px); }
+}
+@media (max-width: 680px) {
+  :root[data-edition] { --header-height: 101px; --page-gutter: clamp(17px, 5vw, 28px); }
+}
+
+:root {
+  --motion-amber: #ffc060;
+  --motion-cyan: #63dce6;
+  --motion-violet: #ab73df;
+}
+
+:root[data-design="motion"] {
+  --color-bg: #050505; --color-surface: #0d0d10; --color-text: #f5f5f5;
+  --color-muted: #aaaab2; --color-gold: #fafafa; --color-bronze: #aaaaaf;
+  --color-contact: #050505; --color-line: rgb(255 255 255 / .17);
+  --font-ui: "Glow Sans SC Wide", Michroma, "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-display: var(--font-ui); --font-latin: var(--font-ui);
+  --header-height: 76px;
+}
+
+:root[data-design="motion"] { --grid-line:rgb(99 220 230/.22); --cyber-ice:#83e7ec; }
+
+:root[data-design="motion"] {
+  --process-violet:#bd93ff;
+  --process-card:#171120;
+}
+
+:root[data-design="motion"] {
+  --edge-yellow:#fcee0a; --edge-ink:#101413; --edge-blue:#63f6ec;
+  --color-bg:var(--edge-ink); --color-gold:var(--edge-yellow); --cyber-ice:var(--edge-blue);
+  --edge-cut:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+}
+
+:root[data-design="motion"] {
+  --signal-base:#080808; --signal-band:#101010; --signal-gray:#242424;
+  --signal-red:#ff003c; --signal-blue:#1738ff; --signal-green:#008f45; --signal-cyan:#00d9ff;
+}
+
+@media (max-width:1024px) {
+  :root {--city-transition-height:clamp(140px,19vw,200px);}
+}
+@media (max-width:700px) {
+  :root {--city-transition-height:clamp(80px,24vw,120px);}
+}
+
+:root {
+  --transition-height:clamp(160px,12vw,210px);
+  --transition-scrub:.9;
+  --transition-seam:color-mix(in srgb,var(--signal-base) 50%,var(--edge-ink));
+  --transition-accent:var(--edge-yellow);
+  --transition-line-opacity:.28;
+  --transition-glow-opacity:.08;
+  --city-window-height:100svh;
+  --city-night-ground:#05040c;
+  --city-title-font:"Tesla",var(--font-ui);
+}
+@media(max-width:1024px) {
+  :root {--transition-height:118px;--city-window-height:100svh;}
+}
+@media(max-width:700px) {
+  :root {--transition-height:76px;}
+}
+
+
+:root[data-design="motion"] {
+  --cyber-accent:var(--edge-yellow);
+  --cyber-bg-normal:rgb(0 0 0 / .5);
+  --cyber-bg-hover:var(--cyber-accent);
+  --cyber-bg-active:var(--cyber-accent);
+  --cyber-icon-normal:#fff;
+  --cyber-icon-hover:#000;
+  --cyber-icon-active:#000;
+  --cyber-border:var(--cyber-accent);
+  --cyber-border-width:1.5px;
+  --cyber-glitch-cyan:#00f0ff;
+  --cyber-glitch-red:var(--signal-red);
+  --cyber-size-desktop:56px;
+  --cyber-size-mobile:48px;
+  --cyber-cut:12px;
+  --cyber-hover-duration:250ms;
+  --cyber-toggle-duration:400ms;
+}

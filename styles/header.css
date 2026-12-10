@@ -1,0 +1,26 @@
+.site-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; padding: 24px 4.3vw; gap: 34px; min-height: var(--header-height); transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+.site-header.is-scrolled { background: rgba(11,11,18,.91); border-color: rgba(225,206,185,.09); backdrop-filter: blur(14px); }
+.brand { display: flex; flex-direction: column; margin-right: auto; width: max-content; }
+.brand-name { font: 36px/1.1 var(--font-latin); letter-spacing: .08em; }
+.brand-caption { font: 16px/1.6 var(--font-ui); letter-spacing: .23em; margin-top: 7px; }
+.main-nav { display: flex; align-items: center; gap: 36px; font: 16px/1.7 var(--font-ui); letter-spacing: .08em; }
+.main-nav a { display: flex; align-items: center; min-height: 44px; gap: 14px; transition: color .2s; }
+.main-nav a:hover { color: var(--color-gold); }
+.main-nav a[aria-current="location"] { color: var(--color-gold); }
+.main-nav .nav-contact { border-bottom: 1px solid rgba(225,206,185,.4); }
+.contact-short { display: none; }
+.motion-toggle { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid var(--color-line); border-radius: 50%; background: transparent; font: 16px/1 var(--font-ui); }
+.motion-toggle:hover, .motion-toggle[aria-pressed="true"] { border-color: var(--color-bronze); background: rgba(166,138,104,.12); }
+@media (max-width: 1024px) { .site-header { padding: 20px 32px; gap: 24px; } .main-nav { gap: 24px; } }
+@media (max-width: 600px) {
+  .site-header { padding: 16px 20px; gap: 14px; }
+  .brand-name { font-size: 28px; }
+  .brand-caption { font-size: 16px; letter-spacing: .15em; margin-top: 5px; }
+  .main-nav { gap: 17px; font-size: 16px; letter-spacing: 0; }
+  .main-nav a { gap: 0; }
+  .main-nav a span[aria-hidden] { display: none; }
+  .main-nav .nav-contact { display: flex; }
+  .main-nav .contact-long { display: none; }
+  .main-nav .contact-short { display: inline; }
+  .motion-toggle { width: 32px; height: 32px; flex-basis: 32px; }
+}

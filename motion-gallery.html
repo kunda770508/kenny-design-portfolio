@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101413">
+<title>江昆達網站作品集</title>
+<link rel="stylesheet" href="styles/cursor-trail.css">
+<script type="module" src="scripts/cursor-trail.js"></script>
+<link rel="stylesheet" href="styles/latin.css">
+<link rel="icon" href="jack/public/media/kenny-avatar.webp">
+<style>
+:root {
+  --edge-yellow: #fcee0a;
+  --txt: #f2f0df;
+  --mute: rgba(231,228,238,.56);
+  --base: #101413;
+  --ease: cubic-bezier(.16,1,.3,1);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--base);
+}
+body,button {
+  font-family: Michroma,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color: var(--txt);
+  font-weight: 400;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+button:focus-visible,main:focus-visible {
+  outline: 2px solid #c2caff;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none!important;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  background: var(--base);
+  font-size: max(10px,.74vw);
+  letter-spacing: .04em;
+}
+.magnetic-grid {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#glass,#cards {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#glass {
+  position: fixed;
+  pointer-events: none;
+}
+#cards {
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  touch-action: pan-y;
+  border-radius: 4.8% / 6.4%;
+  text-align: left;
+  transform-origin: 0 0;
+  outline-offset: 3px;
+}
+.card:focus:not(:focus-visible) {
+  outline: 0;
+}
+.card .poster {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+}
+.card:hover .poster {
+  filter: brightness(1.08);
+}
+.webgl .card .poster {
+  visibility: hidden;
+}
+.card .label {
+  position: absolute;
+  left: 2px;
+  bottom: calc(100% + max(2px,.6vh));
+  transform-origin: left bottom;
+  color: rgba(231,228,238,.72);
+  white-space: nowrap;
+  font-size: max(9px,.74vw);
+  line-height: 1.1;
+  pointer-events: none;
+}
+.card:hover .label,.card:focus-visible .label {
+  color: white;
+}
+.nav,.foot,.cross,.title,.progress,.pal,.notice {
+  position: absolute;
+  z-index: 2;
+}
+.link {
+  color: var(--txt);
+  white-space: nowrap;
+  line-height: 1.4;
+  padding: 5px 0;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease);
+}
+.link:hover::after,.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.lab {
+  left: 31.1%;
+  top: 1.7%;
+}
+.layout {
+  left: 37.5%;
+  top: 4.5%;
+}
+.about {
+  left: 61.6%;
+  top: 4.5%;
+}
+.talk {
+  left: 66.4%;
+  top: 1.7%;
+}
+.mark {
+  left: 50%;
+  top: .6%;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-size: max(8px,.62vw);
+  letter-spacing: .12em;
+}
+.mark svg {
+  width: max(20px,2.2vw);
+  height: auto;
+}
+.foot {
+  bottom: 2.1%;
+  color: var(--mute);
+  line-height: 1.4;
+}
+.sound {
+  left: 1.1%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--txt);
+}
+.sound svg {
+  width: 16px;
+}
+.sound[aria-pressed=false] .waves {
+  visibility: hidden;
+}
+.hub {
+  left: 29.1%;
+}
+.brand {
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--txt);
+}
+.year {
+  left: 68.8%;
+}
+.pal {
+  right: 1%;
+  bottom: 2.1%;
+  display: grid;
+  justify-items: end;
+}
+.pal button {
+  position: relative;
+  min-width: 24px;
+  text-align: right;
+  color: var(--mute);
+  font-size: max(9px,.66vw);
+  line-height: 1.18;
+  padding: 1px 3px;
+}
+.pal button[aria-pressed=true] {
+  color: var(--txt);
+}
+.pal button[aria-pressed=true]::before {
+  content: "▪ ";
+  color: var(--txt);
+}
+.pal button:hover {
+  color: white;
+}
+.title {
+  left: 29%;
+  top: 85.7%;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: 4.5vw;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: .02em;
+  white-space: pre;
+  pointer-events: none;
+}
+.progress {
+  left: 57.1%;
+  top: 89.7%;
+  width: 13.8%;
+  height: 1px;
+  background: rgba(231,228,238,.5);
+}
+.tick {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--txt);
+  transition: left .6s var(--ease);
+}
+.step {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 28px;
+  transform: translateY(-50%);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+}
+.step:hover {
+  color: white;
+}
+.step svg {
+  width: 12px;
+  height: 12px;
+}
+.prev {
+  right: 100%;
+}
+.next {
+  left: 100%;
+}
+.cross {
+  left: 50%;
+  top: 76%;
+  transform: translate(-50%,-50%);
+  width: max(42px,6vw);
+  height: max(28px,7vh);
+  display: grid;
+  place-items: center;
+  mix-blend-mode: screen;
+}
+.cross video {
+  position: absolute;
+  width: 16vw;
+  max-height: 24vh;
+  aspect-ratio: 1912/1080;
+  object-fit: contain;
+  pointer-events: none;
+}
+.cross:not(.decoded) video {
+  opacity: 0;
+}
+.cross:not(.decoded)::before {
+  content: "✚";
+  color: #777481;
+  text-shadow: 1px 1px #c3c1c7,-2px -2px #403d49;
+  font-size: clamp(20px,4vw,60px);
+}
+.title,.progress,.cross {
+  transition: opacity .32s var(--ease);
+}
+.overview .title,.overview .progress,.overview .cross {
+  opacity: 0;
+  pointer-events: none;
+}
+.notice {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: max-content;
+  max-width: 88vw;
+  text-align: center;
+  background: #18171ef5;
+  color: var(--txt);
+  border: 1px solid #686371;
+  border-radius: 4px;
+  padding: 11px 18px;
+  pointer-events: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+dialog {
+  margin: 0;
+  border: 0;
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: var(--txt);
+  background: rgba(15,14,20,.92);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  display: grid;
+  place-items: center;
+  animation: unseal .7s cubic-bezier(.77,0,.18,1) both;
+}
+dialog::backdrop {
+  background: transparent;
+}
+.detail-inner {
+  width: min(92vw,1600px);
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  align-items: center;
+  column-gap: 6vw;
+  row-gap: 28px;
+  margin: 68px auto 32px;
+}
+.plate {
+  position: relative;
+  justify-self: end;
+  width: min(100%,47.6vh);
+  aspect-ratio: .68;
+  overflow: hidden;
+  --plate-inset: 7px;
+  --plate-cut: polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  padding: var(--plate-inset);
+  clip-path: var(--plate-cut);
+  background: linear-gradient(138deg,var(--edge-yellow),#615c1f 30%,#17151d 31%,#17151d 69%,#615c1f 70%,var(--edge-yellow));
+  margin: 0;
+}
+.plate img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  clip-path: var(--plate-cut);
+}
+.blocks {
+  position: absolute;
+  inset: var(--plate-inset);
+  clip-path: var(--plate-cut);
+  display: grid;
+  grid-template: repeat(7,1fr)/repeat(5,1fr);
+  pointer-events: none;
+}
+.blocks i {
+  background: #0b0b0f;
+  animation: blockOff .12s var(--delay) both;
+}
+.detail-copy {width: 100%; max-width: 44ch; min-width: 0;}
+.detail-text {
+  --corner: linear-gradient(var(--edge-yellow), var(--edge-yellow));
+  padding: clamp(20px, 3vw, 44px);
+  overflow-wrap: anywhere;
+  background:
+    var(--corner) left top, var(--corner) right top,
+    var(--corner) left bottom, var(--corner) right bottom,
+    var(--corner) left top, var(--corner) right top,
+    var(--corner) left bottom, var(--corner) right bottom;
+  background-size: 22px 2px,22px 2px,22px 2px,22px 2px,2px 22px,2px 22px,2px 22px,2px 22px;
+  background-repeat: no-repeat;
+}
+.detail-spotlight {position: relative; isolation: isolate;}
+.detail-spotlight::before, .detail-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s ease-out;
+}
+.detail-spotlight::before {
+  z-index: 2;
+  padding: var(--plate-inset, 2px);
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), var(--edge-yellow), transparent 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.detail-spotlight::after {
+  z-index: 1;
+  inset: var(--plate-inset, 2px);
+  clip-path: var(--plate-cut, inset(0));
+  background: radial-gradient(250px circle at calc(var(--x, 50%) - var(--plate-inset, 2px)) calc(var(--y, 50%) - var(--plate-inset, 2px)), color-mix(in srgb, var(--edge-yellow) 12%, transparent), transparent 100%);
+}
+.detail-text > * {position: relative; z-index: 2;}
+#detail.spotlight-on .detail-spotlight::before,
+#detail.spotlight-on .detail-spotlight::after {opacity: 1;}
+@media (prefers-reduced-motion: reduce) {
+  #detail.spotlight-on .detail-spotlight::before,
+  #detail.spotlight-on .detail-spotlight::after {opacity: 0;}
+}
+.detail-text h2 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 0;
+  padding-bottom: 20px;
+}
+.detail-text .detail-subtitle {
+  margin: 0;
+  color: var(--txt);
+  font-size: 24px;
+  line-height: 1.4;
+}
+.detail-text #detail-summary {
+  margin: 20px 0 0;
+  color: #c8c5ce;
+  font-size: clamp(16px,1.15vw,21px);
+  line-height: 1.7;
+}
+.detail-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(14px, 2vw, 28px);
+}
+.detail-action {
+  --detail-cut: polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  --detail-face: #121118;
+  --detail-line: #77737e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--txt);
+  background: transparent;
+}
+.detail-action::before, .detail-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: var(--detail-cut);
+}
+.detail-action::before {background: var(--detail-line);}
+.detail-action::after {inset: 1px; background: var(--detail-face);}
+.detail-action svg {width: 20px; height: 20px;}
+.detail-action:disabled {opacity: .4; cursor: default;}
+.detail-action:focus-visible {
+  outline: 2px solid var(--edge-yellow);
+  outline-offset: 3px;
+}
+.detail-nav .detail-action {
+  width: 48px;
+  height: 44px;
+}
+.detail-nav .detail-action:enabled:is(:hover,:active,:focus-visible) {
+  --detail-face: var(--edge-yellow);
+  --detail-line: var(--edge-yellow);
+  color: #08080b;
+}
+.detail-prev {--detail-cut: polygon(0 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px));}
+.detail-prev svg {transform: scaleX(-1);}
+.close {
+  --detail-cut: polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+  --detail-face: var(--edge-yellow);
+  --detail-line: var(--edge-yellow);
+  position: fixed;
+  z-index: 2;
+  top: max(12px,2.4vh);
+  right: max(16px,2.4vw);
+  width: 48px;
+  height: 48px;
+  color: #08080b;
+}
+.close:is(:hover,:active,:focus-visible) {color: #08080b;}
+body:has(dialog[open]) #stage {
+  touch-action: none;
+}
+@keyframes blockOff {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes unseal {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media(max-width:759px) {
+  .lab,.talk,.hub,.year {
+    display: none;
+  }
+  .layout {
+    left: 6%;
+    top: 3.5%;
+  }
+  .about {
+    left: auto;
+    right: 6%;
+    top: 3.5%;
+  }
+  .mark {
+    top: 1%;
+  }
+  .title {
+    left: 6%;
+    top: 82%;
+    font-size: 10vw;
+  }
+  .progress {
+    left: 6%;
+    top: 89%;
+    width: 50%;
+  }
+  .prev {
+    right: auto;
+    left: calc(100% + 8px);
+  }
+  .next {
+    left: calc(100% + 32px);
+  }
+  .cross {
+    top: 70%;
+    width: 12vw;
+  }
+  .cross video {
+    width: 46vw;
+    max-height: 21vh;
+  }
+  .sound {
+    left: 4%;
+  }
+  .pal {
+    right: 3%;
+  }
+  .pal button {
+    min-width: 31px;
+    min-height: 18px;
+  }
+  .detail-inner {
+    grid-template-columns: minmax(0,1fr);
+    width: min(88vw,580px);
+    gap: clamp(17px,4vh,36px);
+    margin: 56px auto 32px;
+  }
+  .plate {
+    width: 100%;
+  }
+}
+@media(max-height:400px) {
+  .mark svg {
+    width: 19px;
+  }
+  .mark {
+    line-height: 1;
+  }
+  .pal button {
+    min-height: 12px;
+    line-height: 1.05;
+  }
+  .brand,.sound {
+    bottom: 1.4%;
+  }
+  .detail-inner {
+    margin: 68px auto 16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::after {
+    transition: none!important;
+    animation: none!important;
+  }
+  .blocks {
+    display: none;
+  }
+}
+#heading {color:var(--edge-yellow);font-weight:800;letter-spacing:-.065em;}
+.nav.link:hover,button:focus-visible {color:#68f5ef;}
+#detail-title {color:var(--edge-yellow);font-weight:800;}
+dialog {border-top:3px solid var(--edge-yellow);}
+#stage nav[hidden]{display:none!important;}
+.gallery-caption {position:absolute;z-index:2;inset:auto 0 calc(8% + 30px);display:grid;justify-items:center;gap:clamp(18px,3vh,36px);pointer-events:none;}
+.gallery-caption .title,.gallery-caption .progress {position:relative;inset:auto;transform:none;}
+.gallery-caption .title {text-align:center;white-space:normal;}
+.gallery-caption .progress {width:min(90vw,400px,calc(100% - 112px));height:2px;pointer-events:auto;}
+.gallery-caption .tick {width:2px;height:14px;top:-6px;}
+.gallery-caption .step {width:52px;height:56px;}
+.gallery-caption .step svg {width:24px;height:24px;}
+.gallery-caption .prev {left:auto;right:100%;}
+.gallery-caption .next {left:100%;right:auto;}
+.overview .gallery-caption {visibility:hidden;}
+
+</style>
+<script defer src="jack/public/vendor/three-r128.min.js"></script>
+</head>
+<body>
+<main id="stage" tabindex="0" aria-labelledby="heading" aria-describedby="instructions">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <div id="cards"></div>
+  <nav hidden inert>
+    <button class="nav lab link" id="lab" data-copy="lab"></button>
+    <button class="nav layout link" id="layout" data-copy="changeLayout" aria-pressed="false"></button>
+    <button class="nav mark" id="mark">
+      <svg viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 1v9m-5-4h10m-5 18v11m-12-16H3m34 0h-5m-21 5-5 5m23-5 5 5M20 31l-6 11m6-11 6 11"/><circle cx="20" cy="17" r="7"/><circle cx="20" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
+      <span data-copy="brandMark"></span>
+    </button>
+    <button class="nav about link" id="about" data-copy="about"></button>
+    <button class="nav talk link" id="talk" data-copy="contact"></button>
+  </nav>
+  <div class="gallery-caption">
+  <h1 id="heading" class="title"></h1>
+  <div class="progress"><span class="tick"></span><button class="step prev" id="prev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m8 2-4 4 4 4"/></svg></button><button class="step next" id="next"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m4 2 4 4-4 4"/></svg></button></div>
+  </div>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+  <span class="sr" id="instructions" data-copy="hint"></span><span class="sr" id="current" aria-live="polite"></span>
+</main>
+<dialog id="detail" aria-labelledby="detail-title" aria-describedby="detail-summary">
+  <button id="close" class="detail-action close" type="button" autofocus><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+  <div class="detail-inner">
+    <figure class="plate detail-spotlight"><img id="detail-image" alt=""><span class="blocks" aria-hidden="true"></span></figure>
+    <div class="detail-copy">
+      <div class="detail-text detail-spotlight">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="detail-title"></h2>
+          <p id="detail-subtitle" class="detail-subtitle" hidden></p>
+        </div>
+        <p id="detail-summary"></p>
+      </div>
+      <div class="detail-nav">
+        <button id="detail-prev" class="detail-action detail-prev" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></button>
+        <button id="detail-next" class="detail-action" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<noscript><style>#stage{display:none}body,html{overflow:auto}noscript{display:block;padding:6vw}summary{cursor:pointer;padding:8px 0}</style><h1>江昆達網站作品集</h1><details><summary>以生活想像，建構理想居所</summary><p>以「理想生活」作為網站設計核心，將居家情境、品牌形象與建案資訊整合為完整的數位體驗。透過具溫度的影像語言、細膩的色彩配置與直覺式地圖導覽，建立使用者對未來居所的想像。從感性的品牌溝通延伸至理性的建案探索，兼顧視覺質感與資訊取得效率，重新定義房地產網站的瀏覽體驗。</p></details><details><summary>將品牌活力轉化為數位體驗</summary><p>延續波蜜深入日常生活的品牌精神，以鮮明色彩、蔬果元素與活潑的視覺節奏，打造兼具親和力與品牌辨識度的數位形象。將產品包裝的設計語言延伸至網站介面，透過模組化資訊架構串聯商品、品牌理念及行銷活動，在保留品牌既有特色的同時，建立更具一致性與現代感的網站體驗。</p></details><details><summary>在金融專業與使用體驗之間取得平衡</summary><p>以信任感、資訊透明度與操作效率作為設計核心，重新梳理金融服務的資訊層級。透過沉穩的品牌色彩、精準的版面比例與清晰的數據呈現，降低複雜金融資訊的閱讀門檻。將即時匯率、金融商品與服務入口融入一致的介面設計，在維持金融產業專業形象的同時，提供直覺且易於理解的數位服務體驗。</p></details><details><summary>將複雜的雲端技術轉化為清晰的服務體驗</summary><p>從企業客戶的需求出發，將抽象的雲端技術與多元服務轉化為具備清晰脈絡的網站架構。透過高辨識度的品牌色彩、具專業感的影像及模組化介面設計，強化服務內容的閱讀效率。在科技感與人性化之間取得平衡，讓網站不僅是企業形象的展示平台，更是連結客戶需求與技術解決方案的重要入口。</p></details><details><summary>以數位設計建立永續溝通的橋梁</summary><p>以全球永續發展為設計命題，將複雜的減碳議題、政策資訊與產業資源轉化為易於理解的數位內容。透過具象化的視覺符號、自然色彩與適度留白，建立兼具國際視野與專業感的網站形象。以使用者需求規劃資訊動線，降低專業知識的理解門檻，讓永續不再只是抽象理念，而是具備明確方向的行動資訊。</p></details><details><summary>以突破框架的視覺語言詮釋戶外精神</summary><p>以自由、探索與突破作為品牌視覺的核心概念，透過大尺度動作攝影、深色基調與具張力的版面構成，營造沉浸式的網站體驗。將城市與自然環境的視覺反差融入內容敘事，使產品與戶外生活風格建立更深層的連結。跳脫傳統企業網站的制式框架，讓數位介面成為展現品牌態度與運動精神的延伸。</p></details><details><summary>以使用者決策為核心的汽車交易體驗</summary><p>從汽車選購的使用情境出發，以搜尋效率、資訊比較與決策流程作為網站設計重點。將車輛資訊、實車影像及價格整合為具一致性的卡片介面，建立清晰且具系統性的瀏覽架構。透過精準的資訊層級與直覺的操作動線，在專業形象與商業需求之間取得平衡，降低使用者探索車款與比較資訊的操作成本。</p></details><details><summary>讓材質美學回歸真實生活</summary><p>以自然材質與生活美學作為設計主軸，透過細膩的木質色調、空間攝影與簡約版面，建立具溫度且富有質感的品牌形象。跳脫傳統建材網站以規格為主的呈現方式，將產品融入真實居家情境，讓使用者從生活角度理解材質特色。藉由視覺敘事與清晰的內容架構，傳遞品牌對空間品質與居住美學的重視。</p></details><details><summary>建構面向未來的企業級數位服務平台</summary><p>以企業數位轉型與科技服務整合為設計核心，重新梳理 AI 算力雲、資料中心、雲端應用、資訊安全及網路接取等服務架構。透過具前瞻性的科技視覺、系統化介面與明確的資訊層級，將高度專業的技術內容轉化為直覺的瀏覽體驗。兼顧企業品牌形象、服務探索及商業溝通需求，建立具備延展性的數位服務平台。</p></details></noscript>
+<script type="application/json" id="lab-data">{"copy":{"title":"江昆達網站作品集","region":"網站作品預覽","hub":"網站設計作品","lab":"作品目錄","changeLayout":"展帶／總覽","layoutHint":"切換展帶與總覽","brandMark":"作品集","about":"關於","contact":"洽談","sound":"音效","soundOn":"已開啟音效","soundOff":"已關閉音效","copyright":"©2026","colours":["黑","紅","綠","黃","藍"],"palette":"展場配色","labNotice":"共 {count} 件網站作品，點選可閱讀設計簡介。","aboutNotice":"江昆達的網站設計作品，涵蓋品牌、金融與生活選品。","contactNotice":"聯絡方式待補。","hint":"滾動、水平拖曳或按左右方向鍵瀏覽，點選作品可閱讀簡介。","jump":"隨機跳至另一件作品","expand":"放大展場","collapse":"縮回展場","close":"關閉","next":"下一件","previous":"上一件"},"entries":[{"name":"遠雄房地產","title":"以生活想像，建構理想居所","summary":"以「理想生活」作為網站設計核心，將居家情境、品牌形象與建案資訊整合為完整的數位體驗。透過具溫度的影像語言、細膩的色彩配置與直覺式地圖導覽，建立使用者對未來居所的想像。從感性的品牌溝通延伸至理性的建案探索，兼顧視覺質感與資訊取得效率，重新定義房地產網站的瀏覽體驗。","subtitle":"以生活想像，建構理想居所","image":"assets/work-studies/farglory-portrait.webp","fallback":"jack/public/media/works/farglory-cover.webp","alt":"遠雄房地產首頁，以沙發客廳主視覺銜接建案地圖。"},{"name":"BOMY 波蜜","title":"將品牌活力轉化為數位體驗","summary":"延續波蜜深入日常生活的品牌精神，以鮮明色彩、蔬果元素與活潑的視覺節奏，打造兼具親和力與品牌辨識度的數位形象。將產品包裝的設計語言延伸至網站介面，透過模組化資訊架構串聯商品、品牌理念及行銷活動，在保留品牌既有特色的同時，建立更具一致性與現代感的網站體驗。","subtitle":"將品牌活力轉化為數位體驗","image":"assets/work-studies/bomy-portrait.webp","fallback":"jack/public/media/works/bomy-cover.webp","alt":"波蜜首頁的橙色「均衡一下」橫幅，以及下方的品牌消息。"},{"name":"華泰銀行","title":"在金融專業與使用體驗之間取得平衡","summary":"以信任感、資訊透明度與操作效率作為設計核心，重新梳理金融服務的資訊層級。透過沉穩的品牌色彩、精準的版面比例與清晰的數據呈現，降低複雜金融資訊的閱讀門檻。將即時匯率、金融商品與服務入口融入一致的介面設計，在維持金融產業專業形象的同時，提供直覺且易於理解的數位服務體驗。","subtitle":"在金融專業與使用體驗之間取得平衡","image":"assets/work-studies/hwatai-portrait.webp","fallback":"jack/public/media/works/hwatai-cover.webp","alt":"華泰銀行首頁的紅色導覽列、金色存款橫幅與金融服務入口。"},{"name":"GWS CLOUD","title":"將複雜的雲端技術轉化為清晰的服務體驗","summary":"從企業客戶的需求出發，將抽象的雲端技術與多元服務轉化為具備清晰脈絡的網站架構。透過高辨識度的品牌色彩、具專業感的影像及模組化介面設計，強化服務內容的閱讀效率。在科技感與人性化之間取得平衡，讓網站不僅是企業形象的展示平台，更是連結客戶需求與技術解決方案的重要入口。","subtitle":"將複雜的雲端技術轉化為清晰的服務體驗","image":"assets/work-studies/gws-portrait.webp","fallback":"jack/public/media/works/gws-cloud-cover.webp","alt":"GWS CLOUD 首頁使用客服人員照片，搭配深色與橙色的服務區塊。"},{"name":"淨零排放","title":"以數位設計建立永續溝通的橋梁","summary":"以全球永續發展為設計命題，將複雜的減碳議題、政策資訊與產業資源轉化為易於理解的數位內容。透過具象化的視覺符號、自然色彩與適度留白，建立兼具國際視野與專業感的網站形象。以使用者需求規劃資訊動線，降低專業知識的理解門檻，讓永續不再只是抽象理念，而是具備明確方向的行動資訊。","subtitle":"以數位設計建立永續溝通的橋梁","image":"assets/work-studies/net-portrait.webp","fallback":"jack/public/media/works/net-zero-cover.webp","alt":"淨零排放首頁，以綠色地球和世界地圖呈現主視覺。"},{"name":"Palcom","title":"以突破框架的視覺語言詮釋戶外精神","summary":"以自由、探索與突破作為品牌視覺的核心概念，透過大尺度動作攝影、深色基調與具張力的版面構成，營造沉浸式的網站體驗。將城市與自然環境的視覺反差融入內容敘事，使產品與戶外生活風格建立更深層的連結。跳脫傳統企業網站的制式框架，讓數位介面成為展現品牌態度與運動精神的延伸。","subtitle":"以突破框架的視覺語言詮釋戶外精神","image":"assets/work-studies/palcom-portrait.webp","fallback":"jack/public/media/works/palcom-cover.webp","alt":"Palcom 首頁的運動人物倒立於建築之間，下方銜接黑色的戶外選品區。"},{"name":"ATDC","title":"以使用者決策為核心的汽車交易體驗","summary":"從汽車選購的使用情境出發，以搜尋效率、資訊比較與決策流程作為網站設計重點。將車輛資訊、實車影像及價格整合為具一致性的卡片介面，建立清晰且具系統性的瀏覽架構。透過精準的資訊層級與直覺的操作動線，在專業形象與商業需求之間取得平衡，降低使用者探索車款與比較資訊的操作成本。","subtitle":"以使用者決策為核心的汽車交易體驗","image":"assets/work-studies/atdc-portrait.webp","fallback":"jack/public/media/works/atdc-cover.webp","alt":"ATDC 首頁的車輛搜尋列與精選車款。"},{"name":"沃登家居","title":"讓材質美學回歸真實生活","summary":"以自然材質與生活美學作為設計主軸，透過細膩的木質色調、空間攝影與簡約版面，建立具溫度且富有質感的品牌形象。跳脫傳統建材網站以規格為主的呈現方式，將產品融入真實居家情境，讓使用者從生活角度理解材質特色。藉由視覺敘事與清晰的內容架構，傳遞品牌對空間品質與居住美學的重視。","subtitle":"讓材質美學回歸真實生活","image":"assets/work-studies/woodliving-portrait.webp","fallback":"jack/public/media/works/woodliving-cover.webp","alt":"沃登家居首頁以客廳、家具和木地板的攝影作為入口。"},{"name":"數位通","title":"建構面向未來的企業級數位服務平台","summary":"以企業數位轉型與科技服務整合為設計核心，重新梳理 AI 算力雲、資料中心、雲端應用、資訊安全及網路接取等服務架構。透過具前瞻性的科技視覺、系統化介面與明確的資訊層級，將高度專業的技術內容轉化為直覺的瀏覽體驗。兼顧企業品牌形象、服務探索及商業溝通需求，建立具備延展性的數位服務平台。","subtitle":"建構面向未來的企業級數位服務平台","image":"assets/work-studies/easpnet-portrait.webp","fallback":"assets/work-studies/easpnet-cover.webp","alt":"數位通首頁以人物特寫開場，下方展示 AI 算力雲服務。"}]}</script>
+<script id="card-vs" type="x-shader/x-vertex">
+uniform vec2 uRes;
+uniform float uX,uCardW,uS,uGrid,uMobile;
+uniform vec4 uGR;
+varying vec2 vUv;
+float topAt(float x) {
+  float distanceFactor=mix(1.,1.6,uMobile);
+  return mix(.217,.26,uMobile)-.03*smoothstep(.30,.45,abs(x)*distanceFactor);
+}
+void main(){
+  vUv=uv;
+  float distanceFactor=mix(1.,1.6,uMobile);
+  float top=topAt(uX), baseTop=mix(.217,.26,uMobile), baseBot=mix(.659,.60,uMobile);
+  float bot=baseBot-.135*smoothstep(.12,.39,abs(uX)*distanceFactor);
+  float w=uRes.x*uCardW;
+  float localX=(uv.x-.5)*w;
+  float topDelta=(topAt(uX+localX/uRes.x)-top)*uRes.y;
+  vec2 point=vec2((.5+uX)*uRes.x,(top+bot)*.5*uRes.y);
+  point+=vec2(localX,(.5-uv.y)*(bot-top)*uRes.y+topDelta*uv.y)*uS;
+  point=mix(point,uGR.xy+(vec2(uv.x,1.-uv.y)-.5)*uGR.zw*uS,uGrid);
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(point.x,uRes.y-point.y,0.,1.);
+}
+</script>
+<script id="card-fs" type="x-shader/x-fragment">
+uniform sampler2D uMap;
+uniform vec2 uSize;
+uniform float uAspect,uLoaded,uRev,uSeed,uHover;
+varying vec2 vUv;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec2 cover(vec2 uv){
+  vec2 fit=vec2(min(1.,(uSize.x/uSize.y)/uAspect),min(1.,uAspect/(uSize.x/uSize.y)));
+  return (uv-.5)*fit+.5;
+}
+void main(){
+  float r=uSize.x*.048;
+  vec2 a=abs((vUv-.5)*uSize)-uSize*.5+r;
+  float d=length(max(a,0.))+min(max(a.x,a.y),0.)-r;
+  float alpha=1.-smoothstep(-.8,.8,d);
+  vec3 col=vec3(.05);
+  if(uLoaded>.5){
+    vec2 cells=vec2(5.,7.), cell=min(floor(vUv*cells),cells-1.);
+    float gate=hash(cell+uSeed)*.92+.04;
+    col=texture2D(uMap,cover(vUv)).rgb;
+    if(uRev<1. && gate>uRev) col=vec3(.043,.043,.058);
+    else if(uRev<1. && uRev-gate<.12) col=mix(col,texture2D(uMap,cover((cell+.5)/cells)).rgb*.8,.85);
+    col*=1.+.08*uHover;
+  }
+  gl_FragColor=vec4(col,alpha);
+}
+</script>
+<script id="screen-vs" type="x-shader/x-vertex">
+varying vec2 vUv;
+void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}
+</script>
+<script id="bg-fs" type="x-shader/x-fragment">
+uniform vec3 uBase;
+uniform sampler2D uDots;
+uniform vec2 uRes;
+varying vec2 vUv;
+void main(){
+  vec2 p=floor(vUv*uRes);
+  float grain=fract(sin(dot(mod(p,4096.),vec2(12.9898,78.233)))*43758.5453);
+  vec3 ground=uBase*(1.+.25*max(0.,1.-length((vUv-.5)*2.)))+(grain-.5)*.012;
+  vec4 dots=texture2D(uDots,vUv);
+  gl_FragColor=vec4(mix(ground,dots.rgb,dots.a),1.);
+}
+</script>
+<script id="glass-fs" type="x-shader/x-fragment">
+uniform sampler2D uScene;
+uniform vec2 uRes;
+uniform float uTime;
+varying vec2 vUv;
+float sdf(vec2 p, float r){
+  vec2 q=abs(p-.5*uRes)-.5*uRes+r;
+  return length(max(q,0.))+min(max(q.x,q.y),0.)-r;
+}
+void main(){
+  vec2 px=vUv*uRes;
+  float sz=min(uRes.x,uRes.y),r=.22*sz;
+  float rim=.17*sz*(1.+.3*(1.-smoothstep(0.,.25,vUv.y)));
+  float t=clamp(1.+sdf(px,r)/rim,0.,1.);
+  vec3 col;
+  if(t<.002){col=texture2D(uScene,vUv).rgb;}
+  else {
+    vec2 grad=vec2(sdf(px+vec2(1.,0.),r)-sdf(px-vec2(1.,0.),r),sdf(px+vec2(0.,1.),r)-sdf(px-vec2(0.,1.),r));
+    vec2 n=grad/max(length(grad),.0001), bend=n*t*t*rim*.46;
+    vec2 tangent=vec2(-n.y,n.x)*t*t*t*.003*sz;
+    col=vec3(0.);
+    for(int i=0;i<5;i++){
+      vec2 q=px+tangent*(float(i)*.5-1.);
+      col.r+=texture2D(uScene,(q-bend*1.06)/uRes).r;
+      col.g+=texture2D(uScene,(q-bend)/uRes).g;
+      col.b+=texture2D(uScene,(q-bend*.94)/uRes).b;
+    }
+    col*=.2;
+  }
+  float k=clamp(min(min(vUv.x,1.-vUv.x)/.12,min(vUv.y/.19,(1.-vUv.y)/.09)),0.,1.);
+  if(k<1.){
+    float ang=atan(vUv.y-.5,vUv.x-.5),T=uTime;
+    vec3 L=.5+.5*vec3(.62*sin(2.*ang+.55*T)+.38*sin(3.*ang-.41*T+1.7),
+                        .62*sin(2.*ang-.47*T+2.3)+.38*sin(ang-.33*T+4.1),
+                        .62*sin(ang+.38*T+4.6)+.38*sin(3.*ang+.52*T+.9));
+    L=smoothstep(vec3(.32),vec3(.9),L);
+    L.g*=1.-.65*L.r;
+    vec3 light=L+vec3(.16,.15,.34);
+    light=mix(light,vec3(dot(light,vec3(.2126,.7152,.0722))),.12);
+    col+=light*pow(1.-k,1.7)*.34;
+  }
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+<script type="module">
+import { initMagneticGrid } from './scripts/magnetic-grid.js';
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  const {
+    copy,
+    entries
+  } = JSON.parse(document.getElementById('lab-data').textContent);
+  const byId = id => document.getElementById(id);
+  const stage = byId('stage'),
+    canvas = byId('glass'),
+    holder = byId('cards');
+  const heading = byId('heading'),
+    tick = document.querySelector('.tick'),
+    dialog = byId('detail');
+  const count = entries.length,
+    embedded = parent !== window,
+    channel = 'kenny-lab';
+  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let hostPaused = false;
+  const reduced = { get matches() { return hostPaused || systemMotion.matches; } };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function smooth(a, b, x) {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function wrap(x, span) {
+    return ((x + span / 2) % span + span) % span - span / 2;
+  }
+  const amount = (rate, dt) => reduced.matches ? 1 : 1 - Math.pow(1 - rate, dt);
+  function art(i, fallback = false) {
+    return fallback ? entries[i].fallback : entries[i].image;
+  }
+  const colors = [[.055, .055, .065], [.085, .05, .06], [.059, .055, .078], [.08, .075, .05], [.05, .06, .09]];
+  const base = [.063, .078, .075];
+  let palette = 0,
+    nextBreath = 0,
+    tint = base.slice(),
+    w = 1,
+    h = 1,
+    mobile = false,
+    cardW = .3,
+    pitch = cardW + .0046;
+  let pos = 0,
+    target = 0,
+    grid = 0,
+    overview = false,
+    active = 0,
+    hover = -1,
+    columns = 4,
+    rects = [];
+  let time = 0,
+    frame = 0,
+    lastTime = 0,
+    numberOfFrames = 0,
+    movingTitle = false,
+    intro = true,
+    invalid = true;
+  let shown = !embedded,
+    fontsReady = false,
+    gl = null,
+    glLost = false,
+    started = false,
+    wide = false;
+  let pressed = null,
+    dragged = false,
+    audio = null,
+    toastTimer = 0,
+    opener = null;
+  let gridTexture;
+  const dotCanvas = initMagneticGrid(stage, () => {
+    if (gridTexture) gridTexture.needsUpdate = true;
+    invalid = true;
+    request();
+  });
+  const buttons = [],
+    cards = Array.from({
+      length: count * 3
+    }, (_, i) => ({
+      i,
+      index: i % count,
+      x: 0,
+      scale: 1,
+      glow: 0,
+      visible: false,
+      enter: 0,
+      reveal: 0,
+      seed: Math.random() * 71,
+      mesh: null
+    }));
+  const closest = Array(count).fill(null);
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.textContent = copy[el.dataset.copy];
+  });
+  function name(id, text) {
+    const el = byId(id);
+    el.setAttribute('aria-label', text);
+    el.title = text;
+  }
+  name('layout', copy.layoutHint);
+  name('prev', copy.previous);
+  name('next', copy.next);
+  name('mark', copy.expand);
+  name('close', copy.close);
+  name('detail-prev', copy.previous);
+  name('detail-next', copy.next);
+  heading.textContent = entries[0].name;
+  for (const [index, entry] of entries.entries()) {
+    const button = document.createElement('button'),
+      poster = document.createElement('span'),
+      label = document.createElement('span');
+    button.type = 'button';
+    button.className = 'card';
+    button.dataset.index = index;
+    button.setAttribute('aria-label', entry.title);
+    label.className = 'label';
+    label.textContent = entry.name;
+    poster.className = 'poster';
+    poster.setAttribute('aria-hidden', 'true');
+    button.append(poster, label);
+    holder.append(button);
+    buttons.push({
+      button,
+      poster,
+      label,
+      box: '',
+      angle: ''
+    });
+  }
+  function toast(text) {
+    const el = byId('notice');
+    clearTimeout(toastTimer);
+    el.hidden = false;
+    el.textContent = text;
+    toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 1800);
+  }
+  byId('lab').onclick = () => toast(copy.labNotice.replace('{count}', String(count)));
+  byId('about').onclick = () => toast(copy.aboutNotice);
+  byId('talk').onclick = () => toast(copy.contactNotice);
+  function blip(hz) {
+    if (!audio || audio.state !== 'running') return;
+    const osc = audio.createOscillator(),
+      gain = audio.createGain(),
+      t = audio.currentTime;
+    osc.type = 'square';
+    osc.frequency.value = hz;
+    gain.gain.setValueAtTime(.0001, t);
+    gain.gain.exponentialRampToValueAtTime(.028, t + .005);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + .068);
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + .075);
+    osc.onended = () => {
+      osc.disconnect();
+      gain.disconnect();
+    };
+  }
+  async function enableAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio || audio?.state === 'running') return;
+    try {
+      audio ??= new Audio();
+      await audio.resume();
+    } catch { /* Retry on the next user gesture. */ }
+  }
+  for (const event of ['pointerdown','pointerup','keydown']) {
+    window.addEventListener(event, enableAudio, {capture:true, passive:true});
+  }
+  function host(data) {
+    if (embedded) parent.postMessage({
+      channel,
+      ...data
+    }, location.origin);
+  }
+  function expansion() {
+    host({
+      expanded: wide || dialog.open
+    });
+    name('mark', wide ? copy.collapse : copy.expand);
+    byId('mark').setAttribute('aria-pressed', String(wide));
+  }
+  byId('mark').onclick = async () => {
+    if (embedded) {
+      wide = !wide;
+      expansion();
+    } else if (document.fullscreenElement) await document.exitFullscreen();else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen().catch(() => {});
+  };
+  if (!embedded && !document.fullscreenEnabled) byId('mark').disabled = true;
+  document.addEventListener('fullscreenchange', () => {
+    wide = !!document.fullscreenElement;
+    expansion();
+  });
+  const spotlights = [...dialog.querySelectorAll('.detail-spotlight')];
+  let spotlightFrame = 0;
+  let spotlightPointer;
+  function clearSpotlight() {
+    cancelAnimationFrame(spotlightFrame);
+    spotlightFrame = 0;
+    dialog.classList.remove('spotlight-on');
+  }
+  dialog.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || reduced.matches) return;
+    spotlightPointer = [event.clientX, event.clientY];
+    if (spotlightFrame) return;
+    spotlightFrame = requestAnimationFrame(() => {
+      spotlightFrame = 0;
+      if (!dialog.open || reduced.matches) return;
+      for (const card of spotlights) {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', (spotlightPointer[0] - rect.left) + 'px');
+        card.style.setProperty('--y', (spotlightPointer[1] - rect.top) + 'px');
+      }
+      dialog.classList.add('spotlight-on');
+    });
+  }, {passive: true});
+  dialog.addEventListener('pointerleave', clearSpotlight);
+  dialog.addEventListener('pointercancel', clearSpotlight);
+  systemMotion.addEventListener('change', clearSpotlight);
+
+  const detailImage = byId('detail-image');
+  const detailSubtitle = byId('detail-subtitle');
+  const detailPrev = byId('detail-prev');
+  const detailNext = byId('detail-next');
+  let detailIndex = 0;
+
+  function showCase(index) {
+    detailIndex = index;
+    const entry = entries[index];
+    byId('detail-title').textContent = entry.name;
+    detailSubtitle.textContent = entry.subtitle;
+    detailSubtitle.hidden = !entry.subtitle;
+    byId('detail-summary').textContent = entry.summary;
+    detailImage.alt = entry.alt;
+    detailImage.onerror = () => {
+      detailImage.onerror = null;
+      detailImage.src = art(index, true);
+    };
+    detailImage.src = art(index);
+    const focused = document.activeElement;
+    detailPrev.disabled = index === 0;
+    detailNext.disabled = index === count - 1;
+    if (focused === detailPrev && detailPrev.disabled) detailNext.focus({preventScroll:true});
+    if (focused === detailNext && detailNext.disabled) detailPrev.focus({preventScroll:true});
+    blip(440);
+  }
+  function changeCase(direction) {
+    const index = detailIndex + direction;
+    if (index >= 0 && index < count) showCase(index);
+  }
+  function openCard(index, trigger) {
+    if (dialog.open || index < 0) return;
+    opener = trigger || buttons[index].button;
+    showCase(index);
+    const blocks = document.querySelector('.blocks');
+    blocks.replaceChildren();
+    if (!reduced.matches) {
+      const cells = document.createDocumentFragment();
+      for (let n = 0; n < 35; n++) {
+        const tile = document.createElement('i');
+        tile.style.setProperty('--delay', 300 + Math.random() * 700 + 'ms');
+        cells.append(tile);
+      }
+      blocks.append(cells);
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    byId('close').focus({
+      preventScroll: true
+    });
+    expansion();
+    syncRunning();
+  }
+  byId('close').onclick = () => dialog.close();
+  detailPrev.onclick = () => changeCase(-1);
+  detailNext.onclick = () => changeCase(1);
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      changeCase(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  dialog.addEventListener('close', () => {
+    clearSpotlight();
+    expansion();
+    (opener && !opener.hidden ? opener : stage).focus({
+      preventScroll: true
+    });
+    syncRunning();
+  });
+  // The top and bottom profiles are shared by layout, label angles, picking and the vertex shader.
+  function topAt(x) {
+    return (mobile ? .26 : .217) - .03 * smooth(.30, .45, Math.abs(x) * (mobile ? 1.6 : 1));
+  }
+  function geometry(c) {
+    const top = topAt(c.x),
+      bot = (mobile ? .60 : .659) - .135 * smooth(.12, .39, Math.abs(c.x) * (mobile ? 1.6 : 1));
+    const cw = w * cardW;
+    return {
+      x: (.5 + c.x) * w,
+      y: (top + bot) * h / 2,
+      width: cw,
+      height: (bot - top) * h,
+      top
+    };
+  }
+  function cardPt(c, u, v) {
+    const b = c.box,
+      r = rects[c.index],
+      dx = (u - .5) * b.width;
+    const dy = (v - .5) * b.height + (topAt(c.x + dx / w) - b.top) * h * (1 - v);
+    return {
+      x: (b.x + dx * c.scale) * (1 - grid) + (r.x + (u - .5) * r.w * c.scale) * grid,
+      y: (b.y + dy * c.scale) * (1 - grid) + (r.y + (v - .5) * r.h * c.scale) * grid
+    };
+  }
+  function layout() {
+    w = stage.clientWidth;
+    h = stage.clientHeight;
+    mobile = w < 760;
+    const before = pitch;
+    cardW = mobile ? Math.min(.56, h * .34 * .68 / w) : .174;
+    pitch = cardW + .0046;
+    pos = pos / before * pitch;
+    target = target / before * pitch;
+    columns = mobile && h > w * 1.15 ? 2 : Math.ceil(count / 2);
+    const rows = Math.ceil(count / columns),
+      gx = Math.max(5, w * (mobile ? .022 : .025)),
+      gy = Math.max(16, h * (mobile ? .052 : .075));
+    const gw = Math.min(mobile ? w : w * .13, (w * (mobile ? .84 : .83) - gx * (columns - 1)) / columns, (h * .64 - gy * (rows - 1)) / rows * .68);
+    const gh = gw / .68,
+      gy0 = h * .47 - ((rows - 1) * gy + rows * gh) / 2;
+    rects = entries.map((_, i) => ({
+      x: (w - (columns - 1) * (gw + gx)) / 2 + i % columns * (gw + gx),
+      y: gy0 + gh / 2 + Math.floor(i / columns) * (gh + gy),
+      w: gw,
+      h: gh
+    }));
+    gl?.resize();
+    invalid = true;
+    request();
+  }
+  function sdf(x, y) {
+    const r = .22 * Math.min(w, h),
+      a = Math.abs(x - w / 2) - w / 2 + r,
+      b = Math.abs(y - h / 2) - h / 2 + r;
+    return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
+  }
+  function samplePoint(x, y) {
+    if (!gl || glLost) return {
+      x,
+      y
+    };
+    const rim = .17 * Math.min(w, h) * (1 + .3 * (1 - smooth(0, .25, 1 - y / h)));
+    const t = clamp(1 + sdf(x, y) / rim, 0, 1);
+    if (t < .002) return {
+      x,
+      y
+    };
+    const nx = sdf(x + 1, y) - sdf(x - 1, y),
+      ny = sdf(x, y + 1) - sdf(x, y - 1),
+      len = Math.hypot(nx, ny) || 1;
+    return {
+      x: x - nx / len * t * t * rim * .46,
+      y: y - ny / len * t * t * rim * .46
+    };
+  }
+  function pick(x, y) {
+    const p = samplePoint(x, y);
+    for (const c of closest) {
+      if (!c?.visible) continue;
+      const l = cardPt(c, 0, 0),
+        r = cardPt(c, 1, 0),
+        u = (p.x - l.x) / (r.x - l.x);
+      if (u >= 0 && u <= 1 && p.y >= cardPt(c, u, 0).y && p.y <= cardPt(c, u, 1).y) return c.index;
+    }
+    return -1;
+  }
+  function setOverview() {
+    overview = !overview;
+    stage.classList.toggle('overview', overview);
+    byId('layout').setAttribute('aria-pressed', String(overview));
+    for (const id of ['prev', 'next']) byId(id).disabled = overview;
+    for (const c of cards) {
+      c.visible = false;
+      c.reveal = 0;
+    }
+    target = pos;
+    intro = false;
+    invalid = true;
+
+    request();
+  }
+  byId('layout').onclick = setOverview;
+  function step(by) {
+    if (overview) return;
+    target = (Math.round(target / pitch) + by) * pitch;
+    request();
+  }
+  byId('prev').onclick = () => step(-1);
+  byId('next').onclick = () => step(1);
+  stage.addEventListener('wheel', event => {
+    if (overview || event.ctrlKey) return;
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? h : 1;
+    if (!embedded || wide || horizontal || event.shiftKey) event.preventDefault();
+    target += (horizontal ? event.deltaX : event.deltaY) * unit * .00042 * (mobile ? 2 : 1);
+    request();
+  }, {
+    passive: false
+  });
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button:not(.card)')) return;
+    pressed = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      start: target
+    };
+    dragged = false;
+  });
+  stage.addEventListener('pointermove', e => {
+    if (pressed && pressed.id === e.pointerId && !overview) {
+      const dx = e.clientX - pressed.x,
+        dy = e.clientY - pressed.y;
+      if (!dragged && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) {
+        pressed = null;
+        return;
+      }
+      if (!dragged && Math.abs(dx) > 5) {
+        dragged = true;
+        stage.setPointerCapture(e.pointerId);
+      }
+      if (dragged) {
+        target = pressed.start - dx / w * 1.1;
+        hover = -1;
+        stage.style.cursor = 'grabbing';
+        request();
+        return;
+      }
+    }
+    const i = e.target.closest('nav,footer,.cross,.progress') ? -1 : pick(e.clientX, e.clientY);
+    if (hover !== i) {
+      hover = i;
+      invalid = true;
+      request();
+    }
+    stage.style.cursor = i < 0 ? '' : 'pointer';
+  });
+  stage.addEventListener('pointerup', e => {
+    if (!pressed || pressed.id !== e.pointerId) return;
+    pressed = null;
+    if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    stage.style.cursor = '';
+  });
+  stage.addEventListener('pointercancel', () => {
+    pressed = null;
+    dragged = false;
+    hover = -1;
+    invalid = true;
+    request();
+  });
+  stage.addEventListener('pointerleave', () => {
+    if (!dragged) {
+      hover = -1;
+      invalid = true;
+      request();
+    }
+  });
+  stage.addEventListener('click', e => {
+    if (e.target.closest('button:not(.card)')) return;
+    const button = e.target.closest('.card');
+    if (e.detail !== 0 && dragged) {
+      dragged = false;
+      return;
+    }
+    let i = e.detail === 0 ? -1 : pick(e.clientX, e.clientY);
+    if (i < 0 && button) i = +button.dataset.index;
+    if (i >= 0) openCard(i, buttons[i].button);
+  });
+  document.addEventListener('keydown', e => {
+    if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'Escape' && wide && embedded) {
+      wide = false;
+      expansion();
+      return;
+    }
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    if (overview) {
+      const b = e.target.closest('.card');
+      if (!b) return;
+      const dx = {
+        ArrowLeft: -1,
+        ArrowRight: 1,
+        ArrowDown: columns,
+        ArrowUp: -columns
+      }[e.key];
+      e.preventDefault();
+      buttons[(+b.dataset.index + dx + count) % count].button.focus({
+        preventScroll: true
+      });
+      return;
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+      if (e.target.closest('.card')) stage.focus({
+        preventScroll: true
+      });
+    }
+  });
+  stage.addEventListener('keydown', e => {
+    if (e.target === stage && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      openCard(active, stage);
+    }
+  });
+  function fallback() {
+    stage.classList.remove('webgl');
+    canvas.hidden = true;
+    buttons.forEach(({
+      poster
+    }, i) => {
+      if (!poster.style.backgroundImage) poster.style.backgroundImage = 'url("' + art(i) + '")';
+    });
+  }
+  function createRenderer() {
+    const T = window.THREE;
+    if (!T) return null;
+    const renderer = new T.WebGLRenderer({
+      canvas,
+      alpha: false,
+      antialias: false,
+      powerPreference: 'low-power'
+    });
+    renderer.autoClear = false;
+    const scene = new T.Scene(),
+      post = new T.Scene(),
+      camera = new T.OrthographicCamera(0, w, h, 0, -2, 2);
+    camera.position.z = 1;
+    const res = new T.Vector2(w, h),
+      surface = new T.WebGLRenderTarget(1, 1, {
+        depthBuffer: false,
+        stencilBuffer: false,
+        minFilter: T.LinearFilter,
+        magFilter: T.LinearFilter,
+        wrapS: T.ClampToEdgeWrapping,
+        wrapT: T.ClampToEdgeWrapping
+      });
+    const quad = new T.PlaneGeometry(2, 2),
+      strip = new T.PlaneGeometry(1, 1, 48, 1);
+    gridTexture = dotCanvas ? new T.CanvasTexture(dotCanvas) : null;
+    if (gridTexture) {
+      gridTexture.generateMipmaps = false;
+      gridTexture.minFilter = T.LinearFilter;
+    }
+    const background = new T.ShaderMaterial({
+      vertexShader: byId('screen-vs').textContent,
+      fragmentShader: byId('bg-fs').textContent,
+      depthWrite: false,
+      depthTest: false,
+      uniforms: {
+        uRes: {
+          value: res
+        },
+        uDots: { value: gridTexture },
+        uBase: {
+          value: new T.Vector3(...base)
+        }
+      }
+    });
+    const bg = new T.Mesh(quad, background);
+    bg.renderOrder = -10;
+    bg.frustumCulled = false;
+    scene.add(bg);
+    const glass = new T.ShaderMaterial({
+      vertexShader: byId('screen-vs').textContent,
+      fragmentShader: byId('glass-fs').textContent,
+      depthTest: false,
+      depthWrite: false,
+      uniforms: {
+        uScene: {
+          value: surface.texture
+        },
+        uRes: {
+          value: res
+        },
+        uTime: {
+          value: 0
+        }
+      }
+    });
+    const screen = new T.Mesh(quad, glass);
+    screen.frustumCulled = false;
+    post.add(screen);
+    const blank = new T.DataTexture(new Uint8Array([13, 13, 13, 255]), 1, 1);
+    blank.needsUpdate = true;
+    for (const card of cards) {
+      const uniforms = {
+        uMap: {
+          value: blank
+        },
+        uAspect: {
+          value: 1
+        },
+        uRes: {
+          value: res
+        },
+        uSize: {
+          value: new T.Vector2(1, 1)
+        },
+        uX: {
+          value: 0
+        },
+        uCardW: {
+          value: cardW
+        },
+        uS: {
+          value: 1
+        },
+        uGrid: {
+          value: 0
+        },
+        uGR: {
+          value: new T.Vector4()
+        },
+        uMobile: {
+          value: 0
+        },
+        uLoaded: {
+          value: 0
+        },
+        uRev: {
+          value: 0
+        },
+        uSeed: {
+          value: card.seed
+        },
+        uHover: {
+          value: 0
+        }
+      };
+      const material = new T.ShaderMaterial({
+        uniforms,
+        vertexShader: byId('card-vs').textContent,
+        fragmentShader: byId('card-fs').textContent,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false
+      });
+      card.mesh = new T.Mesh(strip, material);
+      card.mesh.frustumCulled = false;
+      scene.add(card.mesh);
+    }
+    const loader = new T.TextureLoader().setCrossOrigin('anonymous');
+    function loadTexture(i, fallback = false) {
+      loader.load(art(i, fallback), texture => {
+        texture.minFilter = T.LinearFilter;
+        texture.magFilter = T.LinearFilter;
+        texture.generateMipmaps = false;
+        texture.needsUpdate = true;
+        for (const c of cards.filter(c => c.index === i)) {
+          const u = c.mesh.material.uniforms;
+          u.uMap.value = texture;
+          u.uAspect.value = texture.image.width / texture.image.height;
+          u.uLoaded.value = 1;
+        }
+        invalid = true;
+        request();
+      }, undefined, () => {
+        if (!fallback) loadTexture(i, true);
+      });
+    }
+    entries.forEach((_, i) => loadTexture(i));
+    function resize() {
+      const context = renderer.getContext();
+      const limit = Math.min(context.getParameter(context.MAX_RENDERBUFFER_SIZE), context.getParameter(context.MAX_TEXTURE_SIZE));
+      const ratio = Math.min(window.devicePixelRatio || 1, limit / Math.max(w, h));
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(w, h, false);
+      surface.setSize(Math.max(1, Math.floor(w * ratio)), Math.max(1, Math.floor(h * ratio)));
+      res.set(w, h);
+      camera.right = w;
+      camera.top = h;
+      camera.updateProjectionMatrix();
+    }
+    function draw(seconds, dirty) {
+      if (dirty) {
+        background.uniforms.uBase.value.set(...base);
+        for (const c of cards) {
+          c.mesh.visible = c.visible;
+          if (!c.visible) continue;
+          const u = c.mesh.material.uniforms,
+            r = rects[c.index];
+          u.uX.value = c.x;
+          u.uCardW.value = cardW;
+          u.uMobile.value = mobile ? 1 : 0;
+          u.uS.value = c.scale;
+          u.uGrid.value = grid;
+          u.uGR.value.set(r.x, r.y, r.w, r.h);
+          u.uSize.value.set(c.drawWidth, c.drawHeight);
+          u.uRev.value = c.reveal;
+          u.uSeed.value = c.seed;
+          u.uHover.value = c.glow;
+        }
+        renderer.setRenderTarget(surface);
+        renderer.clear();
+        renderer.render(scene, camera);
+      }
+      glass.uniforms.uTime.value = seconds;
+      renderer.setRenderTarget(null);
+      renderer.clear();
+      renderer.render(post, camera);
+    }
+    resize();
+    return {
+      resize,
+      draw
+    };
+  }
+  function updateCards() {
+    closest.fill(null);
+    for (const c of cards) {
+      c.x = wrap(c.i * pitch - pos, cards.length * pitch);
+      if (!closest[c.index] || Math.abs(c.x) < Math.abs(closest[c.index].x)) closest[c.index] = c;
+    }
+    let animating = false;
+    for (const c of cards) {
+      const primary = closest[c.index] === c;
+      const visible = primary && (Math.abs(c.x) < Math.max(.62, .5 + cardW * .5) || grid > .001 || overview);
+      if (visible && !c.visible) {
+        c.enter = intro ? .2 + Math.abs(c.x) * .8 : time + Math.random() * .12;
+        c.seed = Math.random() * 71;
+      }
+      c.visible = visible;
+      if (!visible) continue;
+      c.reveal = reduced.matches ? 1 : clamp((time - c.enter) / (intro ? .90 : .75), 0, 1);
+      if (c.reveal < 1) animating = true;
+      c.box = geometry(c);
+      c.drawHeight = (c.box.height * (1-grid) + rects[c.index].h * grid) * c.scale;
+      c.drawWidth = (c.box.width * (1 - grid) + rects[c.index].w * grid) * c.scale;
+    }
+    for (const [index, c] of closest.entries()) {
+      const item = buttons[index],
+        b = item.button;
+      if (b.hidden === c.visible) b.hidden = !c.visible;
+      b.tabIndex = c.visible && (overview || index === active) ? 0 : -1;
+      if (!c.visible) continue;
+      const left = cardPt(c, 0, 0),
+        right = cardPt(c, 1, 0),
+        center = cardPt(c, .5, .5);
+      const x = center.x - c.drawWidth / 2,
+        y = center.y - c.drawHeight / 2;
+      const bounds = [x, y, c.drawWidth].map(n => n.toFixed(2)).join(',');
+      if (bounds !== item.box) {
+        b.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+        b.style.width = c.drawWidth.toFixed(2) + 'px';
+        b.style.height = (c.drawHeight).toFixed(2) + 'px';
+        item.box = bounds;
+      }
+      const slope = Math.atan2(right.y - left.y, right.x - left.x),
+        angle = (left.y - y).toFixed(2) + 'px) rotate(' + slope.toFixed(4) + 'rad)';
+      if (angle !== item.angle) {
+        item.label.style.transform = 'translateY(' + angle;
+        item.angle = angle;
+      }
+    }
+    return animating;
+  }
+  const glyphs = [...entries.map(e => e.title).join('')];
+  function scrambled(n) {
+    return Array.from({
+      length: n
+    }, () => glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
+  }
+  function live() {
+    return (shown || wide) && !document.hidden && !dialog.open;
+  }
+  function request() {
+    if (!frame && live() && fontsReady) frame = requestAnimationFrame(render);
+  }
+  function syncRunning() {
+    if (!live()) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+
+      return;
+    }
+    if (fontsReady && !started) {
+      started = true;
+      try {
+        gl = createRenderer();
+      } catch {
+        gl = null;
+      }
+      if (gl) {
+        stage.classList.add('webgl');
+        canvas.hidden = false;
+      } else fallback();
+
+
+
+      layout();
+    }
+    invalid = true;
+
+    request();
+  }
+  function render(stamp) {
+    frame = 0;
+    if (!live()) return;
+    const dt = lastTime ? clamp((stamp - lastTime) / 1000, 0, .1) : 1 / 60;
+    lastTime = stamp;
+    time += dt;
+    if (!reduced.matches && time >= nextBreath) {
+      palette = (palette + 1 + Math.floor(Math.random() * (colors.length - 1))) % colors.length;
+      tint = colors[palette];
+      nextBreath = time + 4 + Math.random() * 3;
+    }
+    numberOfFrames++;
+    const prevPos = pos,
+      prevGrid = grid;
+    pos += (target - pos) * amount(.12, dt * 30);
+    if (Math.abs(target - pos) < .000015) pos = target;
+    grid += ((overview ? 1 : 0) - grid) * amount(.12, dt * 60);
+    if (Math.abs((overview ? 1 : 0) - grid) < .0001) grid = overview ? 1 : 0;
+    const center = (Math.round(pos / pitch) % count + count) % count;
+    let dirty = invalid || prevPos !== pos || prevGrid !== grid;
+    if (center !== active) {
+      active = center;
+      tick.style.left = center / (count - 1) * 100 + '%';
+      blip(1400);
+    }
+    const moving = !reduced.matches && Math.abs(target - pos) > .004 && !overview;
+    if (moving && numberOfFrames % 3 === 0) heading.textContent = scrambled(2 + Math.floor(Math.random() * 2)) + ' ' + scrambled(3 + Math.floor(Math.random() * 2));
+    if (!moving && (movingTitle || heading.textContent !== entries[active].name)) heading.textContent = entries[active].name;
+    if (!moving && byId('current').textContent !== entries[active].name) byId('current').textContent = entries[active].name;
+    movingTitle = moving;
+    for (let i = 0; i < 3; i++) {
+      const old = base[i];
+      base[i] += (tint[i] - base[i]) * amount(.012, dt * 60);
+      if (Math.abs(base[i] - tint[i]) < .00005) base[i] = tint[i];
+      if (old !== base[i]) dirty = true;
+    }
+    for (const c of cards) {
+      const old = c.glow,
+        goal = c.index === hover ? 1 : 0;
+      c.glow += (goal - c.glow) * amount(.2, dt * 60);
+      if (Math.abs(goal - c.glow) < .0005) c.glow = goal;
+      c.scale = 1 + .015 * c.glow;
+      if (old !== c.glow) dirty = true;
+    }
+    if (dirty) {
+      invalid = updateCards();
+      if (!gl || glLost) stage.style.backgroundColor = 'rgb(' + base.map(x => Math.round(x * 255)).join(',') + ')';
+    }
+    if (time > 1.7) intro = false;
+    if (gl && !glLost) gl.draw(reduced.matches ? 0 : time, dirty);
+
+
+    const easing = pos !== target || grid !== (overview ? 1 : 0) || base.some((v, i) => v !== tint[i]) || cards.some(c => c.glow !== (c.index === hover ? 1 : 0));
+    if (!reduced.matches || invalid || easing) request();
+  }
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    glLost = true;
+    fallback();
+    invalid = true;
+    request();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    glLost = false;
+    canvas.hidden = false;
+    stage.classList.add('webgl');
+    gl?.resize();
+    invalid = true;
+    request();
+  });
+
+
+  systemMotion.addEventListener('change', syncRunning);
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.channel !== channel) return;
+    if (typeof event.data.visible === 'boolean') {
+      hostPaused = event.data.paused === true;
+      shown = event.data.visible;
+      syncRunning();
+    }
+  });
+  window.addEventListener('resize', layout);
+  document.addEventListener('visibilitychange', syncRunning);
+  window.addEventListener('pagehide', () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+
+  });
+  window.addEventListener('pageshow', syncRunning);
+  layout();
+  host({
+    ready: true
+  });
+  document.fonts.ready.then(() => {
+    fontsReady = true;
+    syncRunning();
+  });
+});
+</script>
+</body></html>

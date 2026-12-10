@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Glow Sans SC Wide';
+  src: url('../assets/fonts/glow-sc-wide/GlowSansSC-Wide-Regular.woff2') format('woff2');
+  font-weight: 100 500;
+  font-display: swap;
+  unicode-range: U+2E80-303F, U+3100-312F, U+31A0-31BF, U+3400-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FF60, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: 'Glow Sans SC Wide';
+  src: url('../assets/fonts/glow-sc-wide/GlowSansSC-Wide-Bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+2E80-303F, U+3100-312F, U+31A0-31BF, U+3400-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FF60, U+20000-2FA1F;
+}
